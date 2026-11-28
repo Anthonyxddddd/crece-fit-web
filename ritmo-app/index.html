@@ -712,8 +712,8 @@ function tile(icn,label,attrs,on,sub){return '<button class="tile press'+(on?' o
 menu=function(id){var t=BY[id];if(!t)return;var inList=top().t==='list',cur=ST.id==id;
  var tiles=tile('heart',DB.fav[id]?'Quitar favorita':'Favorita','data-s="fav" data-id="'+id+'"',!!DB.fav[id])+
   tile('next2','Sonar después','data-s="next" data-id="'+id+'"')+tile('queue','A la cola','data-s="queue" data-id="'+id+'"')+
-  tile('list','A una lista','data-s="tolist" data-id="'+id+'"')+tile('timer','Temporizador','data-st="sleep"',false,ST.sleep>0?'activo':'')+tile('wave','Transición','data-st="xf"',false,DB.xf?DB.xf+' s':'sin pausas')+tile('expand','Letra grande','data-st="lyrfull" data-id="'+id+'"')+
-  tile('disc','Ir al álbum','data-s="gal" data-id="'+id+'"')+tile('user','Ir al artista','data-s="gar" data-id="'+id+'"')+tile('pencil','Editar info','data-s="edit" data-id="'+id+'"')+
+  tile('list','A una lista','data-s="tolist" data-id="'+id+'"')+tile('timer','Temporizador','data-st="sleep"',false,ST.sleep>0?'activo':'')+
+  tile('disc','Ir al álbum','data-s="gal" data-id="'+id+'"')+tile('user','Ir al artista','data-s="gar" data-id="'+id+'"')+
   tile('info','Información','data-st="info" data-id="'+id+'"')+tile('moon','Solo audio','data-st="dimon"');
  sheet('<div class="sh-h">'+cover(t.i,t.a+t.al)+'<div class="rt" style="flex:1;min-width:0"><b>'+esc(t.t)+'</b><span>'+esc(t.a)+' · '+esc(t.al)+'</span></div></div><div class="tg3">'+tiles+'</div>'+
   (inList?'<button class="mi" data-s="rmlist" data-id="'+id+'" style="color:#ff5a5a">'+ic('trash')+' Quitar de esta lista</button>':'')+'<button class="mi" data-st="hidesong" data-id="'+id+'">'+ic('trash')+' Ocultar esta canción</button>');observe($('sh'))};

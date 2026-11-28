@@ -1,1 +1,1 @@
-{"version": "0.14", "code": 14, "size": 193988, "date": "27/11/2026", "notes": ["Botón de favoritas en la notificación y en la pantalla de bloqueo"], "sha256": "5379713f74533a30af3d205c805f6ccb0032f37483f063cff6e2e29c0f6802c1"}
+{"version": "0.15", "code": 15, "size": 198459, "date": "28/11/2026", "notes": ["Botones de favorita, aleatorio y repetir en el control multimedia (pantalla de inicio y bloqueo); menú más corto"], "sha256": "eed148ed2ac3ac1b9b8c9eb5a08fbee6ca3539829564dc5e58bb5670db837530"}
