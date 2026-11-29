@@ -4,7 +4,7 @@
 <title>Nova Music en tu computadora</title>
 <meta name="description" content="Abre tu música del teléfono en el navegador de la computadora.">
 <link rel="icon" href="../img/icon.png">
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"><style>
 :root{--bg:#0b1630;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eaf3ff;--mut:#9db6d8;--acc:#7dd3fc;--b:#3b82f6}
 *{box-sizing:border-box;margin:0}
 body{background:radial-gradient(1200px 700px at 20% -10%,#24508f 0,transparent 60%),linear-gradient(180deg,#0d1b3a,#0b1630);min-height:100vh;color:var(--tx);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;line-height:1.55}
@@ -18,9 +18,21 @@ input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--lin
 .btn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:14px;border:0;background:linear-gradient(135deg,#3b82f6,#22c4ec);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
 .sm{font-size:13px;color:var(--mut);margin-top:10px}.err{color:#ffb4c0}
 details{margin-top:14px;color:var(--mut);font-size:14px}summary{cursor:pointer;color:var(--tx);font-weight:600}
+
+:root{--px:'Silkscreen','Press Start 2P',ui-monospace,Menlo,Consolas,monospace}
+body{background:#0a0a0f;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:16px 16px;font-family:ui-monospace,Menlo,Consolas,monospace}
+h1,h2,.btn,summary,nav a{font-family:var(--px)}
+.hd h1{font-size:22px;text-transform:uppercase;text-shadow:3px 3px 0 #3b82f6;line-height:1.2}
+.card{border-radius:0;background:#0f1020;border:3px solid #eaf3ff;box-shadow:6px 6px 0 #3b82f6}
+.card h2{font-size:14px;text-transform:uppercase}
+input{border-radius:0;border:3px solid #eaf3ff;background:#0a0a0f}
+.btn{border-radius:0;background:#eaf3ff;color:#0a0a0f;border:3px solid #eaf3ff;box-shadow:5px 5px 0 #3b82f6;text-transform:uppercase;font-size:13px}
+.btn:active{transform:translate(5px,5px);box-shadow:none}
+.hd svg.cat{width:96px;height:auto;color:#eaf3ff;filter:drop-shadow(4px 4px 0 #3b82f6);animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
 </style></head><body><div class="w">
 <nav><a href="/studio/">daij studio</a><a href="../">Descargar la app</a></nav>
-<div class="hd"><img src="../img/icon.png" alt="Nova Music"><h1>Nova Music en tu computadora</h1><p>Tu música del teléfono, en el navegador de la PC. Sin copiar canciones.</p></div>
+<div class="hd"><svg class="cat" viewBox="0 0 30 31" shape-rendering="crispEdges" aria-label="Nova Music"><path fill="currentColor" d="M7 0h16v1h-16zM5 1h20v1h-20zM4 2h3v1h-3zM23 2h3v1h-3zM3 3h3v1h-3zM24 3h3v1h-3zM3 4h2v1h-2zM8 4h1v1h-1zM21 4h1v1h-1zM25 4h2v1h-2zM2 5h2v1h-2zM8 5h2v1h-2zM20 5h2v1h-2zM26 5h2v1h-2zM2 6h2v1h-2zM8 6h3v1h-3zM19 6h3v1h-3zM26 6h2v1h-2zM2 7h2v1h-2zM8 7h4v1h-4zM18 7h4v1h-4zM26 7h2v1h-2zM2 8h2v1h-2zM8 8h5v1h-5zM17 8h5v1h-5zM26 8h2v1h-2zM2 9h2v1h-2zM8 9h6v1h-6zM16 9h6v1h-6zM26 9h2v1h-2zM0 10h4v1h-4zM7 10h16v1h-16zM26 10h4v1h-4zM0 11h4v1h-4zM6 11h18v1h-18zM26 11h4v1h-4zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h18v1h-18zM26 12h2v1h-2zM29 12h1v1h-1zM0 13h1v1h-1zM2 13h2v1h-2zM6 13h18v1h-18zM26 13h2v1h-2zM29 13h1v1h-1zM0 14h1v1h-1zM2 14h2v1h-2zM6 14h4v1h-4zM11 14h8v1h-8zM20 14h4v1h-4zM26 14h2v1h-2zM29 14h1v1h-1zM0 15h4v1h-4zM6 15h3v1h-3zM10 15h1v1h-1zM12 15h6v1h-6zM19 15h1v1h-1zM21 15h3v1h-3zM26 15h4v1h-4zM0 16h4v1h-4zM6 16h18v1h-18zM26 16h4v1h-4zM0 17h4v1h-4zM6 17h8v1h-8zM16 17h8v1h-8zM26 17h4v1h-4zM0 18h4v1h-4zM6 18h18v1h-18zM26 18h4v1h-4zM0 19h4v1h-4zM7 19h16v1h-16zM26 19h4v1h-4zM7 20h16v1h-16zM9 21h12v1h-12zM8 22h14v1h-14zM7 23h16v1h-16zM25 23h3v1h-3zM7 24h16v1h-16zM25 24h4v1h-4zM7 25h16v1h-16zM27 25h2v1h-2zM7 26h7v1h-7zM16 26h7v1h-7zM27 26h2v1h-2zM7 27h7v1h-7zM16 27h7v1h-7zM27 27h2v1h-2zM6 28h8v1h-8zM16 28h8v1h-8zM27 28h2v1h-2zM6 29h8v1h-8zM16 29h13v1h-13zM23 30h6v1h-6z"/></svg><h1>Nova Music en tu computadora</h1><p>Tu música del teléfono, en el navegador de la PC. Sin copiar canciones.</p></div>
 <div class="card"><h2>1. En el teléfono</h2><ol><li>Abre <b>Nova Music</b> y ve a <b>Ajustes</b>.</li><li>Toca <b>Escuchar en la computadora → Activar</b>.</li><li>Apunta la <b>dirección</b> y el <b>PIN</b> que te muestra.</li></ol></div>
 <div class="card"><h2>2. Aquí en la computadora</h2>
 <label for="a">Dirección que muestra el teléfono</label>

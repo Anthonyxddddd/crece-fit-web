@@ -4,7 +4,7 @@
 <title>Nova Music · tu música descargada</title>
 <meta name="description" content="Nova Music: un reproductor para la música que ya tienes en el teléfono, con listas, favoritas, temporizador para dormir y reproducción en segundo plano. Un app de daij studio para Android.">
 <link rel="icon" href="img/icon.png">
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"><style>
 :root{--bg:#0b1630;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eaf3ff;--mut:#9db6d8;--acc:#7dd3fc;--b:#3b82f6}
 *{box-sizing:border-box;margin:0}
 body{background:radial-gradient(1200px 700px at 20% -10%,#24508f 0,transparent 60%),linear-gradient(180deg,#0d1b3a,#0b1630);min-height:100vh;color:var(--tx);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;line-height:1.55}
@@ -34,10 +34,33 @@ ol{padding-left:20px;color:var(--mut);font-size:15px}ol li{margin:6px 0}
 code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:8px;font-size:12px;word-break:break-all}
 footer{margin-top:44px;text-align:center;color:var(--mut);font-size:13px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.shot{order:-1}.row2{grid-template-columns:1fr}}
+
+/* ===== apariencia pixel ===== */
+:root{--px:'Silkscreen','Press Start 2P',ui-monospace,Menlo,Consolas,monospace}
+body{background:#0a0a0f;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:16px 16px;font-family:ui-monospace,Menlo,Consolas,'Courier New',monospace;image-rendering:pixelated}
+h1,h2,h3,.btn,.chip,nav a{font-family:var(--px);letter-spacing:.02em}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.1;text-transform:uppercase;text-shadow:4px 4px 0 #3b82f6}
+h2{font-size:18px;text-transform:uppercase}
+.card h3{font-size:13px;text-transform:uppercase}
+.card,.chip,.btn,.land,.shot img,code{border-radius:0!important}
+.card{background:#0f1020;border:3px solid #eaf3ff;box-shadow:6px 6px 0 #3b82f6;transition:transform .15s steps(2),box-shadow .15s steps(2)}
+.card:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 #3b82f6}
+.chip{background:#0f1020;border:2px solid #eaf3ff;font-size:11px;color:#eaf3ff}
+.btn{border:3px solid #eaf3ff;background:#eaf3ff;color:#0a0a0f;box-shadow:6px 6px 0 #3b82f6;text-transform:uppercase;font-size:14px;transition:transform .12s steps(2),box-shadow .12s steps(2)}
+.btn:hover{filter:none;transform:translate(3px,3px);box-shadow:3px 3px 0 #3b82f6}.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 #3b82f6}
+.shot img{border:4px solid #eaf3ff;box-shadow:8px 8px 0 #3b82f6}
+.land{border:3px solid #eaf3ff;box-shadow:5px 5px 0 #3b82f6}
+code{border:2px solid #eaf3ff;background:#0f1020}
+.card svg:not(.cat){stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.hero svg.cat{width:112px;height:auto;display:block;color:#eaf3ff;filter:drop-shadow(4px 4px 0 #3b82f6);animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+nav .navcat{display:flex;align-items:center;gap:10px;color:#eaf3ff;text-decoration:none}nav .navcat svg{width:34px;height:auto}
+::selection{background:#3b82f6;color:#fff}
+@media(prefers-reduced-motion:reduce){.hero svg.cat{animation:none}}
 </style></head><body><div class="w">
 <nav><a href="/studio/"><img src="/studio/daij-logo.png" alt="daij studio" style="height:46px;display:block"></a><a href="#instalar">Cómo instalar</a></nav>
 <div class="hero"><div>
- <img class="ic" src="img/icon.png" alt="Nova Music">
+ <svg class="cat" viewBox="0 0 30 31" shape-rendering="crispEdges" aria-label="Nova Music"><path fill="currentColor" d="M7 0h16v1h-16zM5 1h20v1h-20zM4 2h3v1h-3zM23 2h3v1h-3zM3 3h3v1h-3zM24 3h3v1h-3zM3 4h2v1h-2zM8 4h1v1h-1zM21 4h1v1h-1zM25 4h2v1h-2zM2 5h2v1h-2zM8 5h2v1h-2zM20 5h2v1h-2zM26 5h2v1h-2zM2 6h2v1h-2zM8 6h3v1h-3zM19 6h3v1h-3zM26 6h2v1h-2zM2 7h2v1h-2zM8 7h4v1h-4zM18 7h4v1h-4zM26 7h2v1h-2zM2 8h2v1h-2zM8 8h5v1h-5zM17 8h5v1h-5zM26 8h2v1h-2zM2 9h2v1h-2zM8 9h6v1h-6zM16 9h6v1h-6zM26 9h2v1h-2zM0 10h4v1h-4zM7 10h16v1h-16zM26 10h4v1h-4zM0 11h4v1h-4zM6 11h18v1h-18zM26 11h4v1h-4zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h18v1h-18zM26 12h2v1h-2zM29 12h1v1h-1zM0 13h1v1h-1zM2 13h2v1h-2zM6 13h18v1h-18zM26 13h2v1h-2zM29 13h1v1h-1zM0 14h1v1h-1zM2 14h2v1h-2zM6 14h4v1h-4zM11 14h8v1h-8zM20 14h4v1h-4zM26 14h2v1h-2zM29 14h1v1h-1zM0 15h4v1h-4zM6 15h3v1h-3zM10 15h1v1h-1zM12 15h6v1h-6zM19 15h1v1h-1zM21 15h3v1h-3zM26 15h4v1h-4zM0 16h4v1h-4zM6 16h18v1h-18zM26 16h4v1h-4zM0 17h4v1h-4zM6 17h8v1h-8zM16 17h8v1h-8zM26 17h4v1h-4zM0 18h4v1h-4zM6 18h18v1h-18zM26 18h4v1h-4zM0 19h4v1h-4zM7 19h16v1h-16zM26 19h4v1h-4zM7 20h16v1h-16zM9 21h12v1h-12zM8 22h14v1h-14zM7 23h16v1h-16zM25 23h3v1h-3zM7 24h16v1h-16zM25 24h4v1h-4zM7 25h16v1h-16zM27 25h2v1h-2zM7 26h7v1h-7zM16 26h7v1h-7zM27 26h2v1h-2zM7 27h7v1h-7zM16 27h7v1h-7zM27 27h2v1h-2zM6 28h8v1h-8zM16 28h8v1h-8zM27 28h2v1h-2zM6 29h8v1h-8zM16 29h13v1h-13zM23 30h6v1h-6z"/></svg>
  <h1>Nova Music</h1>
  <p class="lead">Un reproductor para la música que ya descargaste en tu teléfono. Ordena tus canciones por álbum y artista, crea listas, marca favoritas y sigue escuchando con la pantalla apagada.</p>
  <a class="btn" id="dl" href="Ritmo.apk" download>Descargar para Android</a>
