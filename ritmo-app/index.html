@@ -849,6 +849,47 @@ if(loaded)render();
  if(ST.id)ask(ST.id);
 })();
 
+/* ===== traducir la letra ===== */
+(function(){
+ var LANGS=[['es','Español'],['en','English'],['pt','Português'],['fr','Français'],['it','Italiano'],['de','Deutsch']],TRC={},busy=false;
+ DB.trLang=DB.trLang||'es';DB.trOn=!!DB.trOn;DB.trOk=!!DB.trOk;DB.deepKey=DB.deepKey||'';
+ var lt=$('lyrTools'),tb=document.createElement('button');tb.className='ib press';tb.id='lyTr';tb.title='Traducir la letra';tb.style.cssText='width:38px;height:38px;background:rgba(255,255,255,.14);border-radius:50%';tb.innerHTML=ic('lang');lt.insertBefore(tb,lt.firstChild);
+ var st=document.createElement('style');st.textContent='#lyTr.on{background:var(--acc)!important;color:#fff}#lyTr.busy{animation:trp 1s ease-in-out infinite}@keyframes trp{50%{opacity:.4}}.ll .tr{display:block;font-size:.56em;line-height:1.28;font-weight:600;margin-top:5px;color:rgba(190,215,255,.85);letter-spacing:.005em}.ll.on .tr{color:#fff;opacity:.95}.ll.past .tr{opacity:.55}#lyr.plain .ll .tr{font-size:.78em;color:rgba(190,215,255,.9)}';document.head.appendChild(st);
+ (function(){var sp=document.querySelector('svg defs')||document.querySelector('svg');var d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.innerHTML='<symbol id="i-lang" viewBox="0 0 24 24"><path d="M3 5h10M8 3v2M5 5c0 4 3 7 7 8M11 5c0 3-2 6-6 8M13 20l4-9 4 9M14.5 17h5"/></symbol>';sp.appendChild(d.firstChild)})();
+ function src(){var r=LY.res||{};return LY.lines&&LY.lines.length?LY.lines.map(function(l){return l.s||''}):String(r.plain||'').split(/\n/)}
+ function key(id,lines){var h=0,s=lines.join('\n');for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return id+'|'+DB.trLang+'|'+h}
+ function paint(on){tb.classList.toggle('on',on)}
+ function inject(arr){var ds=$('lyr').querySelectorAll('.ll');[].forEach.call(ds,function(d,i){var o=d.querySelector('.tr');if(o)o.remove();var t=arr[i];if(t&&t.trim()&&t.trim()!==(d.textContent||'').trim()){var sp=document.createElement('span');sp.className='tr';sp.textContent=t;d.appendChild(sp)}});var a=$('lyr').querySelector('.ll.on');if(a&&typeof lyrTick==='function')try{lyrTick(true)}catch(e){}}
+ function clear(){[].forEach.call($('lyr').querySelectorAll('.tr'),function(x){x.remove()})}
+ function request(){if(!LY.res||LY.res.none||!ST.id)return;var lines=src(),k=key(ST.id,lines);
+  if(TRC[k]){if(TRC[k].ok){inject(TRC[k].lines)}return}
+  if(busy)return;busy=true;tb.classList.add('busy');
+  if(DEMO||REM){setTimeout(function(){window.__tr(String(ST.id),DB.trLang,{ok:true,lines:lines.map(function(l){return l.trim()?'('+DB.trLang+') '+l:''}),src:'en'})},700);return}
+  if(!has('translate')){busy=false;tb.classList.remove('busy');toast('Para traducir instala la última versión de Nova Music');return}
+  nat('translate',String(ST.id),DB.trLang,lines.join('\n'),DB.deepKey||'')}
+ window.__tr=function(id,tl,r){busy=false;tb.classList.remove('busy');if(String(id)!==String(ST.id)||tl!==DB.trLang)return;var k=key(ST.id,src());
+  if(r&&r.ok){TRC[k]=r;if(DB.trOn)inject(r.lines)}else{DB.trOn=false;save();paint(false);toast('No se pudo traducir. '+(r&&r.err?'('+String(r.err).slice(0,60)+')':'Revisa tu internet.'))}};
+ var _ls=lyrShow;lyrShow=function(){_ls();paint(DB.trOn);if(DB.trOn)request()};
+ function lyrSheetAsk(){var h='<h3>Traducir la letra</h3><div class="sub">Aparece debajo de cada línea, en el idioma que elijas.</div><div class="chips" style="padding:0;margin-top:12px">'+LANGS.map(function(l){return '<button class="chip press'+(DB.trLang===l[0]?' on':'')+'" data-st="trl" data-v="'+l[0]+'">'+l[1]+'</button>'}).join('')+'</div>'+
+  '<div class="about" style="margin:14px 0 4px">Para traducir, la letra de la canción se envía a un servicio de traducción (el traductor gratuito de Google, o DeepL si pones tu clave en Ajustes). No se envía nada más. Las traducciones se guardan en el teléfono.</div><div class="btns" style="margin-top:10px"><button class="bt press" data-st="trgo" style="background:var(--acc);color:#fff">Traducir</button></div>';sheet(h)}
+ tb.onclick=function(){if(!LY.res||LY.res.none){toast('Esta canción no tiene letra para traducir');return}
+  if(!DB.trOk){lyrSheetAsk();return}
+  DB.trOn=!DB.trOn;save();paint(DB.trOn);if(DB.trOn)request();else clear()};
+ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st]');if(!el)return;var s=el.dataset.st,v=el.dataset.v,used=true;
+  if(s==='trl'){DB.trLang=v;save();var c=el.parentNode.querySelectorAll('.chip');[].forEach.call(c,function(x){x.classList.toggle('on',x===el)});TRC={}}
+  else if(s==='trgo'){DB.trOk=true;DB.trOn=true;save();closeSheet();paint(true);request()}
+  else if(s==='trlang'){pick('Idioma de la traducción',LANGS,DB.trLang,function(x){DB.trLang=x;save();TRC={};if(DB.trOn){clear();request()}})}
+  else if(s==='trkey'){sheet('<h3>Clave de DeepL</h3><div class="sub">Opcional. Con una clave gratuita de DeepL las traducciones son mejores y más estables. Se guarda solo en tu teléfono.</div><input id="dk" class="t" placeholder="Pega aquí tu clave (termina en :fx)" value="'+esc(DB.deepKey||'')+'" autocomplete="off" style="width:100%;padding:13px;border-radius:13px;border:0;background:var(--card);color:var(--tx);font:inherit;font-size:16px;margin:12px 0;user-select:text"><div class="btns"><button class="bt press" data-st="trkeysave" style="background:var(--acc);color:#fff">Guardar</button></div>')}
+  else if(s==='trkeysave'){DB.deepKey=($('dk').value||'').trim();save();closeSheet();toast(DB.deepKey?'Clave guardada':'Clave quitada');if(top().t==='settings')render('f')}
+  else used=false;
+  if(used){ev.stopPropagation();ev.preventDefault()}},true);
+ /* filas en Ajustes → Privacidad */
+ var _sh=settingsHtml;settingsHtml=function(){var h=_sh();var row=function(icn,l,v,s){return '<div class="sr press" data-st="'+s+'"><span class="si">'+ic(icn)+'</span><span class="sl">'+l+'</span><span class="sv">'+v+'</span>'+ic('chev','','font-size:13px;opacity:.5')+'</div>'};
+  var nm=(LANGS.filter(function(l){return l[0]===DB.trLang})[0]||LANGS[0])[1];
+  return h.replace('<div class="sgt">Privacidad</div><div class="sg">','<div class="sgt">Privacidad</div><div class="sg">'+row('lang','Idioma de la traducción',nm,'trlang')+row('mic','Clave de DeepL (opcional)',DB.deepKey?'Guardada':'—','trkey'))};
+ $('bSet').onclick=settings;
+})();
+
 $('bSet').onclick=settings;$('cQu').onclick=queueSheet;
 sendAudio();
 
