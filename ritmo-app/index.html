@@ -263,7 +263,7 @@ html[data-mode=claro] .sg,html[data-mode=claro] .tstc{background:#fff}
 html .th.on .thp{outline:2px solid var(--tx)}
 html .lt.hl svg.cat{color:var(--tx)}
 /* fuera de Biblioteca y Ajustes: todo gris, blanco y negro */
-html:not([data-view=lib]):not([data-view=settings]) [style*="gradient"]:not(.pbg):not(#glow){filter:grayscale(1)}
+html:not([data-view=lib]):not([data-view=settings]):not([data-view=home]):not([data-view=search]) [style*="gradient"]:not(.pbg):not(#glow){filter:grayscale(1)}
 html .sr .si,html .tstc .si{background:#2c2c2f!important;color:#fff!important}
 html[data-mode=claro] .sr .si,html[data-mode=claro] .tstc .si{background:#e4e4e6!important;color:#111!important}
 html [style*="#ff5a5a"],html [style*="#ff4f7b"]:not(.mx):not(.gc){color:var(--tx)!important}
@@ -300,7 +300,7 @@ html[data-view=lib] .sg>.sr:nth-child(6n+6) .si{background:var(--c6)!important;c
 /* reproductor: siempre oscuro, aunque el tema sea Blanco */
 html #pl{--tx:#fff;--mut:rgba(255,255,255,.62);--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--gl:rgba(255,255,255,.1);--gl2:rgba(255,255,255,.16);--gb:rgba(255,255,255,.2);--bg:#000;--acc:#fff;color:#fff}
 /* tema Blanco: tarjetas oscuras con texto blanco, brillo suave y bordes visibles */
-html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]) .mx,html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]) .gc,html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]) .qkt i{filter:grayscale(1) brightness(.62)}
+html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]):not([data-view=home]):not([data-view=search]) .mx,html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]):not([data-view=home]):not([data-view=search]) .gc,html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]):not([data-view=home]):not([data-view=search]) .qkt i{filter:grayscale(1) brightness(.62)}
 html[data-mode=claro] .mx,html[data-mode=claro] .mx b,html[data-mode=claro] .mx span,html[data-mode=claro] .gc,html[data-mode=claro] .gc b,html[data-mode=claro] .gc span,html[data-mode=claro] .qkt i{color:#fff!important}
 html[data-mode=claro] #glow{opacity:.3}
 html[data-mode=claro] #tabs,html[data-mode=claro] #mini{border:1px solid rgba(0,0,0,.1);box-shadow:0 12px 30px -14px rgba(0,0,0,.3)}
@@ -318,6 +318,15 @@ html[data-mode=claro] #toast{background:#fff;color:#111;border-color:rgba(0,0,0,
 html[data-mode=claro] .pt .ptc.add{border-color:rgba(0,0,0,.2)}
 html[data-mode=claro] .lc.on{box-shadow:0 0 0 3px #f7f7f7,0 0 0 5px #111}
 html[data-mode=claro] .demo{background:rgba(0,0,0,.05);color:rgba(0,0,0,.55)}
+/* COLOR también en Inicio y Buscar (botones y tarjetas) */
+html[data-view=home] .mix .mx:nth-child(4n+1),html[data-view=search] .mix .mx:nth-child(4n+1),html[data-view=home] .qkt:nth-child(4n+1) i{background:linear-gradient(135deg,#4a90ff,#1b3fd1)!important}
+html[data-view=home] .mix .mx:nth-child(4n+2),html[data-view=search] .mix .mx:nth-child(4n+2),html[data-view=home] .qkt:nth-child(4n+2) i{background:linear-gradient(135deg,#ff4d94,#c4126a)!important}
+html[data-view=home] .mix .mx:nth-child(4n+3),html[data-view=search] .mix .mx:nth-child(4n+3),html[data-view=home] .qkt:nth-child(4n+3) i{background:linear-gradient(135deg,#ffae1a,#e0560a)!important}
+html[data-view=home] .mix .mx:nth-child(4n+4),html[data-view=search] .mix .mx:nth-child(4n+4),html[data-view=home] .qkt:nth-child(4n+4) i{background:linear-gradient(135deg,#19e3a0,#00875a)!important}
+html[data-view=home] .mx,html[data-view=search] .mx,html[data-view=home] .qkt i{color:#fff!important}
+html[data-view=home] .sh2 span{color:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent);border-color:color-mix(in srgb,var(--c1) 45%,transparent)}
+html[data-view=search] .sh2 span{color:var(--c1)}
+html[data-view=home] .tstc .si{background:var(--c4)!important;color:#fff!important}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
