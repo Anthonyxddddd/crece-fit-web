@@ -825,6 +825,13 @@ if(loaded)render();
  aw.addEventListener('touchmove',function(){if(mode)clearTimeout(at)},{passive:true});['touchend','touchcancel'].forEach(function(n){aw.addEventListener(n,function(){clearTimeout(at)},{passive:true})});
 })();
 
+
+/* ===== tarjeta de prueba de actualización (se puede cerrar) ===== */
+var _homeT=home;home=function(){var r=_homeT();var v=window.APP_VERSION||0,k='tst'+v,seen=false;try{seen=!!localStorage.getItem(k)}catch(e){}
+ if(!seen)r.h=r.h.replace('<div class="qk">','<div class="tstc" data-tst="'+k+'"><span class="si" style="background:#34d399">'+ic('check')+'</span><div class="tl"><b>Actualización recibida</b><span>Contenido v'+v+' · la descarga funcionó</span></div><button class="ib press" data-tstx="'+k+'" aria-label="Cerrar">'+ic('x')+'</button></div><div class="qk">');return r};
+var stT=document.createElement('style');stT.textContent='.tstc{display:flex;align-items:center;gap:12px;margin:2px 18px 12px;padding:12px 12px 12px 14px;border-radius:16px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);animation:up .4s var(--ease) both}.tstc .si{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:17px;flex:none}.tstc .tl{flex:1;min-width:0}.tstc b{display:block;font-size:14.5px}.tstc span:not(.si){display:block;font-size:12.5px;color:var(--mut);margin-top:1px}.tstc .ib{width:34px;height:34px;color:var(--mut)}';document.head.appendChild(stT);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tstx]');if(!b)return;try{localStorage.setItem(b.dataset.tstx,'1')}catch(x){}var c=b.closest('.tstc');if(c){c.style.transition='opacity .25s,transform .25s';c.style.opacity='0';c.style.transform='translateY(-6px)';setTimeout(function(){c.remove()},260)}},true);
+if(loaded)render();
 $('bSet').onclick=settings;$('cQu').onclick=queueSheet;
 sendAudio();
 
