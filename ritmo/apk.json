@@ -1,1 +1,1 @@
-{"version": "0.22", "code": 22, "size": 182075, "date": "29/11/2026", "notes": ["Arreglo: al cambiar de canción desde la notificación ya sigue sonando"], "sha256": "d0ed372edfb112f03e94ceb6af4a90b4cf700bca34c4fa57ff27c686eb883e60"}
+{"version": "0.23", "code": 23, "size": 182075, "date": "29/11/2026", "notes": ["Arreglo de la interfaz: Ajustes y botones responden"], "sha256": "5c6cf348ccb7115c37824590ac2f98ac0f468066168a36fff2d260a326b0424f"}
