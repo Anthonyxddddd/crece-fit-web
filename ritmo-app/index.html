@@ -174,7 +174,7 @@ html body{background:var(--bg)}
 html #glow{position:fixed;left:-20%;right:-20%;top:-8%;height:78%;opacity:1;background:radial-gradient(70% 62% at 50% 0,var(--g1),transparent 78%),radial-gradient(46% 40% at 6% 18%,var(--g2),transparent 78%),radial-gradient(46% 40% at 96% 26%,var(--g2),transparent 78%);transition:background 1s;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
 html[data-mode=claro] #glow{opacity:.45}
 @keyframes cdrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2%,-3%,0) scale(1.08)}100%{transform:translate3d(-3%,2%,0) scale(1.03)}}
-html #main,html #hdr,html #mini,html #tabs{z-index:2}
+html #glow{pointer-events:none}html #app::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(120px + var(--sab));background:linear-gradient(180deg,transparent,rgba(0,0,0,.92) 70%);pointer-events:none;z-index:3}html[data-mode=claro] #app::after{background:linear-gradient(180deg,transparent,rgba(244,244,247,.95) 70%)}html[data-mode=azul] #app::after{background:linear-gradient(180deg,transparent,rgba(10,20,48,.95) 70%)}html #main{z-index:2}html #hdr{z-index:6}html #mini{z-index:4}html #tabs{z-index:5}
 html #main{padding-bottom:210px}
 html .lt{font-size:36px;font-weight:800;letter-spacing:-.04em}
 html .sh2 b{font-size:21px;font-weight:800;letter-spacing:-.03em}
@@ -195,19 +195,19 @@ html .chip{background:var(--gl);border:1px solid var(--gb);box-shadow:var(--shee
 html .chip.on{background:rgba(255,255,255,.92);color:#111;border-color:#fff}
 html .bt{background:var(--gl);border:1px solid var(--gb);box-shadow:var(--sheen);color:var(--tx);border-radius:20px}
 html .ib{background:var(--gl);border:1px solid var(--gb);box-shadow:var(--sheen);color:var(--tx)}
-html #hdr.sc{background:transparent;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-color:rgba(255,255,255,.12)}
+html #hdr.sc{background:rgba(0,0,0,.82);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-color:rgba(255,255,255,.12)}html[data-mode=claro] #hdr.sc{background:rgba(250,250,253,.9)}
 html #hdr .bk{color:var(--tx)}
 /* barra flotante y reproductor mini */
-html #tabs{left:16px;right:16px;bottom:calc(14px + var(--sab));border-radius:34px;padding:6px;background:var(--gl2);border:1px solid var(--gb);box-shadow:var(--sheen),0 18px 40px -16px rgba(0,0,0,.7);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7)}
+html #tabs{left:16px;right:16px;bottom:calc(14px + var(--sab));border-radius:34px;padding:6px;background:rgba(26,26,34,.88);border:1px solid var(--gb);box-shadow:var(--sheen),0 18px 40px -16px rgba(0,0,0,.7);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7)}
 html #tabs button{border-radius:28px;padding:9px 0 8px;color:var(--mut);font-weight:700;transition:background .3s var(--ease),color .3s}
 html #tabs button.on{color:var(--tx);background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px -8px rgba(0,0,0,.5)}
-html #mini{left:16px;right:16px;bottom:calc(86px + var(--sab));height:64px;border-radius:32px;background:var(--gl2);border:1px solid var(--gb);box-shadow:var(--sheen),0 18px 36px -16px rgba(0,0,0,.7);overflow:hidden;padding:0 8px 0 10px}
+html #mini{left:16px;right:16px;bottom:calc(86px + var(--sab));height:64px;border-radius:32px;background:rgba(34,34,46,.92);border:1px solid var(--gb);box-shadow:var(--sheen),0 18px 36px -16px rgba(0,0,0,.7);overflow:hidden;padding:0 8px 0 10px}
 html #mini .cv{border-radius:50%;width:46px;height:46px;box-shadow:0 0 22px 2px var(--halo)}
 html #mini .pr{height:3px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));border-radius:0 3px 3px 0}
 html #mini .ib{background:transparent;border:0;box-shadow:none}
 /* hojas y avisos */
 html #sh{background:rgba(24,24,40,.62);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);border:1px solid var(--gb);border-bottom:0;border-radius:34px 34px 0 0;box-shadow:var(--sheen)}
-html[data-mode=claro] #sh{background:rgba(255,255,255,.78)}
+html[data-mode=claro] #sh{background:rgba(255,255,255,.78)}html[data-mode=claro] #tabs,html[data-mode=claro] #mini{background:rgba(255,255,255,.9)}
 html #toast{background:var(--gl2);border:1px solid var(--gb);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--sheen);color:var(--tx);border-radius:24px}
 /* reproductor */
 html #pl{padding-left:22px;padding-right:22px}
