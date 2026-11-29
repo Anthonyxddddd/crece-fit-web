@@ -1,1 +1,1 @@
-{"version": "0.17", "code": 17, "size": 198459, "date": "29/11/2026", "notes": ["Cambiar de canción deslizando la carátula, menú al mantener pulsado y sin vibración"], "sha256": "fcd14b7b48f207481db279a0de3033986e8a58a56f4947703dac19b4522dc1ff"}
+{"version": "0.18", "code": 18, "size": 202555, "date": "29/11/2026", "notes": ["Al cerrar la app desde aplicaciones recientes se detiene la música y se apaga todo"], "sha256": "081ef7bd54e4ad21d93770ebd25fdd8a196cb165c5456405a980542fa3aec223"}
