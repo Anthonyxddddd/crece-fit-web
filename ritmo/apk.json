@@ -1,1 +1,1 @@
-{"version": "0.23", "code": 23, "size": 182075, "date": "29/11/2026", "notes": ["Arreglo de la interfaz: Ajustes y botones responden"], "sha256": "5c6cf348ccb7115c37824590ac2f98ac0f468066168a36fff2d260a326b0424f"}
+{"version": "0.24", "code": 24, "size": 186171, "date": "29/11/2026", "notes": ["Los botones aleatorio y repetir de la notificación muestran un punto cuando están activos"], "sha256": "55db9b884d1f5d6ca6f11ba775f8cbb40d6dd441dea814a1a8b67b405c0fba50"}
