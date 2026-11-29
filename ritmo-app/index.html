@@ -250,10 +250,10 @@ html .pbg.on{filter:none}
 html .row.on{background:rgba(255,255,255,.07)}
 
 
-/* ===== TEMAS (negro, blanco, negro total) + COLORES VIVOS EN LOS BOTONES ===== */
-:root{--bg:#0d0d0d;--bg2:#161616;--sheet:#161616;--card:rgba(255,255,255,.07);--acc:#3d8bff;--c1:#3d8bff;--c2:#ff2d75;--c3:#ff9500;--c4:#00d68f;--c5:#9b5cff;--c6:#00c2ff;--c7:#ffc400;--c8:#ff453a}
+/* ===== TEMAS (negro, blanco, negro total): todo en blanco y negro; color solo en Biblioteca y Ajustes ===== */
+:root{--bg:#0d0d0d;--bg2:#161616;--sheet:#161616;--card:rgba(255,255,255,.07);--acc:#fff;--c1:#3d8bff;--c2:#ff2d75;--c3:#ff9500;--c4:#00d68f;--c5:#9b5cff;--c6:#00c2ff;--c7:#ffc400;--c8:#ff453a}
 html[data-mode=amoled]{--bg:#000;--bg2:#0a0a0a;--sheet:#101010}
-html[data-mode=claro]{--bg:#f7f7f7;--bg2:#fff;--sheet:#fff;--tx:#111;--mut:rgba(0,0,0,.55);--card:rgba(0,0,0,.05);--line:rgba(0,0,0,.09);--acc:#0a57e6}
+html[data-mode=claro]{--bg:#f7f7f7;--bg2:#fff;--sheet:#fff;--tx:#111;--mut:rgba(0,0,0,.55);--card:rgba(0,0,0,.05);--line:rgba(0,0,0,.09);--acc:#111}
 html:not([data-mode=claro]) body{background:var(--bg)}
 html[data-mode=claro] body{background:#f7f7f7;color:#111}
 html[data-mode=claro] #tabs{background:rgba(255,255,255,.94)}
@@ -262,39 +262,41 @@ html[data-mode=claro] #hdr.sc{background:#f7f7f7}
 html[data-mode=claro] .sg,html[data-mode=claro] .tstc{background:#fff}
 html .th.on .thp{outline:2px solid var(--tx)}
 html .lt.hl svg.cat{color:var(--tx)}
-/* tarjetas de acceso rápido: cada una de un color vivo */
-html .mix .mx:nth-child(4n+1),html .qkt:nth-child(4n+1) i{background:linear-gradient(135deg,#4a90ff,#1b3fd1)!important}
-html .mix .mx:nth-child(4n+2),html .qkt:nth-child(4n+2) i{background:linear-gradient(135deg,#ff4d94,#c4126a)!important}
-html .mix .mx:nth-child(4n+3),html .qkt:nth-child(4n+3) i{background:linear-gradient(135deg,#ffae1a,#e0560a)!important}
-html .mix .mx:nth-child(4n+4),html .qkt:nth-child(4n+4) i{background:linear-gradient(135deg,#19e3a0,#00875a)!important}
-html .mx,html .qkt i{color:#fff!important}
-/* iconos de Ajustes y Biblioteca: un color vivo por fila */
-html .sg>.sr:nth-child(6n+1) .si{background:var(--c1)!important;color:#fff!important}
-html .sg>.sr:nth-child(6n+2) .si{background:var(--c4)!important;color:#fff!important}
-html .sg>.sr:nth-child(6n+3) .si{background:var(--c3)!important;color:#fff!important}
-html .sg>.sr:nth-child(6n+4) .si{background:var(--c5)!important;color:#fff!important}
-html .sg>.sr:nth-child(6n+5) .si{background:var(--c2)!important;color:#fff!important}
-html .sg>.sr:nth-child(6n+6) .si{background:var(--c6)!important;color:#fff!important}
-html .tstc .si{background:var(--c4)!important;color:#fff!important}
-/* botones principales */
-html .bt.p,html .chip.on{background:var(--c1);color:#fff;border-color:var(--c1)}
-html .btns .bt:nth-child(1){background:var(--c1);color:#fff;border-color:var(--c1)}
-html .btns .bt:nth-child(2){background:color-mix(in srgb,var(--c5) 24%,transparent);color:var(--c5);border-color:color-mix(in srgb,var(--c5) 55%,transparent)}
-html[data-mode=claro] .btns .bt:nth-child(2){color:#6b2fe0}
-html .npl{background:linear-gradient(135deg,#9b5cff,#5b2bd9);border-color:transparent;color:#fff}
-html .sh2 span{color:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent);border-color:color-mix(in srgb,var(--c1) 45%,transparent)}
-html .tg.on{background:var(--c4)}
-html #tabs button.on{color:var(--tx)}
-html #tabs button.on svg{color:var(--c1)}
-html #pl .ctl #cSh.on,html #pl .ctl #cRe.on{color:var(--c4)}
-html #cFav.on,html #cFav.on svg{color:var(--c2)}
-html #pl .ctl button.pp{background:#fff;color:#111}
-html .mi:nth-child(6n+1) svg{color:var(--c1)}html .mi:nth-child(6n+2) svg{color:var(--c5)}html .mi:nth-child(6n+3) svg{color:var(--c2)}
-html .mi:nth-child(6n+4) svg{color:var(--c3)}html .mi:nth-child(6n+5) svg{color:var(--c6)}html .mi:nth-child(6n+6) svg{color:var(--c4)}
-html .mi.dg,html .mi.dg svg{color:var(--c8)!important}
-html #mini .pr{background:var(--c1)}
-html #hdr .bk{color:var(--c1)}
-html .th.on span{color:var(--tx)}
+/* fuera de Biblioteca y Ajustes: todo gris, blanco y negro */
+html:not([data-view=lib]):not([data-view=settings]) [style*="gradient"]:not(.pbg):not(#glow){filter:grayscale(1)}
+html .sr .si,html .tstc .si{background:#2c2c2f!important;color:#fff!important}
+html[data-mode=claro] .sr .si,html[data-mode=claro] .tstc .si{background:#e4e4e6!important;color:#111!important}
+html [style*="#ff5a5a"],html [style*="#ff4f7b"]{color:var(--tx)!important}
+html #qb{color:var(--tx)!important;border-color:var(--gb)!important;background:var(--gl)!important}
+html .bt.p,html .chip.on{background:#fff;color:#111;border-color:#fff}
+html[data-mode=claro] .bt.p,html[data-mode=claro] .chip.on{background:#111;color:#fff;border-color:#111}
+html .btns .bt:nth-child(1){background:#fff;color:#111;border-color:#fff}
+html[data-mode=claro] .btns .bt:nth-child(1){background:#111;color:#fff;border-color:#111}
+html .btns .bt:nth-child(2){background:var(--card);color:var(--tx)}
+html .sh2 span{color:var(--tx)}
+html .tg.on{background:#fff}html .tg.on::after,html .tg.on i{background:#111}
+html[data-mode=claro] .tg.on{background:#111}
+html #tabs button.on,html #tabs button.on svg{color:var(--tx)}
+html #mini .pr{background:var(--tx)}
+html #hdr .bk,html .ib{color:var(--tx)}
+html .mi svg,html .mi.dg,html .mi.dg svg{color:var(--tx)!important}
+html .demo{background:var(--gl);color:var(--mut)}
+html #toast{border-color:var(--gb)}
+/* COLOR: solo Biblioteca y Ajustes */
+html[data-view=settings] .sg>.sr:nth-child(6n+1) .si{background:var(--c1)!important;color:#fff!important}
+html[data-view=settings] .sg>.sr:nth-child(6n+2) .si{background:var(--c4)!important;color:#fff!important}
+html[data-view=settings] .sg>.sr:nth-child(6n+3) .si{background:var(--c3)!important;color:#fff!important}
+html[data-view=settings] .sg>.sr:nth-child(6n+4) .si{background:var(--c5)!important;color:#fff!important}
+html[data-view=settings] .sg>.sr:nth-child(6n+5) .si{background:var(--c2)!important;color:#fff!important}
+html[data-view=settings] .sg>.sr:nth-child(6n+6) .si{background:var(--c6)!important;color:#fff!important}
+html[data-view=settings] .tg.on{background:var(--c4)}
+html[data-view=settings] .tg.on::after,html[data-view=settings] .tg.on i{background:#fff}
+html[data-view=lib] .sg>.sr:nth-child(6n+1) .si{background:var(--c1)!important;color:#fff!important}
+html[data-view=lib] .sg>.sr:nth-child(6n+2) .si{background:var(--c4)!important;color:#fff!important}
+html[data-view=lib] .sg>.sr:nth-child(6n+3) .si{background:var(--c3)!important;color:#fff!important}
+html[data-view=lib] .sg>.sr:nth-child(6n+4) .si{background:var(--c5)!important;color:#fff!important}
+html[data-view=lib] .sg>.sr:nth-child(6n+5) .si{background:var(--c2)!important;color:#fff!important}
+html[data-view=lib] .sg>.sr:nth-child(6n+6) .si{background:var(--c6)!important;color:#fff!important}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -373,7 +375,7 @@ var DB={fav:{},lists:[],sort:'t',acc:0,mode:'oscuro',plays:{},recent:[],speed:1,
 try{var sv=JSON.parse(localStorage.getItem('ritmo2')||localStorage.getItem('ritmo')||'{}');for(var k in sv)DB[k]=sv[k]}catch(e){}
 if(typeof DB.theme==='number'&&DB.acc===0)DB.acc=0;
 function save(){try{localStorage.setItem('ritmo2',JSON.stringify(DB))}catch(e){}}
-function look(){if(DB.mode!=='claro'&&DB.mode!=='amoled')DB.mode='oscuro';document.documentElement.style.setProperty('--acc',DB.mode==='claro'?'#0a57e6':'#3d8bff');document.documentElement.setAttribute('data-mode',DB.mode);nat('bars',DB.mode==='claro')}
+function look(){if(DB.mode!=='claro'&&DB.mode!=='amoled')DB.mode='oscuro';document.documentElement.style.setProperty('--acc',DB.mode==='claro'?'#111111':'#ffffff');document.documentElement.setAttribute('data-mode',DB.mode);nat('bars',DB.mode==='claro')}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2200)}
 function fmt(ms){ms=Math.max(0,Math.floor(ms/1000));var m=Math.floor(ms/60),s=ms%60;return m+':'+(s<10?'0':'')+s}
 function mins(ms){var m=Math.round(ms/60000);return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'}
@@ -1110,6 +1112,13 @@ function createPlaylist(then){
   var c=$('libc');c.innerHTML=tabHtml(k);try{observe(c)}catch(e){}
  },true);
 })();
+
+/* ===== marca la pantalla actual para decidir dónde hay color ===== */
+(function(){
+ function mark(){try{document.documentElement.setAttribute('data-view',top().t||'')}catch(e){}}
+ var _rndV=render;render=function(d){var r=_rndV(d);mark();return r};mark();
+})();
+
 window.__R={uniqLib:uniqLib,P:P,render:render,nav:nav,go:go,get ST(){return ST},DB:DB};
 })();
 </script>
