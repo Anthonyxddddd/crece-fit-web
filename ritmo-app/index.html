@@ -618,10 +618,17 @@ function eqSheet(){var info={n:5,min:-1500,max:1500,f:[60,230,910,3600,14000]};t
  for(var b=0;b<info.n;b++){var f=info.f[b];h+='<div class="eqr"><label>'+(f>=1000?(f/1000)+' kHz':f+' Hz')+'</label><input type="range" class="ez" data-b="'+b+'" min="'+info.min+'" max="'+info.max+'" step="50" value="'+(lv[b]||0)+'"></div>'}
  if(!has('eq'))h+='<div class="about">'+(REM?'El ecualizador solo está disponible en la app del teléfono.':'Para usar el ecualizador instala la última versión de Nova Music.')+'</div>';sheet(h);
  [].forEach.call($('sh').querySelectorAll('.ez'),function(e){e.oninput=function(){DB.eq.lv[+e.dataset.b]=+e.value;DB.eq.on=true;save();P.eq();var t=$('sh').querySelector('.tg');if(t)t.classList.add('on');onState()}})}
-function queueSheet(){var t=BY[ST.id];var h='<h3>A continuación</h3><div class="sub">'+(ST.shuffle?'Orden aleatorio':'En orden')+'</div>';
+function queueSheet(){var t=BY[ST.id];var qq=ST.q||[];try{var al=nat('queueAll');if(al){al=JSON.parse(al);if(al.length)qq=al}}catch(e){}
+ var h='<h3>A continuación</h3><div class="sub">'+(ST.shuffle?'Orden aleatorio':'En orden')+(qq.length?' · '+plural(qq.length,'canción','canciones'):'')+'</div>';
  if(t)h+='<div class="sh-h" style="border:0">'+cover(t.i,t.a+t.al)+'<div class="rt" style="flex:1;min-width:0"><span style="color:var(--acc)">Sonando ahora</span><b>'+esc(t.t)+'</b></div></div>';
- var qq=ST.q||[];if(!qq.length)h+='<div class="about">No hay más canciones en la cola.'+(has('jump')?'':' Para ver la cola instala la última versión de Nova Music.')+'</div>';
- h+=qq.map(function(id,k){var x=BY[id];if(!x)return '';return '<div class="row press" data-jq="'+((ST.qo||0)+k)+'" style="padding:6px 0">'+cover(x.i,x.a+x.al,'width:46px;height:46px')+'<div class="rt"><b>'+esc(x.t)+'</b><span>'+esc(x.a)+'</span></div></div>'}).join('');sheet(h);observe($('sh'))}
+ if(!qq.length)h+='<div class="about">No hay más canciones en la cola.'+(has('jump')?'':' Para ver la cola instala la última versión de Nova Music.')+'</div>';
+ window.__QQ=qq;window.__QN=120;
+ function qrows(from,to){return qq.slice(from,to).map(function(id,k){var x=BY[id];if(!x)return '';return '<div class="row press" data-jq="'+((ST.qo||0)+from+k)+'" style="padding:6px 0">'+cover(x.i,x.a+x.al,'width:46px;height:46px')+'<div class="rt"><b>'+esc(x.t)+'</b><span>'+esc(x.a)+'</span></div></div>'}).join('')}
+ window.__qrows=qrows;
+ h+='<div id="qrows">'+qrows(0,120)+'</div>';
+ if(qq.length>120)h+='<button class="bt press" id="qmore" style="width:100%;margin:10px 0">Mostrar más ('+(qq.length-120)+' restantes)</button>';
+ sheet(h);observe($('sh'));
+ var mb=$('qmore');if(mb)mb.onclick=function(){var f=window.__QN,t2=Math.min(window.__QQ.length,f+200);$('qrows').insertAdjacentHTML('beforeend',window.__qrows(f,t2));window.__QN=t2;observe($('qrows'));if(t2>=window.__QQ.length)mb.remove();else mb.textContent='Mostrar más ('+(window.__QQ.length-t2)+' restantes)'}}
 
 function remoteSheet(start){var inf={};try{inf=JSON.parse(start?nat('remoteStart'):nat('remoteInfo'))||{}}catch(e){}
  if(!inf.on){sheet('<h3>Escuchar en la computadora</h3><div class="sub">Usa tu música del teléfono en el navegador de tu PC, sin copiar ni instalar canciones.</div><div class="about" style="margin:14px 0">Funciona por tu Wi-Fi: el teléfono y la computadora deben estar en la misma red. Nada sale a internet y solo entra quien tenga el PIN. Mientras esté activado, deja la app abierta.</div><div class="btns"><button class="bt press" data-s="rmon" style="background:var(--acc);color:#fff">Activar</button></div>');return}
