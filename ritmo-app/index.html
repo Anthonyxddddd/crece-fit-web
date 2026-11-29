@@ -1067,6 +1067,41 @@ function createPlaylist(then){
  document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-newpl],[data-newlist]');if(!el)return;ev.stopPropagation();ev.preventDefault();createPlaylist()},true);
 })();
 
+
+/* ===== Biblioteca nueva: pestañas y playlists a la vista ===== */
+(function(){
+ var TABS=[['lists','Playlists'],['artists','Artistas'],['albums','Álbumes'],['songs','Canciones'],['genres','Géneros'],['more','Más']];
+ var LT='lists';try{LT=localStorage.getItem('libtab')||'lists'}catch(e){}
+ if(!TABS.some(function(t){return t[0]===LT}))LT='lists';
+ var st=document.createElement('style');st.textContent='.lt.lh{display:flex;align-items:center;justify-content:space-between;gap:10px}.lt.lh .ib{width:42px;height:42px;background:var(--c1,#3d8bff);color:#fff;border:0;box-shadow:none;font-size:22px}.libtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 12px;scrollbar-width:none;position:sticky;top:calc(var(--sat) + 44px);z-index:3;background:var(--bg)}.libtabs::-webkit-scrollbar{display:none}.libtabs button{flex:none;padding:9px 17px;border-radius:99px;background:var(--card);font-size:14.5px;font-weight:600;color:var(--mut);border:1px solid transparent}.libtabs button.on{background:var(--tx);color:var(--bg)}.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:4px 18px}.pt{min-width:0;animation:up .4s var(--ease) both}.pt .ptc{aspect-ratio:1;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;background:var(--card);position:relative}.pt .ptc .cv{width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none!important;border:0!important}.pt .ptc.one{display:block}.pt .ptc.one .cv{position:absolute;inset:0}.pt .ptc.ic{display:grid;place-items:center;color:#fff}.pt .ptc.ic svg{font-size:54px}.pt .ptc.add{border:2px dashed var(--line);background:transparent;color:var(--tx);display:grid;place-items:center}.pt .ptc.add svg{font-size:46px;opacity:.85}.pt b{display:block;font-size:15px;font-weight:700;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt span.s{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}.pgt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:18px 22px 8px}.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:4px 18px}.cgrid .cd{width:100%!important}.cgrid .cd .cv{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:50%!important}.cgrid .cd b,.cgrid .cd span{text-align:center}';document.head.appendChild(st);
+ function pcover(tr,name){var u=[],seen={};tr.forEach(function(t){if(u.length<4&&!seen[t.i]){seen[t.i]=1;u.push(t)}});
+  if(!u.length)return '<div class="ptc ic" style="background:'+grad(name)+'">'+ic('list')+'</div>';
+  if(u.length<4)return '<div class="ptc one">'+cover(u[0].i,name)+'</div>';
+  return '<div class="ptc">'+u.map(function(t){return cover(t.i,name)}).join('')+'</div>'}
+ function tabLists(){
+  var h='<div class="pgrid"><div class="pt press" data-newpl="1"><div class="ptc add">'+ic('plus')+'</div><b>Crear playlist</b><span class="s">Nueva</span></div>';
+  DB.lists.forEach(function(l,k){var tr=lt(l);h+='<div class="pt press" data-ls="'+k+'" style="animation-delay:'+Math.min(k,8)*35+'ms">'+pcover(tr,l.name)+'<b>'+esc(l.name)+'</b><span class="s">'+plural(tr.length,'canción','canciones')+'</span></div>'});
+  h+='</div><div class="pgt">Automáticas</div><div class="pgrid">';
+  var sm=[['fav','Favoritas','heart','linear-gradient(135deg,#ff4d94,#c4126a)'],['rec','Recientes','clock','linear-gradient(135deg,#19e3a0,#00875a)'],['top','Más reproducidas','bolt','linear-gradient(135deg,#ffae1a,#e0560a)'],['unheard','Para descubrir','star','linear-gradient(135deg,#4a90ff,#1b3fd1)'],['short','Cortas','timer','linear-gradient(135deg,#00c2ff,#0a6fa8)'],['long','Largas','clock','linear-gradient(135deg,#9b5cff,#5b2bd9)']];
+  sm.forEach(function(x,i){h+='<div class="pt press" data-go="'+x[0]+'" style="animation-delay:'+i*35+'ms"><div class="ptc ic" style="background:'+x[3]+'">'+ic(x[2])+'</div><b>'+x[1]+'</b><span class="s">'+(x[0]==='fav'?plural(favs().length,'canción','canciones'):'Lista automática')+'</span></div>'});
+  return h+'</div>'}
+ function tabArtists(){var ar=artists();if(!ar.length)return '<div class="empty">Aún no hay artistas.</div>';return '<div class="cgrid">'+ar.map(function(x,k){var id='R'+x.key;HOLD[id]=x;return '<div class="cd ar press" data-ar="'+esc(id)+'" style="animation-delay:'+Math.min(k,10)*25+'ms">'+cover(x.tr[0].i,x.name)+'<b>'+esc(x.name)+'</b><span>'+plural(x.tr.length,'canción','canciones')+'</span></div>'}).join('')+'</div>'}
+ function tabMore(){var h='<div class="sg" style="margin-top:4px">';
+  var rows_=[['tag','Carpetas',foldersList().length,'data-tab2="folders"'],['disc','Canciones repetidas',dupGroups().length,'data-tab2="dups"'],['note','Sin carátula',null,'data-tab2="nocover"'],['star','Tu resumen',null,'data-tab2="recap"'],['heart','Favoritas',favs().length,'data-go="fav"'],['clock','Escuchadas recientemente',null,'data-go="rec"']];
+  rows_.forEach(function(r){h+=lr2(r[0],'#444',r[1],r[2],r[3])});return h+'</div>'}
+ lib=function(){
+  var h='<div class="lt lh"><span>Biblioteca</span><button class="ib press" data-newpl="1" aria-label="Crear playlist">'+ic('plus')+'</button></div>'+demoBan();
+  h+='<div class="libtabs">'+TABS.map(function(t){return '<button class="press'+(LT===t[0]?' on':'')+'" data-lt="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
+  if(LT==='lists')h+=tabLists();
+  else if(LT==='artists')h+=tabArtists();
+  else if(LT==='albums'){var al=albums();h+=al.length?grid(al,'al'):'<div class="empty">Aún no hay álbumes.</div>'}
+  else if(LT==='songs')h+=actBtns()+rows(srt(LIB));
+  else if(LT==='genres'){var gl=realGenres();h+=gl.length?'<div class="pgrid">'+gl.map(gcard).join('')+'</div>':'<div class="empty">Tus canciones aún no tienen género.</div>'}
+  else h+=tabMore();
+  return {t:'Biblioteca',h:h}};
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-lt]');if(!b)return;ev.stopPropagation();ev.preventDefault();LT=b.dataset.lt;try{localStorage.setItem('libtab',LT)}catch(e){}render('f')},true);
+})();
+
 window.__R={uniqLib:uniqLib,P:P,render:render,nav:nav,go:go,get ST(){return ST},DB:DB};
 })();
 </script>
