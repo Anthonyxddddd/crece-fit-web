@@ -221,6 +221,33 @@ html #pl .ctl #cSh,html #pl .ctl #cRe{background:transparent;border:0;box-shadow
 html #pl .pbar button{background:var(--gl);border:1px solid var(--gb);border-radius:99px;padding:8px 14px;box-shadow:var(--sheen)}
 html #pl input.sk{height:8px;border-radius:8px}
 html .pbg.on{filter:saturate(1.2)}
+
+/* ===== LIGERA: sin desenfoques ni animaciones pesadas (para teléfonos modestos) ===== */
+html *,html *::before,html *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root{--gl:rgba(255,255,255,.075);--gl2:#1b1b22;--gb:rgba(255,255,255,.12);--sheen:none}
+html[data-mode=claro]{--gl:rgba(0,0,0,.05);--gl2:#ffffff;--gb:rgba(0,0,0,.09);--sheen:none}
+html #glow{animation:none!important;-webkit-mask-image:none;mask-image:none;background:radial-gradient(75% 55% at 50% 0,var(--g1),transparent 80%)}
+html .sg,html .tstc{background:#141418}
+html[data-mode=claro] .sg,html[data-mode=claro] .tstc{background:#fff}
+html .sg>.sr{border-bottom:1px solid rgba(255,255,255,.07)}
+html .mx,html .gc{box-shadow:none}
+html .mx::after{display:none}
+html .cd .cv,html .cv.big,html .row .cv,html .hero .cv{box-shadow:none}
+html .sh2 span,html .chip,html .bt,html .ib{box-shadow:none}
+html #tabs{background:#121217;box-shadow:none;border-color:rgba(255,255,255,.1)}
+html #mini{background:#1a1a21;box-shadow:none}
+html #mini .cv{box-shadow:none}
+html #hdr.sc{background:#000}
+html #sh{background:#17171d;box-shadow:none}
+html[data-mode=claro] #tabs,html[data-mode=claro] #mini{background:#fff}
+html[data-mode=claro] #sh{background:#fff}
+html #toast{background:#1d1d25;box-shadow:none}
+html #art{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+html #pl .meta{background:rgba(255,255,255,.07);box-shadow:none}
+html #pl .ctl button,html #pl .pbar button,html #pt1 #pSrc{box-shadow:none}
+html #pl .ctl button.pp{box-shadow:none}
+html .pbg.on{filter:none}
+html .row.on{background:rgba(255,255,255,.07)}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
