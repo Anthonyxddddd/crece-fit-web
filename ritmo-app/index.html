@@ -832,6 +832,23 @@ var _homeT=home;home=function(){var r=_homeT();var v=window.APP_VERSION||0,k='ts
 var stT=document.createElement('style');stT.textContent='.tstc{display:flex;align-items:center;gap:12px;margin:2px 18px 12px;padding:12px 12px 12px 14px;border-radius:16px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);animation:up .4s var(--ease) both}.tstc .si{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:17px;flex:none}.tstc .tl{flex:1;min-width:0}.tstc b{display:block;font-size:14.5px}.tstc span:not(.si){display:block;font-size:12.5px;color:var(--mut);margin-top:1px}.tstc .ib{width:34px;height:34px;color:var(--mut)}';document.head.appendChild(stT);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tstx]');if(!b)return;try{localStorage.setItem(b.dataset.tstx,'1')}catch(x){}var c=b.closest('.tstc');if(c){c.style.transition='opacity .25s,transform .25s';c.style.opacity='0';c.style.transform='translateY(-6px)';setTimeout(function(){c.remove()},260)}},true);
 if(loaded)render();
+
+/* ===== calidad de audio entre el título y el corazón ===== */
+(function(){
+ var QU={},meta=document.querySelector('#pl .meta'),tx=meta.querySelector('.tx'),fav=$('cFav');
+ var qb=document.createElement('button');qb.id='qb';qb.className='press';qb.style.display='none';meta.insertBefore(qb,fav);
+ var st=document.createElement('style');st.textContent='#qb{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:58px;padding:5px 9px;border-radius:12px;color:#fff;background:rgba(255,255,255,.1);border:1px solid var(--qc,rgba(255,255,255,.3));line-height:1.1;position:relative;overflow:hidden}#qb b{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--qc,#fff)}#qb span{font-size:10.5px;font-weight:600;opacity:.85;white-space:nowrap}#qb::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--qc,transparent),transparent 70%);opacity:.16}#qb.q-ll{--qc:#f5c451}#qb.q-hi{--qc:#34d399}#qb.q-md{--qc:#60a5fa}#qb.q-lo{--qc:#f59e0b}#qb.q-ll b::after{content:" \\2726";font-size:10px}';document.head.appendChild(st);
+ function tier(o){if(o.l)return['ll','Sin pérdida'];var k=o.k||0;if(k>=256)return['hi','Alta calidad'];if(k>=160)return['md','Calidad media'];if(k>0)return['lo','Calidad baja'];return['md','Calidad media']}
+ function paintQ(){var o=QU[ST.id];if(!o){qb.style.display='none';return}var t=tier(o);qb.className='press q-'+t[0];qb.innerHTML='<b>'+esc(o.f)+'</b><span>'+(o.l?(o.h?(o.h/1000).toFixed(1).replace('.0','')+' kHz':'Sin pérdida'):(o.k?o.k+' kbps':'—'))+'</span>';qb.style.display='flex'}
+ function ask(id){if(!id||QU[id]!==undefined)return;if(DEMO){var d=[{f:'MP3',k:320,h:44100,l:false},{f:'FLAC',k:1411,h:44100,l:true},{f:'M4A',k:256,h:44100,l:false},{f:'MP3',k:128,h:44100,l:false},{f:'OPUS',k:96,h:48000,l:false}];QU[id]=d[id%d.length];paintQ();return}if(!has('quality'))return;QU[id]=null;nat('quality',String(id))}
+ var _q=window.__qual;window.__qual=function(id,o){QU[id]=o||null;if(String(ST.id)===String(id))paintQ()};
+ var _os7=onState;onState=function(s){_os7(s);if(ST.id){if(QU[ST.id]===undefined)ask(ST.id);else paintQ()}};
+ qb.onclick=function(){var o=QU[ST.id];if(!o)return;var t=tier(o);sheet('<h3>Calidad de audio</h3><div class="sub">Datos del archivo que estás escuchando</div><div class="sg" style="margin:14px 0 4px">'+
+  [['Formato',o.f],['Tasa de bits',o.k?o.k+' kbps':'No disponible'],o.h?['Frecuencia de muestreo',(o.h/1000).toFixed(1).replace('.0','')+' kHz']:null,['Calidad',t[1]]].filter(Boolean).map(function(r){return '<div class="sr"><span class="sl">'+r[0]+'</span><span class="sv" style="color:var(--tx);font-weight:600">'+esc(r[1])+'</span></div>'}).join('')+'</div>'+
+  '<div class="about" style="margin-top:10px">'+(o.l?'Este archivo conserva todo el sonido original (formato sin pérdida).':o.k>=256?'Es una tasa de bits alta: casi no se nota diferencia con el original.':o.k>=160?'Calidad buena para el uso diario.':'Tasa de bits baja: puedes notar menos detalle en agudos y graves.')+'</div>')};
+ if(ST.id)ask(ST.id);
+})();
+
 $('bSet').onclick=settings;$('cQu').onclick=queueSheet;
 sendAudio();
 
