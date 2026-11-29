@@ -1089,19 +1089,27 @@ function createPlaylist(then){
  function tabMore(){var h='<div class="sg" style="margin-top:4px">';
   var rows_=[['tag','Carpetas',foldersList().length,'data-tab2="folders"'],['disc','Canciones repetidas',dupGroups().length,'data-tab2="dups"'],['note','Sin carátula',null,'data-tab2="nocover"'],['star','Tu resumen',null,'data-tab2="recap"'],['heart','Favoritas',favs().length,'data-go="fav"'],['clock','Escuchadas recientemente',null,'data-go="rec"']];
   rows_.forEach(function(r){h+=lr2(r[0],'#444',r[1],r[2],r[3])});return h+'</div>'}
+ function tabHtml(k){
+  if(k==='lists')return tabLists();
+  if(k==='artists')return tabArtists();
+  if(k==='albums'){var al=albums();return al.length?grid(al,'al'):'<div class="empty">Aún no hay álbumes.</div>'}
+  if(k==='genres'){var gl=realGenres();return gl.length?'<div class="pgrid">'+gl.map(gcard).join('')+'</div>':'<div class="empty">Tus canciones aún no tienen género.</div>'}
+  if(k==='songs')return actBtns()+rows(srt(LIB));
+  return tabMore()}
+ var CATS=[['lists','Playlists','list','linear-gradient(135deg,#9b5cff,#5b2bd9)',function(){return DB.lists.length}],['artists','Artistas','user','linear-gradient(135deg,#4a90ff,#1b3fd1)',function(){return artists().length}],['albums','Álbumes','disc','linear-gradient(135deg,#ff4d94,#c4126a)',function(){return albums().length}],['songs','Canciones','note','linear-gradient(135deg,#19e3a0,#00875a)',function(){return LIB.length}],['genres','Géneros','tag','linear-gradient(135deg,#ffae1a,#e0560a)',function(){return realGenres().length}],['more','Más','star','linear-gradient(135deg,#00c2ff,#0a6fa8)',function(){return null}]];
  lib=function(){
   var h='<div class="lt lh"><span>Biblioteca</span><button class="ib press" data-newpl="1" aria-label="Crear playlist">'+ic('plus')+'</button></div>'+demoBan();
-  h+='<div class="libtabs">'+TABS.map(function(t){return '<button class="press'+(LT===t[0]?' on':'')+'" data-lt="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
-  if(LT==='lists')h+=tabLists();
-  else if(LT==='artists')h+=tabArtists();
-  else if(LT==='albums'){var al=albums();h+=al.length?grid(al,'al'):'<div class="empty">Aún no hay álbumes.</div>'}
-  else if(LT==='songs')h+=actBtns()+rows(srt(LIB));
-  else if(LT==='genres'){var gl=realGenres();h+=gl.length?'<div class="pgrid">'+gl.map(gcard).join('')+'</div>':'<div class="empty">Tus canciones aún no tienen género.</div>'}
-  else h+=tabMore();
+  h+='<div class="lcats">'+CATS.map(function(c){var n=c[4]();return '<button class="lc press'+(LT===c[0]?' on':'')+'" data-lt="'+c[0]+'" style="background:'+c[3]+'">'+ic(c[2])+'<b>'+c[1]+'</b>'+(n==null?'':'<i>'+n+'</i>')+'</button>'}).join('')+'</div>';
+  h+='<div id="libc">'+tabHtml(LT)+'</div>';
   return {t:'Biblioteca',h:h}};
- document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-lt]');if(!b)return;ev.stopPropagation();ev.preventDefault();LT=b.dataset.lt;try{localStorage.setItem('libtab',LT)}catch(e){}render('f')},true);
+ var st2=document.createElement('style');st2.textContent='.libtabs{display:none!important}.lcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:2px 18px 16px}.lc{position:relative;border-radius:22px;padding:13px 12px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;color:#fff;min-height:84px;text-align:left;border:2px solid transparent;transition:transform .18s var(--ease),box-shadow .18s}.lc svg{font-size:24px}.lc b{font-size:14px;font-weight:700;line-height:1.1}.lc i{position:absolute;right:10px;top:9px;font-style:normal;font-size:12px;font-weight:700;opacity:.85}.lc.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--tx);transform:scale(1.02)}.lc:not(.on){opacity:.82}';document.head.appendChild(st2);
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-lt]');if(!b)return;ev.stopPropagation();ev.preventDefault();
+  var k=b.dataset.lt;if(k===LT)return;LT=k;try{localStorage.setItem('libtab',LT)}catch(e){}
+  if(k==='songs'||!$('libc')){render('f');return}
+  [].forEach.call(document.querySelectorAll('.lc'),function(x){x.classList.toggle('on',x.dataset.lt===k)});
+  var c=$('libc');c.innerHTML=tabHtml(k);try{observe(c)}catch(e){}
+ },true);
 })();
-
 window.__R={uniqLib:uniqLib,P:P,render:render,nav:nav,go:go,get ST(){return ST},DB:DB};
 })();
 </script>
