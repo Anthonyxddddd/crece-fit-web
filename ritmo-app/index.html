@@ -248,6 +248,33 @@ html #pl .ctl button,html #pl .pbar button,html #pt1 #pSrc{box-shadow:none}
 html #pl .ctl button.pp{box-shadow:none}
 html .pbg.on{filter:none}
 html .row.on{background:rgba(255,255,255,.07)}
+
+/* ===== ACENTO: casi todo toma el color elegido en Ajustes ===== */
+:root{--g1:color-mix(in srgb,var(--acc) 26%,#000);--g2:color-mix(in srgb,var(--acc) 14%,#000);--g3:color-mix(in srgb,var(--acc) 8%,#000);--halo:color-mix(in srgb,var(--acc) 30%,transparent)}
+html .mx{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 34%,#000))!important}
+html .mx:nth-child(even){background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 62%,#000),color-mix(in srgb,var(--acc) 22%,#000))!important}
+html .mix .mx:nth-child(3){background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 80%,#fff),color-mix(in srgb,var(--acc) 40%,#000))!important}
+html .sr .si{background:var(--acc)!important;color:#fff}
+html #tabs button.on{background:color-mix(in srgb,var(--acc) 24%,transparent);color:var(--acc)}
+html .sh2 span{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+html .bt{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
+html .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+html .row.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+html .row.on .rt b{color:var(--acc)}
+html #mini .pr{background:var(--acc)}
+html #pl input.sk{accent-color:var(--acc)}
+html #pl .ctl button.pp{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent)}
+html #pl .pbar button.on,html #pl .ctl #cSh.on,html #pl .ctl #cRe.on{color:var(--acc)}
+html .lt.hl svg.cat{color:var(--acc)}
+html #pt1 #pSrc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+html .tg.on{background:var(--acc)}
+html .th.on .thp{border-color:var(--acc)}
+html .sgt{color:var(--acc)}
+html #toast{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+html .qkt i{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 38%,#000))!important}html .qkt:nth-child(even) i{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 62%,#000),color-mix(in srgb,var(--acc) 24%,#000))!important}
+html .tstc .si{background:var(--acc)!important}
+html .ib{color:var(--acc)}
+html #hdr .bk{color:var(--acc)}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -992,7 +1019,7 @@ setTimeout(function(){try{if(top().t==='home')render('f')}catch(e){}},0);
 /* ===== CRISTAL: el fondo toma los colores de la portada ===== */
 (function(){
  function ambient(){try{var t=(ST&&ST.id&&TINT[ST.id])||null,h=t?t.h:null,r=document.documentElement.style;
-  if(h==null){r.setProperty('--g1','hsl(0,0%,17%)');r.setProperty('--g2','hsl(0,0%,11%)');r.setProperty('--g3','hsl(0,0%,7%)');r.setProperty('--halo','rgba(255,255,255,.12)');return}
+  if(h==null){r.removeProperty('--g1');r.removeProperty('--g2');r.removeProperty('--g3');r.removeProperty('--halo');return}
   var s=Math.max(45,Math.min(85,(t.s||60)+10));
   r.setProperty('--g1','hsl('+h+','+s+'%,36%)');r.setProperty('--g2','hsl('+h+','+Math.max(30,s-15)+'%,20%)');r.setProperty('--g3','hsl('+h+','+Math.max(25,s-20)+'%,12%)');r.setProperty('--halo','hsla('+h+','+s+'%,52%,.55)')}catch(e){}}
  var _bgC=bg;bg=function(){_bgC();ambient()};
