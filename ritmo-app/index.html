@@ -148,6 +148,7 @@ input[type=range].sk::-webkit-slider-thumb{-webkit-appearance:none;width:0;heigh
 .mi{display:flex;align-items:center;gap:15px;padding:15px 2px;font-size:17px;border-bottom:1px solid var(--line);width:100%;text-align:left}
 .mi:last-child{border:0}.mi svg{font-size:21px;color:var(--acc);flex:none}.mi.dg{color:#ff5a5a}.mi.dg svg{color:#ff5a5a}
 .mi span.r{margin-left:auto;color:var(--mut);font-size:14px}
+.rb{display:flex;align-items:center;gap:4px}#bUpd{position:relative;color:var(--acc)}#bUpd .ud{position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#ff4f7b;box-shadow:0 0 0 2px var(--bg)}#bUpd.on{animation:updp 2.2s ease-in-out infinite}@keyframes updp{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}.sw.on{border-color:var(--tx)}
 #sh input.t{width:100%;padding:14px 16px;border-radius:13px;border:0;background:var(--card);color:var(--tx);font:inherit;font-size:17px;outline:0;margin:10px 0 14px;user-select:text}
 .eqr{display:flex;align-items:center;gap:12px;padding:8px 0}.eqr label{width:56px;font-size:13px;color:var(--mut)}
@@ -210,10 +211,11 @@ input[type=range].ez::-webkit-slider-thumb{-webkit-appearance:none;width:22px;he
 <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M5 20h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </defs></svg>
 <div id="app"><div id="glow"></div>
- <div id="hdr"><button class="bk press" id="bBack"><svg class="i" style="font-size:24px"><use href="#i-back"/></svg><span id="bkT">Atrás</span></button><div class="st" id="hT"></div><div class="rb"><button class="ib press" id="bSet"><svg class="i"><use href="#i-set"/></svg></button></div></div>
+ <div id="hdr"><button class="bk press" id="bBack"><svg class="i" style="font-size:24px"><use href="#i-back"/></svg><span id="bkT">Atrás</span></button><div class="st" id="hT"></div><div class="rb"><button class="ib press" id="bUpd" title="Hay una actualización" style="display:none"><svg class="i" style="font-size:22px"><use href="#i-dl"/></svg><i class="ud"></i></button><button class="ib press" id="bSet"><svg class="i"><use href="#i-set"/></svg></button></div></div>
  <div id="main"></div>
  <div id="mini"><div class="cv" id="mArt"></div><div class="rt" style="flex:1;min-width:0"><b id="mT" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b><span id="mA" style="display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span></div>
   <button class="ib press" id="mPP"><svg class="i f"><use href="#i-play"/></svg></button><button class="ib press" id="mN"><svg class="i f"><use href="#i-next"/></svg></button><div class="pr" id="mPr"></div></div>
@@ -893,10 +895,14 @@ $('umodal').addEventListener('click',function(e){var a=e.target.getAttribute&&e.
 function loadMeta(cb){var out={web:null,apk:null},n=0;function fin(){if(++n===2)cb(out)}
  function get(p,k){try{fetch(REMOTE+p+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){out[k]=o;fin()},function(){fin()})}catch(e){fin()}}
  get('ritmo-app/version.json','web');get('ritmo/apk.json','apk')}
+var badge=null,badgeApk=null;
+function setBadge(k,apk){badge=k;badgeApk=apk;var b=$('bUpd');if(!b)return;b.style.display=k?'':'none';b.classList.toggle('on',!!k)}
+function openBadge(){if(upd.busy||!badge)return;if(badge==='req')showApk(badgeApk,true);else if(badge==='web'){upd.shown=true;showUpd()}else showApk(badgeApk,false)}
 function decide(out,nativeV,manual){
  if(!A)return;var code=apkCode(),web=out.web,apk=out.apk,canOta=!!(A&&A.startUpdate);
  apkInfo=(apk&&apk.code>code)?apk:null;var apkReq=!!(web&&(web.minApk||0)>code);
  var webNew=canOta&&!!(nativeV||(web&&web.version>(window.APP_VERSION||0)));
+ setBadge(apkReq?'req':webNew?'web':apkInfo?'apk':null,apk);
  if(!web&&!apk){if(nativeV&&!upd.shown){upd.shown=true;showUpd()}else if(manual)toast('No se pudo consultar. Revisa tu internet.');return}
  if(apkReq){if(manual||!upd.apkShown){upd.apkShown=true;showApk(apk,true)}}
  else if(webNew){upd.target=Math.max((web&&web.version)||0,nativeV||0);var tr=null;try{tr=JSON.parse(localStorage.getItem('otaTry')||'null')}catch(x){}if(tr&&(window.APP_VERSION||0)>=tr.v){try{localStorage.removeItem('otaTry')}catch(x){}tr=null}if(manual)upd.shown=false;if(!upd.shown){upd.shown=true;if(tr&&tr.v===upd.target&&Date.now()-tr.t<864e5)showUpdFail(web);else showUpd()}}
@@ -943,6 +949,7 @@ function startFill(svg){
 var lastChk=Date.now();function resumeCheck(){if(document.hidden||!A||upd.busy||$('umodal').classList.contains('on'))return;if(Date.now()-lastChk<240000)return;lastChk=Date.now();upd.shown=false;upd.apkShown=false;jsCheck(false)}
 document.addEventListener('visibilitychange',resumeCheck);window.addEventListener('focus',resumeCheck);setInterval(resumeCheck,600000);
 startRocket=function(svg){return startFill(svg)};
+$('bUpd').onclick=openBadge;
 setTimeout(function(){if(A)jsCheck(false)},2500);
 window.__updateAvailable=function(v){if(upd.busy)return;loadMeta(function(o){decide(o,v,false)})};
 window.__apkProgress=function(p){var t=$('upt');if(upd.rk)upd.rk.target=p;if(t)t.textContent=p+'%'};
