@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -20 340 222" fill="none">
+<g stroke="#5b73ff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 130V30L50 86 86 30V130"/><path d="M118 76V130"/>
+<path d="M172 82C158 66 140 76 142 92C144 108 176 104 174 122C172 138 148 140 138 126"/>
+<path d="M204 22V130M204 92C206 66 246 62 246 96V130"/></g>
+<circle cx="118" cy="48" r="9" fill="#e85d75"/>
+<g stroke="#e85d75" stroke-width="3" stroke-linecap="round"><path d="M20 179h26M214 179h26"/></g>
+<text x="130" y="186" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="14" fill="#5b73ff" dx="7">STUDIO</text>
+</svg>
