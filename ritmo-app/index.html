@@ -266,7 +266,7 @@ html .lt.hl svg.cat{color:var(--tx)}
 html:not([data-view=lib]):not([data-view=settings]) [style*="gradient"]:not(.pbg):not(#glow){filter:grayscale(1)}
 html .sr .si,html .tstc .si{background:#2c2c2f!important;color:#fff!important}
 html[data-mode=claro] .sr .si,html[data-mode=claro] .tstc .si{background:#e4e4e6!important;color:#111!important}
-html [style*="#ff5a5a"],html [style*="#ff4f7b"]{color:var(--tx)!important}
+html [style*="#ff5a5a"],html [style*="#ff4f7b"]:not(.mx):not(.gc){color:var(--tx)!important}
 html #qb{color:var(--tx)!important;border-color:var(--gb)!important;background:var(--gl)!important}
 html .bt.p,html .chip.on{background:#fff;color:#111;border-color:#fff}
 html[data-mode=claro] .bt.p,html[data-mode=claro] .chip.on{background:#111;color:#fff;border-color:#111}
@@ -297,6 +297,27 @@ html[data-view=lib] .sg>.sr:nth-child(6n+3) .si{background:var(--c3)!important;c
 html[data-view=lib] .sg>.sr:nth-child(6n+4) .si{background:var(--c5)!important;color:#fff!important}
 html[data-view=lib] .sg>.sr:nth-child(6n+5) .si{background:var(--c2)!important;color:#fff!important}
 html[data-view=lib] .sg>.sr:nth-child(6n+6) .si{background:var(--c6)!important;color:#fff!important}
+/* reproductor: siempre oscuro, aunque el tema sea Blanco */
+html #pl{--tx:#fff;--mut:rgba(255,255,255,.62);--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--gl:rgba(255,255,255,.1);--gl2:rgba(255,255,255,.16);--gb:rgba(255,255,255,.2);--bg:#000;--acc:#fff;color:#fff}
+/* tema Blanco: tarjetas oscuras con texto blanco, brillo suave y bordes visibles */
+html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]) .mx,html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]) .gc,html[data-mode=claro]:not([data-view=lib]):not([data-view=settings]) .qkt i{filter:grayscale(1) brightness(.62)}
+html[data-mode=claro] .mx,html[data-mode=claro] .mx b,html[data-mode=claro] .mx span,html[data-mode=claro] .gc,html[data-mode=claro] .gc b,html[data-mode=claro] .gc span,html[data-mode=claro] .qkt i{color:#fff!important}
+html[data-mode=claro] #glow{opacity:.3}
+html[data-mode=claro] #tabs,html[data-mode=claro] #mini{border:1px solid rgba(0,0,0,.1);box-shadow:0 12px 30px -14px rgba(0,0,0,.3)}
+html[data-mode=claro] #tabs button{color:rgba(0,0,0,.5)}
+html[data-mode=claro] #tabs button.on{color:#111;background:rgba(0,0,0,.07)}
+html[data-mode=claro] .ib{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.08)}
+html[data-mode=claro] .chip,html[data-mode=claro] .sh2 span{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.08)}
+html[data-mode=claro] .row.on{background:rgba(0,0,0,.06)}
+html[data-mode=claro] .th:not(.on) span{color:rgba(0,0,0,.55)}
+html[data-mode=claro] #sh{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-mode=claro] #sh .mi{color:#111}
+html[data-mode=claro] #sh input.t,html[data-mode=claro] .sbar{background:rgba(0,0,0,.06);color:#111}
+html[data-mode=claro] .pkr.on{background:rgba(0,0,0,.06)}
+html[data-mode=claro] #toast{background:#fff;color:#111;border-color:rgba(0,0,0,.12);box-shadow:0 10px 30px -12px rgba(0,0,0,.3)}
+html[data-mode=claro] .pt .ptc.add{border-color:rgba(0,0,0,.2)}
+html[data-mode=claro] .lc.on{box-shadow:0 0 0 3px #f7f7f7,0 0 0 5px #111}
+html[data-mode=claro] .demo{background:rgba(0,0,0,.05);color:rgba(0,0,0,.55)}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
