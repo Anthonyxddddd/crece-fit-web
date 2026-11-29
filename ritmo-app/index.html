@@ -327,6 +327,13 @@ html[data-view=home] .mx,html[data-view=search] .mx,html[data-view=home] .qkt i{
 html[data-view=home] .sh2 span{color:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent);border-color:color-mix(in srgb,var(--c1) 45%,transparent)}
 html[data-view=search] .sh2 span{color:var(--c1)}
 html[data-view=home] .tstc .si{background:var(--c4)!important;color:#fff!important}
+/* el color de la portada ya no pinta toda la pantalla: solo un toque suave arriba */
+html #glow{height:44%;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+html[data-mode=claro] #glow{display:none}
+html #app::after{height:calc(100px + var(--sab))}
+html #tabs{background:#121217!important}html #mini{background:#1a1a21!important}
+html[data-mode=amoled] #tabs{background:#0a0a0a!important}html[data-mode=amoled] #mini{background:#141414!important}
+html[data-mode=claro] #tabs,html[data-mode=claro] #mini{background:#fff!important}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -1073,7 +1080,7 @@ setTimeout(function(){try{if(top().t==='home')render('f')}catch(e){}},0);
  function ambient(){try{var t=(ST&&ST.id&&TINT[ST.id])||null,h=t?t.h:null,r=document.documentElement.style;
   if(h==null){r.setProperty('--g1','hsl(0,0%,18%)');r.setProperty('--g2','hsl(0,0%,11%)');r.setProperty('--g3','hsl(0,0%,8%)');r.setProperty('--halo','rgba(255,255,255,.1)');return}
   var s=Math.max(45,Math.min(85,(t.s||60)+10));
-  r.setProperty('--g1','hsl('+h+','+s+'%,36%)');r.setProperty('--g2','hsl('+h+','+Math.max(30,s-15)+'%,20%)');r.setProperty('--g3','hsl('+h+','+Math.max(25,s-20)+'%,12%)');r.setProperty('--halo','hsla('+h+','+s+'%,52%,.55)')}catch(e){}}
+  r.setProperty('--g1','hsl('+h+','+s+'%,30%)');r.setProperty('--g2','hsl('+h+','+Math.max(30,s-15)+'%,18%)');r.setProperty('--g3','hsl('+h+','+Math.max(25,s-20)+'%,10%)');r.setProperty('--halo','hsla('+h+','+s+'%,52%,.55)')}catch(e){}}
  var _bgC=bg;bg=function(){_bgC();ambient()};
  try{var _tw=window.__artTint;}catch(e){}
  setInterval(ambient,4000);ambient();
