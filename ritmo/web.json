@@ -1,1 +1,1 @@
-{"version": 29, "date": "29/11/2026", "notes": ["Al cerrar la app desde aplicaciones recientes se detiene la música y se apaga todo"]}
+{"version": 30, "date": "29/11/2026", "notes": ["Carátula: el cambio de canción ya no reinicia la animación a la mitad (espera a que termine el movimiento)"]}

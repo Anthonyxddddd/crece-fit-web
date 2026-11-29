@@ -809,13 +809,15 @@ if(loaded)render();
   (function step(now){var dt=Math.min(.032,(now-t0)/1000);t0=now;var a=-k*(x-to)-c*v;v+=a*dt;x+=v*dt;var lim=geo.w+geo.gap;x=Math.max(-lim*1.12,Math.min(lim*1.12,x));place(x);
    if(Math.abs(x-to)<.6&&Math.abs(v)<14){place(to);done&&done();return}raf=requestAnimationFrame(step)})(performance.now())}
  function reset(){try{paint()}catch(e){}art.classList.remove('drg');art.style.transition='none';art.style.transform='';hideNbs();void art.offsetWidth;art.style.transition='';tr.show=0;tr.dir=0;busy=false}
- var holdT=0,pendingOld=0;
- swapDone=function(){if(pendingOld&&ST.id!==pendingOld){pendingOld=0;clearTimeout(holdT);setTimeout(reset,60)}};
+ var holdT=0,pendingOld=0,fl={sp:false,id:false};
+ function tryFinish(){if(fl.sp&&fl.id&&pendingOld!==-1){pendingOld=-1;clearTimeout(holdT);setTimeout(function(){pendingOld=0;reset()},40)}}
+ swapDone=function(){if(pendingOld>0&&ST.id!==pendingOld){fl.id=true;tryFinish()}};
  function end(){if(!art.classList.contains('drg'))return;if(mode!==1){art.classList.remove('drg');art.style.transform='';mode=0;tr.show=0;return}
   mode=0;var W=geo.w+geo.gap,s0=samples[0],s1=samples[samples.length-1],v=0;if(s1&&s0&&s1[0]>s0[0])v=(s1[1]-s0[1])/Math.max(16,s1[0]-s0[0])*1000;v=Math.max(-2600,Math.min(2600,v));
   var x=tr.x,dir=x<0?-1:1,can=!!tr.nb,flick=Math.abs(v)>520&&(v<0)===(x<0)&&Math.abs(x)>14,far=Math.abs(x)>geo.w*.32;
-  if(can&&(far||flick)){busy=true;pendingOld=ST.id;var d=x<0?-1:1;if(d<0)P.next();else P.prev();
-   spring(x,d*W,v,function(){holdT=setTimeout(function(){pendingOld=0;reset()},900)})}
+  if(can&&(far||flick)){busy=true;fl.sp=false;fl.id=false;pendingOld=ST.id||-2;var d=x<0?-1:1;
+   spring(x,d*W,v,function(){fl.sp=true;if(fl.id)tryFinish();else holdT=setTimeout(function(){pendingOld=0;reset()},1100)});
+   if(d<0)P.next();else P.prev()}
   else{busy=true;spring(x,0,v,function(){reset()})}}
  aw.addEventListener('touchend',end);aw.addEventListener('touchcancel',end);
  /* mantener pulsada la carátula: menú de la canción */
