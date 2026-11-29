@@ -334,6 +334,17 @@ html #app::after{height:calc(100px + var(--sab))}
 html #tabs{background:#121217!important}html #mini{background:#1a1a21!important}
 html[data-mode=amoled] #tabs{background:#0a0a0a!important}html[data-mode=amoled] #mini{background:#141414!important}
 html[data-mode=claro] #tabs,html[data-mode=claro] #mini{background:#fff!important}
+/* botones que usaban el color de acento como fondo: ahora con texto que contrasta */
+html #lyTr.on,html .dlg .bt2.pri{background:#fff!important;color:#111!important}
+html[data-mode=claro] .dlg .bt2.pri{background:#111!important;color:#fff!important}
+/* barra de abajo pegada al borde y reproductor mini un poco más abajo */
+html #tabs{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:none!important;padding:6px 8px calc(6px + var(--sab))!important}
+html #tabs button{border-radius:18px!important}
+html #mini{left:10px!important;right:10px!important;bottom:calc(80px + var(--sab))!important;height:58px!important;border-radius:29px!important}
+html #app::after{display:none!important}
+html #main{padding-bottom:160px}
+html.kb #tabs,html.kb #mini{display:none!important}
+html[data-mode=claro] .tg.on::after,html[data-mode=claro] .tg.on i{background:#fff!important}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -1154,6 +1165,17 @@ function createPlaylist(then){
 (function(){
  function mark(){try{document.documentElement.setAttribute('data-view',top().t||'')}catch(e){}}
  var _rndV=render;render=function(d){var r=_rndV(d);mark();return r};mark();
+})();
+
+
+/* ===== al escribir (teclado abierto) se esconden la barra y el mini reproductor ===== */
+(function(){
+ var el=document.documentElement,t;
+ function set(on){el.classList.toggle('kb',!!on)}
+ function isTxt(n){return n&&(n.tagName==='INPUT'&&/^(text|search|url|email|tel|password|number)?$/i.test(n.type||'text')||n.tagName==='TEXTAREA')}
+ document.addEventListener('focusin',function(e){if(isTxt(e.target)){clearTimeout(t);set(true)}});
+ document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(function(){if(!isTxt(document.activeElement))set(false)},150)});
+ try{if(window.visualViewport){var base=window.innerHeight;window.visualViewport.addEventListener('resize',function(){var h=window.visualViewport.height;if(h<base*0.78)set(true);else if(!isTxt(document.activeElement))set(false)})}}catch(e){}
 })();
 
 window.__R={uniqLib:uniqLib,P:P,render:render,nav:nav,go:go,get ST(){return ST},DB:DB};
