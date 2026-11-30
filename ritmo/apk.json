@@ -1,1 +1,1 @@
-{"version": "0.30", "code": 30, "size": 248055, "date": "30/11/2026", "notes": ["«Reproducir» del sistema suena la última canción sin abrir la app"], "sha256": "b389b2288cb9eff0b6fbbc4cf6d6ef04e556b8de4afca2e1f982979ba9de0b12"}
+{"version": "0.31", "code": 31, "size": 248055, "date": "30/11/2026", "notes": ["Estabilidad: la app ya no se cierra si el motor web se queda sin memoria; ahorro de memoria y diagnóstico de cierres"], "sha256": "49c8cfeb98272b1a0660028ea1a8192f0b1f9fef7d2c56ce24e3076610648065"}

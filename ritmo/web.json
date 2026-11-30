@@ -1,1 +1,1 @@
-{"version": 61, "date": "30/11/2026", "notes": ["«Reproducir» del sistema suena la última canción sin abrir la app"]}
+{"version": 62, "date": "30/11/2026", "notes": ["Estabilidad: la app ya no se cierra si el motor web se queda sin memoria; ahorro de memoria y diagnóstico de cierres"]}
