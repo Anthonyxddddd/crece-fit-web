@@ -1185,6 +1185,19 @@ function createPlaylist(then){
  try{if(window.visualViewport){var base=window.innerHeight;window.visualViewport.addEventListener('resize',function(){var h=window.visualViewport.height;if(h<base*0.78)set(true);else if(!isTxt(document.activeElement))set(false)})}}catch(e){}
 })();
 
+
+/* ===== Continuar donde quedaste + reproducir al conectar audífonos ===== */
+(function(){
+ function sync(){try{if(has('headAuto'))nat('headAuto',DB.headAuto!==false)}catch(e){}}
+ function restore(){try{var st=JSON.parse(nat('state')||'{}');if(!st.id&&has('restoreLast'))nat('restoreLast')}catch(e){}}
+ setTimeout(function(){sync();restore()},1500);
+ var _shHa=settingsHtml;settingsHtml=function(){var h=_shHa();if(!has('headAuto'))return h;
+  var row='<div class="sgt">Audífonos</div><div class="sg">'+sTog('vol','Reproducir al conectar audífonos',DB.headAuto!==false,'hauto','Empieza a sonar al conectar cable o Bluetooth. La app debe estar abierta o en segundo plano.')+'</div>';
+  var k='<div class="sgt">Biblioteca</div>';return h.indexOf(k)>=0?h.replace(k,row+k):h+row};
+ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st="hauto"]');if(!el)return;ev.stopPropagation();ev.preventDefault();
+  DB.headAuto=DB.headAuto===false;save();sync();var tg=el.querySelector('.tg');if(tg)tg.classList.toggle('on',DB.headAuto!==false)},true);
+})();
+
 window.__R={uniqLib:uniqLib,P:P,render:render,nav:nav,go:go,get ST(){return ST},DB:DB};
 })();
 </script>
