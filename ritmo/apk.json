@@ -1,1 +1,1 @@
-{"version": "0.31", "code": 31, "size": 248055, "date": "30/11/2026", "notes": ["Estabilidad: la app ya no se cierra si el motor web se queda sin memoria; ahorro de memoria y diagnóstico de cierres"], "sha256": "49c8cfeb98272b1a0660028ea1a8192f0b1f9fef7d2c56ce24e3076610648065"}
+{"version": "0.32", "code": 32, "size": 268833, "date": "01/12/2026", "notes": ["Widget nuevo y más grande (4×2): portada, barra de progreso, aleatorio, favorita y botones grandes"], "sha256": "becb75d25df425963f8bec336dc4a7430e5548dd912da6d9655e1766c3637505"}
