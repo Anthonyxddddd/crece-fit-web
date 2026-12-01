@@ -1,1 +1,1 @@
-{"version": "0.34", "code": 34, "size": 256614, "date": "01/12/2026", "notes": ["Widget al estilo Spotify: portada pegada al borde, título, artista y botones"], "sha256": "11f122f02c3da0deaee2219ec97be9259e0e69b4c1ccde57447150160ee04ae0"}
+{"version": "0.35", "code": 35, "size": 265029, "date": "01/12/2026", "notes": ["Atajos del icono, editar playlists, gestos (deslizar, doble toque, mini reproductor) y cola con animación"], "sha256": "f25b7cc42e065f655588ad4e705c3062f680612aa9bfc04e96cd8d22beb14363"}
