@@ -1,1 +1,1 @@
-var APP_VERSION = 85;
+var APP_VERSION = 86;

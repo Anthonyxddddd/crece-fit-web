@@ -409,6 +409,14 @@ html .mb{border-radius:0!important;color:var(--mut)}
 html #hdr .ib#bSet{background:var(--gl)!important;border-radius:50%!important}
 html .sr .si{border-radius:10px;border:0;background-image:none;box-shadow:none}
 html .sortbar{padding:0 18px 4px;display:flex}html .sortbar .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;font-weight:600;font-size:13.5px;border-radius:99px;margin:0;white-space:nowrap}
+
+/* botones con fondo de acento: texto siempre con contraste (en oscuro el acento es blanco) */
+html [style*="background:var(--acc);color:#fff"],html [style*="background:var(--acc); color:#fff"]{color:#111!important}
+html[data-mode=claro] [style*="background:var(--acc);color:#fff"],html[data-mode=claro] [style*="background:var(--acc); color:#fff"]{color:#fff!important}
+/* barra inferior: pestaña activa bien marcada en tema claro */
+html[data-mode=claro] #tabs button.on{background:#17171c;color:#fff;border-color:#17171c;box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+html[data-mode=claro] #tabs button.on svg{color:#fff}
+html[data-mode=claro] #tabs button:not(.on){color:#6b6b73}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
