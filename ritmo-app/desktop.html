@@ -105,6 +105,34 @@ tr.r.on td.t b,tr.r.on td.n{color:var(--tx)}
 .cv{background:#1c1c22}
 @media (prefers-color-scheme:light){.cv{background:#dcdce2}}
 @media (prefers-color-scheme:light){.nv.on{background:#fff!important;color:#111!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}.tabs button.on{background:#fff!important;color:#111!important}.lc,#toast{background:#fff!important}}
+
+/* ===== barra de título integrada (sin aspecto de navegador) ===== */
+#top{-webkit-app-region:drag;padding-right:calc(100vw - env(titlebar-area-width,100vw) + 20px)}
+#top .rb,#top .sb,#top button,#top input,#top label{-webkit-app-region:no-drag}
+#side .logo{-webkit-app-region:drag}
+/* ===== letra grande ===== */
+#app.pan.lyf{grid-template-columns:240px 0 1fr}
+#app.lyf #main{visibility:hidden;overflow:hidden;min-width:0}
+#app.lyf #panel{background:linear-gradient(180deg,var(--lyc,#1d2a44),#000 135%);border-left:0;transition:background .8s}
+#app.lyf .tabs{display:none}
+#app.lyf #pbody{padding:0 clamp(24px,6vw,110px) 20px;scrollbar-width:none}#app.lyf #pbody::-webkit-scrollbar{display:none}
+#app.lyf #lyr{padding:30vh 0 40vh}
+#app.lyf #lyr .ll{font-size:clamp(30px,3.7vw,56px);line-height:1.18;padding:14px 0;color:rgba(255,255,255,.38);font-weight:800;letter-spacing:-.02em}
+#app.lyf #lyr .ll.past{color:rgba(255,255,255,.55)}#app.lyf #lyr .ll.on{color:#fff}
+#app.lyf #lyr.plain .ll{font-size:clamp(22px,2.4vw,34px);color:rgba(255,255,255,.85);padding:6px 0}
+#app.lyf .lm{color:rgba(255,255,255,.75);font-size:20px;padding-top:30vh}
+@media (max-width:1100px){#app.pan.lyf{grid-template-columns:72px 0 1fr}}
+/* ===== selector de dispositivo ===== */
+#dev{position:fixed;right:20px;bottom:104px;width:330px;background:var(--glb),#14141a;border:1px solid var(--line);border-radius:26px;padding:12px;box-shadow:var(--gls),0 24px 60px -20px #000;z-index:60;opacity:0;transform:translateY(10px);pointer-events:none;transition:.22s var(--ease)}
+#dev.on{opacity:1;transform:none;pointer-events:auto}
+#dev .dh{font-weight:800;font-size:15px;padding:8px 10px 10px}
+.dv{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;cursor:pointer}.dv:hover{background:var(--card)}
+.dv>svg.i{font-size:26px;color:var(--mut)}.dv b{display:block;font-size:14.5px}.dv span{font-size:12.5px;color:var(--mut)}
+.dv>div{flex:1;min-width:0}.dv b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv.on b,.dv.on>svg.i{color:#1ed760}.dv.on span{color:#1ed760}
+.eqx{display:flex;gap:2px;align-items:flex-end;height:16px}.eqx u{width:3px;background:#1ed760;border-radius:2px;animation:eqx 1s ease-in-out infinite}.eqx u:nth-child(2){animation-delay:.2s}.eqx u:nth-child(3){animation-delay:.4s}@keyframes eqx{0%,100%{height:4px}50%{height:16px}}
+@media (prefers-color-scheme:light){#dev{background:#fff}}
+#app.lyf #lyr .ll{filter:none!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
@@ -137,6 +165,7 @@ tr.r.on td.t b,tr.r.on td.n{color:var(--tx)}
 <symbol id="i-keys" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM9 5v14M15 5v14M9 5v8M15 5v8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
 <symbol id="lgo" viewBox="0 0 512 512"><defs><linearGradient id="lg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1f6fe0"/><stop offset="1" stop-color="#22c4ec"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg1)"/><g fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"><path d="M110 270v-28M175 320V192M256 370V142M337 320V192M402 270v-28"/></g></symbol>
 </defs></svg>
@@ -258,7 +287,7 @@ function favPaint(){var b=$('nH');b.classList.toggle('on',!!DB.fav[Q.id]);b.inne
 function markNow(){[].forEach.call(document.querySelectorAll('tr.r'),function(r){var on=r.dataset.i==Q.id;r.classList.toggle('on',on);r.classList.toggle('pp',on&&!isPaused())})}
 /* ---------- panel lateral ---------- */
 var panTab='queue';
-function panel(show,tab){var app=$('app');if(tab)panTab=tab;if(show===undefined)show=!app.classList.contains('pan')||tab&&tab!==panTab;app.classList.toggle('pan',show);[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.dataset.pt===panTab)});$('bQu').classList.toggle('on',show&&panTab==='queue');$('bLy').classList.toggle('on',show&&panTab==='lyrics');if(show){if(panTab==='queue')qDraw();else lyrLoad()}}
+function panel(show,tab){var app=$('app');if(tab)panTab=tab;if(show===undefined)show=!app.classList.contains('pan')||tab&&tab!==panTab;app.classList.toggle('pan',show);app.classList.toggle('lyf',!!show&&panTab==='lyrics');if(show&&panTab==='lyrics')lyColor();[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.dataset.pt===panTab)});$('bQu').classList.toggle('on',show&&panTab==='queue');$('bLy').classList.toggle('on',show&&panTab==='lyrics');if(show){if(panTab==='queue')qDraw();else lyrLoad()}}
 function qDraw(){if(panTab!=='queue'||!$('app').classList.contains('pan'))return;if(RM){var rs=RS||{},h2='';if(!rs.id){$('pbody').innerHTML='<div class="lm">El teléfono no está reproduciendo nada.</div>';return}var c0=BY[rs.id];h2+='<div style="font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mut);margin:8px 8px 6px">SONANDO EN EL TELÉFONO</div>'+(c0?qi(c0,-1,true):'')+'<div style="font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mut);margin:18px 8px 6px">A CONTINUACIÓN</div>';(rs.q||[]).forEach(function(id,j){var t=BY[id];if(t)h2+=qi(t,(rs.qo||0)+j,false)});$('pbody').innerHTML=h2;observe($('pbody'));return}var h='';if(!Q.id){$('pbody').innerHTML='<div class="lm">La cola está vacía.<br>Reproduce algo y aparecerá aquí.</div>';return}
  var cur=BY[Q.id];h+='<div style="font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mut);margin:8px 8px 6px">SONANDO</div>'+qi(cur,Q.p,true)+'<div style="font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mut);margin:18px 8px 6px">A CONTINUACIÓN</div>';
  var up=Q.order.slice(Q.p+1,Q.p+81);if(!up.length)h+='<div class="lm" style="padding:20px">No hay más canciones en la cola.</div>';up.forEach(function(k,j){var t=BY[Q.ids[k]];if(t)h+=qi(t,Q.p+1+j,false)});$('pbody').innerHTML=h;observe($('pbody'))}
@@ -267,7 +296,7 @@ function qi(t,pos,on){return '<div class="qi'+(on?' on':'')+'" data-jq="'+pos+'"
 var LY={id:0,lines:[],act:-1,res:null};
 function lrc(t){var out=[],re=/\[(\d+):(\d+(?:[.,]\d+)?)\]/g;String(t).split(/\r?\n/).forEach(function(l){var m,ts=[],last=0;re.lastIndex=0;while((m=re.exec(l))){ts.push(+m[1]*60000+Math.round(parseFloat(m[2].replace(',','.'))*1000));last=re.lastIndex}if(!ts.length)return;var tx=l.slice(last).replace(/<\d+:\d+(?:[.,]\d+)?>/g,'').trim();ts.forEach(function(x){out.push({t:x,s:tx})})});out.sort(function(a,b){return a.t-b.t});return out}
 function lyrMsg(h){var e=$('pbody');if(panTab!=='lyrics')return;e.innerHTML='<div class="lm">'+h+'</div>'}
-function lyrLoad(){if(panTab!=='lyrics'||!Q.id)return;var t=BY[Q.id],my=Q.id;LY.id=my;LY.lines=[];LY.act=-1;lyrMsg('Buscando letra…');
+function lyrLoad(){if(panTab!=='lyrics')return;if(!Q.id){lyrMsg('Reproduce una canción para ver su letra aquí');return}var t=BY[Q.id],my=Q.id;LY.id=my;LY.lines=[];LY.act=-1;lyrMsg('Buscando letra…');
  fetch(ru('/api/lyrics?id='+my+'&t='+encodeURIComponent(t.t)+'&a='+encodeURIComponent(t.a)+'&al='+encodeURIComponent(t.al)+'&d='+t.d+'&o='+(DB.lyrOnline?1:0))).then(function(r){return r.json()}).then(function(r){if(LY.id===my){LY.res=r;lyrShow()}}).catch(function(){if(LY.id===my){LY.res={none:true,error:true};lyrShow()}})}
 function lyrShow(){var e=$('pbody'),r=LY.res;if(panTab!=='lyrics'||!r)return;
  if(r.none){var h=r.instrumental?'Instrumental':(r.error?'No se pudo cargar la letra':'No hay letra guardada para esta canción');if(!r.instrumental&&(r.needOnline||!DB.lyrOnline))h+='<br><small>Puedes buscarla en internet (LRCLIB). Se envía el título, artista y duración de la canción.</small><br><button id="lyNet">Buscar en internet</button>';e.innerHTML='<div class="lm">'+h+'</div>';var b=$('lyNet');if(b)b.onclick=function(){DB.lyrOnline=true;save();lyrLoad()};return}
@@ -282,7 +311,7 @@ var RM=!!DB.rm,RS=null,rsT=null;
 function isPaused(){return RM?!(RS&&RS.playing):AUD.paused}
 function rcmd(c,extra,quiet){fetch(ru('/api/cmd?c='+c+(extra||'')),{cache:'no-store'}).then(function(r){if(!r.ok&&!quiet)toast('El teléfono no respondió');else if(!quiet)setTimeout(rpoll,250)}).catch(function(){if(!quiet)toast('El teléfono no respondió')})}
 function rpoll(){if(!RM)return;fetch(ru('/api/state'),{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){RS=s;if(s.id&&s.id!==Q.id){Q.id=s.id;loadArt(s.id);nowPaint();markNow();if(panTab==='lyrics')lyrLoad()}if(!s.id)return;var d=s.dur||0;if(!drag){$('seek').value=d?Math.round(s.pos/d*1000):0;sp($('seek'))}$('tE').textContent=fmt(s.pos);$('tD').textContent=fmt(d);ppPaint();$('bSh').classList.toggle('on',!!s.shuffle);var rb=$('bRe');rb.classList.toggle('on',s.repeat>0);rb.innerHTML=ic(s.repeat===2?'rep1':'rep');if(panTab==='queue')qDraw();lyrTick()}).catch(function(){})}
-function rmPaint(){var b=$('bRm');b.classList.toggle('on',RM);b.title=RM?'Controlando el teléfono (clic para volver a escuchar aquí)':'Controlar el reproductor del teléfono';$('rmBan').style.display=RM?'block':'none'}
+function rmPaint(){var b=$('bRm');b.classList.toggle('on',RM);b.title='Conectar a un dispositivo';$('rmBan').style.display=RM?'block':'none'}
 function setRM(on){RM=on;DB.rm=on;save();clearInterval(rsT);if(on){try{AUD.pause()}catch(e){}rsT=setInterval(rpoll,1000);rpoll();toast('Ahora controlas el reproductor del teléfono')}else{RS=null;toast('Ahora escuchas aquí en la computadora')}rmPaint();ppPaint();markNow()}
 /* ---------- teclas multimedia ---------- */
 var msId=0;function msSync(){if(!('mediaSession' in navigator)||msId===Q.id)return;msId=Q.id;try{var t=BY[Q.id]||{};navigator.mediaSession.metadata=new MediaMetadata({title:t.t||'',artist:t.a||'',album:t.al||'',artwork:ART[Q.id]?[{src:location.origin+ART[Q.id]}]:[]});navigator.mediaSession.setActionHandler('play',toggle);navigator.mediaSession.setActionHandler('pause',toggle);navigator.mediaSession.setActionHandler('nexttrack',function(){next()});navigator.mediaSession.setActionHandler('previoustrack',prev);navigator.mediaSession.setActionHandler('seekto',function(d){AUD.currentTime=d.seekTime})}catch(e){}}
@@ -319,7 +348,7 @@ $('bSh').onclick=function(){if(RM){var on=!(RS&&RS.shuffle);rcmd('shuffle','&on=
 $('bRe').onclick=function(){if(RM){rcmd('repeat','&mode='+(((RS&&RS.repeat)||0)+1)%3);return}DB.rp=(DB.rp+1)%3;save();repPaint();toast(['Repetir apagado','Repetir todo','Repetir una canción'][DB.rp])};
 function repPaint(){var b=$('bRe');b.classList.toggle('on',DB.rp>0);b.innerHTML=ic(DB.rp===2?'rep1':'rep')}
 $('nH').onclick=function(){if(!Q.id)return;if(DB.fav[Q.id])delete DB.fav[Q.id];else DB.fav[Q.id]=1;save();favPaint();toast(DB.fav[Q.id]?'Agregada a favoritas':'Quitada de favoritas')};
-$('bRm').onclick=function(){setRM(!RM)};$('bQu').onclick=function(){var open=$('app').classList.contains('pan');panel(!(open&&panTab==='queue'),'queue')};
+$('bQu').onclick=function(){var open=$('app').classList.contains('pan');panel(!(open&&panTab==='queue'),'queue')};
 $('bLy').onclick=function(){var open=$('app').classList.contains('pan');panel(!(open&&panTab==='lyrics'),'lyrics')};
 $('seek').addEventListener('input',function(){drag=true;sp($('seek'));var d=AUD.duration||0;$('tE').textContent=fmt($('seek').value/1000*d*1000)});$('seek').addEventListener('change',function(){if(RM){var dd=(RS&&RS.dur)||0;rcmd('seek','&ms='+Math.round($('seek').value/1000*dd));drag=false;return}var d=AUD.duration||0;AUD.currentTime=$('seek').value/1000*d;drag=false});
 function volPaint(){AUD.volume=DB.vol/100;$('vol').value=DB.vol;sp($('vol'));$('bMu').innerHTML=ic(DB.vol===0?'mute':'vol')}
@@ -338,5 +367,19 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
  if(k==='shuf')playList(LIB.map(function(t){return t.i}),0,true);
  else if(k==='top'){var tp=LIB.slice().sort(function(a,b){return (b.pc||0)-(a.pc||0)}).slice(0,50).map(function(t){return t.i});playList(tp,0,false)}
  else{var b=document.querySelector('.nv[data-go="'+k+'"]');b&&b.click()}},true);
+
+/* ---------- letra grande al estilo Spotify: color de fondo según la carátula ---------- */
+function lyColor(){var u=ART[Q.id];if(!u){$('app').style.setProperty('--lyc','hsl('+hue(String((BY[Q.id]||{}).a||''))+',45%,22%)');return}var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=8;var x=c.getContext('2d');x.drawImage(im,0,0,8,8);var d=x.getImageData(0,0,8,8).data,r=0,g=0,b=0,n=0;for(var i=0;i<d.length;i+=4){var mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]),w=1+(mx-mn)/40;r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w}r=r/n;g=g/n;b=b/n;var f=.62;$('app').style.setProperty('--lyc','rgb('+Math.round(r*f)+','+Math.round(g*f)+','+Math.round(b*f)+')')}catch(e){}};im.src=u}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('app').classList.contains('lyf'))panel(false)});
+/* ---------- selector de dispositivo (como Spotify Connect) ---------- */
+var PHN=null;function phoneName(cb){if(PHN)return cb(PHN);fetch('/api/info',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){PHN=j.name||'Teléfono';cb(PHN)}).catch(function(){PHN='Teléfono';cb(PHN)})}
+function devClose(){var d=$('dev');if(d)d.classList.remove('on')}
+function devOpen(){phoneName(function(n){var d=$('dev');if(!d){d=document.createElement('div');d.id='dev';document.body.appendChild(d)}
+ d.innerHTML='<div class="dh">Conectar a un dispositivo</div>'+
+ '<div class="dv'+(RM?'':' on')+'" data-dv="pc"><svg class="i"><use href="#i-desk"/></svg><div><b>Esta computadora</b><span>'+(RM?'Escuchar aquí':'Escuchando aquí')+'</span></div>'+(RM?'':'<i class="eqx"><u></u><u></u><u></u></i>')+'</div>'+
+ '<div class="dv'+(RM?' on':'')+'" data-dv="ph"><svg class="i"><use href="#i-phone"/></svg><div><b>'+esc(n)+'</b><span>'+(RM?'Controlando este teléfono':'Controlar su reproductor')+'</span></div>'+(RM?'<i class="eqx"><u></u><u></u><u></u></i>':'')+'</div>';
+ d.classList.add('on');[].forEach.call(d.querySelectorAll('.dv'),function(el){el.onclick=function(){var wantPh=el.dataset.dv==='ph';if(wantPh!==RM)setRM(wantPh);devClose()}})})}
+$('bRm').onclick=function(e){e.stopPropagation();var d=$('dev');if(d&&d.classList.contains('on'))devClose();else devOpen()};
+document.addEventListener('click',function(e){var d=$('dev');if(d&&d.classList.contains('on')&&!d.contains(e.target))devClose()});
 })();
 </script></body></html>
