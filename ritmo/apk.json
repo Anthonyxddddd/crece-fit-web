@@ -1,1 +1,1 @@
-{"version": "0.35", "code": 35, "size": 265029, "date": "01/12/2026", "notes": ["Atajos del icono, editar playlists, gestos (deslizar, doble toque, mini reproductor) y cola con animación"], "sha256": "f25b7cc42e065f655588ad4e705c3062f680612aa9bfc04e96cd8d22beb14363"}
+{"version": "0.36", "code": 36, "size": 265029, "date": "02/12/2026", "notes": ["Optimización (modo ligero), animación de la píldora, cola sin cortes y fix del cuadro oscuro"], "sha256": "511d26671ccf1cbc32cf3f119a81ef4b3bf2ce2d39f8232bc0bbfde90ff62759"}
