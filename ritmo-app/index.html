@@ -1463,7 +1463,38 @@ function createPlaylist(then){
  var st2=document.createElement('style');st2.textContent='.bgg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}.bgo{aspect-ratio:3/4;border-radius:18px;position:relative;overflow:hidden;border:3px solid transparent;display:flex;align-items:flex-end}.bgo.on{border-color:var(--tx)}.bgo span{width:100%;padding:8px 6px;font-size:12.5px;font-weight:700;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.7))}';document.head.appendChild(st2);
 })();
 
-window.__R={uniqLib:uniqLib,P:P,render:render,nav:nav,go:go,get ST(){return ST},DB:DB};
+
+/* ===== Sin internet: traductor instalable y letras de toda la biblioteca ===== */
+(function(){
+ function J(f){try{return JSON.parse(nat(f)||'{}')}catch(e){return {}}}
+ function trVal(t){return t.downloading?('Descargando '+t.pct+'%'):t.ready?'Instalado':(t.err?'Error · reintentar':'Descargar · 115 MB')}
+ function lpVal(l){return l.running?(l.done+' de '+l.total):(l.total&&l.done>=l.total?(l.found+' con letra'):'Descargar todas')}
+ var _shOf=settingsHtml;settingsHtml=function(){var h=_shOf();if(!has('offlineTr'))return h;
+  var t=J('trState'),l=J('lpState');
+  var rows='<div class="sgt">Sin internet</div><div class="sg">'+sRow('lang','Traductor sin internet',trVal(t),'oftr')+sRow('lyr','Letras de mi biblioteca',lpVal(l),'oflp')+'</div>';
+  var k='<div class="sgt">Reproducción</div>';return h.indexOf(k)>=0?h.replace(k,rows+k):h+rows};
+ var poll=null;
+ function tick(){if(top().t!=='settings'){clearInterval(poll);poll=null;return}
+  var t=J('trState'),l=J('lpState');[].forEach.call(document.querySelectorAll('[data-st="oftr"] .sv'),function(e){e.textContent=trVal(t)});[].forEach.call(document.querySelectorAll('[data-st="oflp"] .sv'),function(e){e.textContent=lpVal(l)});
+  var b=document.getElementById('ofbar');if(b){var p=l.running||l.total?Math.round(100*l.done/Math.max(1,l.total)):0;if(document.getElementById('ofmode').value==='tr')p=t.pct;b.style.width=p+'%'}}
+ var _rendS=render;render=function(d){var r=_rendS(d);try{if(top().t==='settings'&&has('offlineTr')&&!poll)poll=setInterval(tick,1000)}catch(e){}return r};
+ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st="oftr"],[data-st="oflp"]');if(!el)return;ev.stopPropagation();ev.preventDefault();
+  if(el.dataset.st==='oftr'){var t=J('trState');
+   if(t.downloading){sheet('<h3>Descargando traductor…</h3><div class="sub">'+t.pct+'% · puedes salir de esta pantalla, sigue descargando.</div><div class="about" style="margin:14px 0">Mejor con Wi-Fi.</div>');return}
+   if(t.ready){sheet('<h3>Traductor sin internet</h3><div class="sub">Instalado. Traduce letras del inglés al español sin conexión.</div><div class="btns" style="margin-top:14px"><button class="bt press" data-of="trdel" style="color:#ff5a5a">Borrar el traductor (libera 115 MB)</button></div>');return}
+   sheet('<h3>Traductor sin internet</h3><div class="sub">Traduce letras del inglés al español sin conexión, con un modelo de inteligencia artificial que se guarda en tu teléfono.</div><div class="about" style="margin:14px 0">Se descargan unos <b>115 MB</b> una sola vez. Te recomendamos usar Wi-Fi. Mientras traduce usa el procesador del teléfono y puede tardar unos segundos por canción.'+(t.err?'<br><br>Último error: '+esc(t.err):'')+'</div><button class="bt p press" data-of="trgo" style="width:100%">Descargar</button>')}
+  else{var l=J('lpState');
+   if(l.running){sheet('<h3>Descargando letras…</h3><div class="sub">'+l.done+' de '+l.total+' canciones · '+l.found+' con letra</div><div class="btns" style="margin-top:14px"><button class="bt press" data-of="lpstop">Detener</button></div>');return}
+   sheet('<h3>Letras de mi biblioteca</h3><div class="sub">Busca la letra de cada canción de tu teléfono en internet (LRCLIB) y la guarda, para verla después sin conexión.</div><div class="about" style="margin:14px 0">Envía título, artista y duración de cada canción a LRCLIB, igual que cuando abres una letra, pero de toda tu biblioteca. Puede tardar varios minutos y usa datos; mejor con Wi-Fi. Puedes detenerlo cuando quieras.'+(l.total?'<br><br>Última vez: '+l.found+' letras de '+l.total+' canciones.':'')+(l.err?'<br>'+esc(l.err):'')+'</div><button class="bt p press" data-of="lpgo" style="width:100%">Descargar letras</button>')}},true);
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-of]');if(!b)return;var a=b.dataset.of;ev.stopPropagation();ev.preventDefault();
+  if(a==='trgo'){nat('trDownload');closeSheet();toast('Descargando el traductor…')}
+  else if(a==='trdel'){nat('trDelete');closeSheet();toast('Traductor borrado');if(top().t==='settings')render('f')}
+  else if(a==='lpgo'){DB.lyrOnline=true;save();nat('lpStart');closeSheet();toast('Descargando letras…')}
+  else if(a==='lpstop'){nat('lpStop');closeSheet()}
+  if(top().t==='settings'&&!poll)poll=setInterval(tick,1000)},true);
+})();
+
+window.__R={setLib:setLib,uniqLib:uniqLib,P:P,render:render,nav:nav,go:go,get ST(){return ST},DB:DB};
 })();
 </script>
 <script>
