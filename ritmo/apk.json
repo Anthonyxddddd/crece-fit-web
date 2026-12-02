@@ -1,1 +1,1 @@
-{"version": "0.40", "code": 40, "size": 11305022, "date": "02/12/2026", "notes": ["Icono de aleatorio más pequeño en la notificación y el widget; el widget ya no cambia de tamaño"], "sha256": "b00e6dc7d874ae1953170a0071214aa8d19561cb2cd0ec6ede7500de181e5b24"}
+{"version": "0.40", "code": 40, "size": 11305239, "date": "02/12/2026", "notes": ["Widget: fondo que no se estira en ningun tamaño, caratula cuadrada redondeada"], "sha256": "2ec9078447655045404ce17d4fd5adbd6661106640e21db84e0d8335c5d6225b"}
