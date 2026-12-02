@@ -1,113 +1,154 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nova Music · tu música descargada</title>
-<meta name="description" content="Nova Music: un reproductor para la música que ya tienes en el teléfono, con listas, favoritas, temporizador para dormir y reproducción en segundo plano. Una app de Mish Studio para Android.">
+<title>Nova Music · tu música, como tú la quieres</title>
+<meta name="description" content="Nova Music: reproductor de música para Android con letras traducidas, playlists, widget, cola con arrastrar, escucha desde la PC y un aspecto que tú eliges. Gratis y sin anuncios. Una app de Mish Studio.">
+<meta name="theme-color" content="#07070b">
 <link rel="icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"><style>
-:root{--bg:#0b1630;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eaf3ff;--mut:#9db6d8;--acc:#7dd3fc;--b:#3b82f6}
-*{box-sizing:border-box;margin:0}
-body{background:radial-gradient(1200px 700px at 20% -10%,#24508f 0,transparent 60%),linear-gradient(180deg,#0d1b3a,#0b1630);min-height:100vh;color:var(--tx);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;line-height:1.55}
-.w{max-width:960px;margin:0 auto;padding:0 20px 60px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:14px;color:var(--mut)}
-nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--tx)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:24px 0 40px}
-.hero img.ic{width:84px;height:84px;border-radius:22px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
-h1{font-size:clamp(34px,6vw,54px);font-weight:700;letter-spacing:-.02em;margin:16px 0 8px}
-.lead{font-size:18px;color:var(--mut);max-width:520px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:16px;background:var(--acc);color:#07203a;font-weight:700;font-size:17px;text-decoration:none;margin-top:22px;border:0;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.chip{padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mut)}
-.shot{display:flex;justify-content:center}
-.shot img{width:min(280px,70vw);border-radius:34px;border:6px solid #16284f;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-section{margin-top:34px}
-h2{font-size:22px;font-weight:600;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
-.card h3{font-size:16px;margin-bottom:6px}.card p{font-size:14px;color:var(--mut)}
-.card svg{width:26px;height:26px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
-ul.n{padding-left:20px;color:var(--mut);font-size:15px}ul.n li{margin:5px 0}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-ol{padding-left:20px;color:var(--mut);font-size:15px}ol li{margin:6px 0}
-.land{width:100%;border-radius:22px;border:1px solid var(--line);margin-top:6px}
-code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:8px;font-size:12px;word-break:break-all}
-footer{margin-top:44px;text-align:center;color:var(--mut);font-size:13px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.shot{order:-1}.row2{grid-template-columns:1fr}}
-
-/* ===== apariencia pixel ===== */
-:root{--px:'Silkscreen','Press Start 2P',ui-monospace,Menlo,Consolas,monospace}
-body{background:#0a0a0f;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:16px 16px;font-family:ui-monospace,Menlo,Consolas,'Courier New',monospace;image-rendering:pixelated}
-h1,h2,h3,.btn,.chip,nav a{font-family:var(--px);letter-spacing:.02em}
-h1{font-size:clamp(30px,6vw,52px);line-height:1.1;text-transform:uppercase;text-shadow:4px 4px 0 #3b82f6}
-h2{font-size:18px;text-transform:uppercase}
-.card h3{font-size:13px;text-transform:uppercase}
-.card,.chip,.btn,.land,.shot img,code{border-radius:0!important}
-.card{background:#0f1020;border:3px solid #eaf3ff;box-shadow:6px 6px 0 #3b82f6;transition:transform .15s steps(2),box-shadow .15s steps(2)}
-.card:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 #3b82f6}
-.chip{background:#0f1020;border:2px solid #eaf3ff;font-size:11px;color:#eaf3ff}
-.btn{border:3px solid #eaf3ff;background:#eaf3ff;color:#0a0a0f;box-shadow:6px 6px 0 #3b82f6;text-transform:uppercase;font-size:14px;transition:transform .12s steps(2),box-shadow .12s steps(2)}
-.btn:hover{filter:none;transform:translate(3px,3px);box-shadow:3px 3px 0 #3b82f6}.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 #3b82f6}
-.shot img{border:4px solid #eaf3ff;box-shadow:8px 8px 0 #3b82f6}
-.land{border:3px solid #eaf3ff;box-shadow:5px 5px 0 #3b82f6}
-code{border:2px solid #eaf3ff;background:#0f1020}
-.card svg:not(.cat){stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
-.hero svg.cat{width:112px;height:auto;display:block;color:#eaf3ff;filter:drop-shadow(4px 4px 0 #3b82f6);}
-@keyframes bob{50%{transform:translateY(-4px)}}
-nav .navcat{display:flex;align-items:center;gap:10px;color:#eaf3ff;text-decoration:none}nav .navcat svg{width:34px;height:auto}
-::selection{background:#3b82f6;color:#fff}
-@media(prefers-reduced-motion:reduce){.hero svg.cat{animation:none}}
-
-.catfx{position:relative;width:150px;height:150px;margin-bottom:6px}
-.catfx svg.cat{position:absolute;left:0;bottom:0;width:130px;height:auto;animation:beat 1s steps(1) infinite;transform-origin:50% 100%}
-@keyframes beat{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-3deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-6px) rotate(3deg)}}
-.catfx .nt{position:absolute;left:calc(50% + var(--l) - 40px);top:6px;width:18px;height:auto;color:var(--c);opacity:0;animation:nt var(--d) steps(10) infinite;animation-delay:calc(var(--d) * -1 * var(--i,0))}
+<style>
+:root{--bg:#07070b;--card:#0f0f16;--card2:#14141d;--line:rgba(255,255,255,.09);--tx:#f4f5f9;--mut:#9aa0b4;--c1:#4a90ff;--c2:#ff4d94;--c3:#ffae1a;--c4:#19e3a0;--c5:#9b5cff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60vmax 40vmax at 15% -5%,rgba(155,92,255,.22),transparent 60%),radial-gradient(50vmax 40vmax at 95% 10%,rgba(74,144,255,.18),transparent 60%),radial-gradient(60vmax 40vmax at 50% 110%,rgba(255,77,148,.12),transparent 60%)}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+/* barra superior */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,7,11,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}.brand svg{width:30px;height:auto;color:#fff}
+.links{display:flex;align-items:center;gap:6px}.links a{padding:8px 14px;border-radius:99px;color:var(--mut);font-weight:600;font-size:14px;transition:.2s}.links a:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+.links .dl{background:#fff;color:#0a0a10;font-weight:700}.links .dl:hover{background:#e8e8f0;color:#0a0a10}
+/* héroe */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:56px 0 30px}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut)}.pill i{width:8px;height:8px;border-radius:50%;background:var(--c4);box-shadow:0 0 12px var(--c4)}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:18px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--c5),var(--c1) 45%,var(--c4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mut);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:18px;font-weight:700;font-size:17px;border:0;cursor:pointer;transition:transform .15s,filter .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(120deg,var(--c5),var(--c1));color:#fff;box-shadow:0 18px 40px -14px rgba(100,110,255,.7)}
+.btn.s{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--tx)}
+.btn svg{width:22px;height:22px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.catfx{position:relative;width:130px;height:130px;margin:0 0 4px -6px}
+.catfx svg.cat{position:absolute;left:0;bottom:0;width:104px;height:auto;color:#fff;animation:beat 1s steps(1) infinite;transform-origin:50% 100%}
+@keyframes beat{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-3deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-5px) rotate(3deg)}}
+.catfx .nt{position:absolute;left:calc(50% + var(--l) - 30px);top:4px;width:16px;height:auto;color:var(--c);opacity:0;animation:nt var(--d) steps(10) infinite;animation-delay:calc(var(--d) * -1 * var(--i,0))}
 .catfx .nt:nth-of-type(2){--i:.2}.catfx .nt:nth-of-type(3){--i:.45}.catfx .nt:nth-of-type(4){--i:.65}.catfx .nt:nth-of-type(5){--i:.8}.catfx .nt:nth-of-type(6){--i:.95}
-@keyframes nt{0%{opacity:0;transform:translate(0,30px)}12%{opacity:1}50%{transform:translate(calc(var(--dx) * .5),-30px)}100%{opacity:0;transform:translate(var(--dx),-90px)}}
-.catfx .nt:nth-of-type(odd){animation-name:nt2}
-@keyframes nt2{0%{opacity:0;transform:translate(0,30px)}12%{opacity:1}35%{transform:translate(calc(var(--dx) * -.4),-20px)}70%{transform:translate(calc(var(--dx) * .6),-60px)}100%{opacity:0;transform:translate(var(--dx),-95px)}}
+@keyframes nt{0%{opacity:0;transform:translate(0,26px)}12%{opacity:1}50%{transform:translate(calc(var(--dx) * .5),-24px)}100%{opacity:0;transform:translate(var(--dx),-78px)}}
+.catfx .nt:nth-of-type(odd){animation-name:nt2}@keyframes nt2{0%{opacity:0;transform:translate(0,26px)}12%{opacity:1}35%{transform:translate(calc(var(--dx) * -.4),-16px)}70%{transform:translate(calc(var(--dx) * .6),-52px)}100%{opacity:0;transform:translate(var(--dx),-82px)}}
+/* teléfonos */
+.phones{position:relative;height:620px;display:flex;justify-content:center;align-items:center}
+.ph{position:absolute;width:250px;border-radius:38px;border:7px solid #1a1a24;background:#000;overflow:hidden;box-shadow:0 40px 90px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.ph img{width:100%;height:auto}
+.ph.a{transform:translateX(-150px) rotate(-7deg) scale(.88);z-index:1}.ph.b{z-index:3;transform:translateY(-10px)}.ph.c{transform:translateX(150px) rotate(7deg) scale(.88);z-index:1}
+/* secciones */
+section{padding:64px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.04em;line-height:1.08;margin:10px 0 12px;font-weight:800}
+.sub{color:var(--mut);font-size:17px;max-width:560px}
+/* barra de datos */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:6px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}.stat b{display:block;font-size:30px;letter-spacing:-.03em}.stat span{color:var(--mut);font-size:14px}
+/* funciones */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:34px}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;position:relative;overflow:hidden;min-height:210px;transition:transform .25s,border-color .25s}
+.bx:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2)}
+.bx.s2{grid-column:span 2}.bx.s3{grid-column:span 3}.bx.s4{grid-column:span 4}
+.ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px}.ic svg{width:24px;height:24px;fill:#fff}
+.bx h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}.bx p{color:var(--mut);font-size:15px}
+.lyr{margin-top:18px;display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:20px;letter-spacing:-.02em}.lyr span{color:rgba(255,255,255,.3)}.lyr b{color:#fff}.lyr small{display:block;font-size:13px;font-weight:600;color:#9bb8ff;margin-top:1px}
+.mini-q{margin-top:16px;display:flex;flex-direction:column;gap:8px}.mini-q div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border-radius:14px;padding:8px 10px;font-size:13.5px;font-weight:600}.mini-q i{width:30px;height:30px;border-radius:9px;flex:none}.mini-q em{margin-left:auto;font-style:normal;color:var(--mut);letter-spacing:2px}.mini-q .lift{background:rgba(255,255,255,.1);transform:scale(1.03);box-shadow:0 12px 24px -10px #000}
+/* widget */
+.wg{display:flex;border-radius:26px;overflow:hidden;width:100%;box-shadow:0 24px 50px -22px rgba(0,0,0,.9)}
+.wg .cv{width:104px;flex:none}.wg .tx{flex:1;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0}.wg b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wg span{font-size:13px;opacity:.7}
+.wg .bt{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.wg .bt i{width:24px;height:24px;display:block;background:currentColor;opacity:.9}
+.wg .bt .pp{width:34px;height:34px;border-radius:50%;background:#fff;opacity:1}
+.wg.on{background:linear-gradient(100deg,#1b3a7a,#0c1224)}.wg.on .cv{background:linear-gradient(135deg,#3b79c4,#0c1830)}
+.wg.off{background:linear-gradient(100deg,#050505,#141414 55%,#3a3a3a)}.wg.off .cv{display:grid;place-items:center}.wg.off .cv svg{width:56px;height:auto;color:#fff}
+.wgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.wg{height:116px}.wg .cv{width:96px}.wg .tx{padding:10px 14px}.wg b{font-size:16px}.wg .bt{margin-top:7px;gap:4px}.wg .bt svg{width:19px;height:19px;fill:#fff;flex:none}.wg .bt svg.l{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.wg .ppb{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.wg .ppb svg{width:15px;height:15px}
+.wg.off .cv svg{width:48px}
+.mi div::before{content:"";position:absolute;left:6px;top:50%;width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#ff4d94,#9b5cff);transform:translateY(-50%)}.mi div::after{content:"";position:absolute;left:32px;right:12px;top:50%;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transform:translateY(-50%)}.mi .m3::before{width:28px;height:28px;border-radius:9px;left:8px}.mi .m3::after{left:44px}.mi .m4::before{width:100%;height:100%;border-radius:50%;left:0;top:0;transform:none}.mi .m4::after{display:none}
+@media(max-width:900px){.wgs{grid-template-columns:1fr}}
+/* capturas */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 22px 18px;margin:0 -22px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
+.shot{flex:none;width:236px;scroll-snap-align:center}.shot .ph2{border-radius:34px;border:7px solid #1a1a24;overflow:hidden;background:#000;box-shadow:0 30px 70px -24px rgba(0,0,0,.85)}.shot .ph2 img{width:100%;height:auto}
+.shot p{margin-top:14px;font-weight:700;font-size:15px;text-align:center}.shot p small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px}
+/* aspecto */
+.look{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.lk{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px}.lk h3{font-size:18px;margin-bottom:6px}.lk p{color:var(--mut);font-size:14.5px;margin-bottom:14px}
+.sw{display:flex;gap:10px}.sw i{width:46px;height:64px;border-radius:12px;border:1px solid var(--line)}
+.mi{display:flex;flex-direction:column;gap:9px}.mi div{height:28px;background:rgba(255,255,255,.08);position:relative}.mi .m1{border-radius:99px}.mi .m2{border-radius:0}.mi .m3{border-radius:12px;height:40px}.mi .m4{width:34px;height:34px;border-radius:50%}
+.ib{display:flex;gap:14px}.ib svg{width:30px;height:30px;fill:#fff}.ib svg.l{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* novedades e instalación */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}.card h3{font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ul.n{padding-left:20px;color:var(--mut);font-size:15px}ul.n li{margin:6px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.st{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}.st b{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(120deg,var(--c5),var(--c1));font-size:16px;margin-bottom:14px}.st p{color:var(--mut);font-size:14.5px}.st p strong{color:var(--tx)}
+code{background:rgba(255,255,255,.08);padding:2px 8px;border-radius:8px;font-size:12px;word-break:break-all}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px;margin-top:12px}summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";font-size:22px;line-height:1;color:var(--mut)}details[open] summary::after{content:"–"}details p{color:var(--mut);margin-top:10px;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:40px 0 56px;text-align:center;color:var(--mut);font-size:14px}footer img{height:78px;margin:0 auto 14px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:34px}.phones{height:520px;order:-1}.ph{width:210px}.ph.a{transform:translateX(-112px) rotate(-7deg) scale(.88)}.ph.c{transform:translateX(112px) rotate(7deg) scale(.88)}.bento{grid-template-columns:repeat(2,1fr)}.bx.s2,.bx.s3,.bx.s4{grid-column:span 2}.stats{grid-template-columns:repeat(2,1fr)}.look,.two{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.links a:not(.dl){display:none}}
+@media(max-width:900px){.catfx{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.phones{height:440px}.ph{width:178px}.ph.a{transform:translateX(-92px) rotate(-7deg) scale(.88)}.ph.c{transform:translateX(92px) rotate(7deg) scale(.88)}}
 @media(prefers-reduced-motion:reduce){.catfx svg.cat,.catfx .nt{animation:none}.catfx .nt{opacity:.8}}
-</style></head><body><div class="w">
-<nav><a href="/studio/"><img src="/studio/mish-logo-blanco.png" alt="Mish Studio" style="height:46px;display:block"></a><a href="#instalar">Cómo instalar</a></nav>
+</style></head><body><div class="glow"></div>
+<header><div class="w nav"><a class="brand" href="#top"><svg class="cat n" viewBox="0 0 30 31" shape-rendering="crispEdges" aria-label="Nova Music"><path fill="currentColor" d="M7 0h16v1h-16zM5 1h20v1h-20zM4 2h3v1h-3zM23 2h3v1h-3zM3 3h3v1h-3zM24 3h3v1h-3zM3 4h2v1h-2zM8 4h1v1h-1zM21 4h1v1h-1zM25 4h2v1h-2zM2 5h2v1h-2zM8 5h2v1h-2zM20 5h2v1h-2zM26 5h2v1h-2zM2 6h2v1h-2zM8 6h3v1h-3zM19 6h3v1h-3zM26 6h2v1h-2zM2 7h2v1h-2zM8 7h4v1h-4zM18 7h4v1h-4zM26 7h2v1h-2zM2 8h2v1h-2zM8 8h5v1h-5zM17 8h5v1h-5zM26 8h2v1h-2zM2 9h2v1h-2zM8 9h6v1h-6zM16 9h6v1h-6zM26 9h2v1h-2zM0 10h4v1h-4zM7 10h16v1h-16zM26 10h4v1h-4zM0 11h4v1h-4zM6 11h18v1h-18zM26 11h4v1h-4zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h18v1h-18zM26 12h2v1h-2zM29 12h1v1h-1zM0 13h1v1h-1zM2 13h2v1h-2zM6 13h18v1h-18zM26 13h2v1h-2zM29 13h1v1h-1zM0 14h1v1h-1zM2 14h2v1h-2zM6 14h4v1h-4zM11 14h8v1h-8zM20 14h4v1h-4zM26 14h2v1h-2zM29 14h1v1h-1zM0 15h4v1h-4zM6 15h3v1h-3zM10 15h1v1h-1zM12 15h6v1h-6zM19 15h1v1h-1zM21 15h3v1h-3zM26 15h4v1h-4zM0 16h4v1h-4zM6 16h18v1h-18zM26 16h4v1h-4zM0 17h4v1h-4zM6 17h8v1h-8zM16 17h8v1h-8zM26 17h4v1h-4zM0 18h4v1h-4zM6 18h18v1h-18zM26 18h4v1h-4zM0 19h4v1h-4zM7 19h16v1h-16zM26 19h4v1h-4zM7 20h16v1h-16zM9 21h12v1h-12zM8 22h14v1h-14zM7 23h16v1h-16zM25 23h3v1h-3zM7 24h16v1h-16zM25 24h4v1h-4zM7 25h16v1h-16zM27 25h2v1h-2zM7 26h7v1h-7zM16 26h7v1h-7zM27 26h2v1h-2zM7 27h7v1h-7zM16 27h7v1h-7zM27 27h2v1h-2zM6 28h8v1h-8zM16 28h8v1h-8zM27 28h2v1h-2zM6 29h8v1h-8zM16 29h13v1h-13zM23 30h6v1h-6z"/></svg> Nova Music</a><div class="links"><a href="#funciones">Funciones</a><a href="#capturas">Capturas</a><a href="#aspecto">Aspecto</a><a href="#instalar">Instalar</a><a class="dl" href="Ritmo.apk" download>Descargar</a></div></div></header>
+<main id="top"><div class="w">
 <div class="hero"><div>
  <div class="catfx"><svg class="cat" viewBox="0 0 30 31" shape-rendering="crispEdges" aria-label="Nova Music"><path fill="currentColor" d="M7 0h16v1h-16zM5 1h20v1h-20zM4 2h3v1h-3zM23 2h3v1h-3zM3 3h3v1h-3zM24 3h3v1h-3zM3 4h2v1h-2zM8 4h1v1h-1zM21 4h1v1h-1zM25 4h2v1h-2zM2 5h2v1h-2zM8 5h2v1h-2zM20 5h2v1h-2zM26 5h2v1h-2zM2 6h2v1h-2zM8 6h3v1h-3zM19 6h3v1h-3zM26 6h2v1h-2zM2 7h2v1h-2zM8 7h4v1h-4zM18 7h4v1h-4zM26 7h2v1h-2zM2 8h2v1h-2zM8 8h5v1h-5zM17 8h5v1h-5zM26 8h2v1h-2zM2 9h2v1h-2zM8 9h6v1h-6zM16 9h6v1h-6zM26 9h2v1h-2zM0 10h4v1h-4zM7 10h16v1h-16zM26 10h4v1h-4zM0 11h4v1h-4zM6 11h18v1h-18zM26 11h4v1h-4zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h18v1h-18zM26 12h2v1h-2zM29 12h1v1h-1zM0 13h1v1h-1zM2 13h2v1h-2zM6 13h18v1h-18zM26 13h2v1h-2zM29 13h1v1h-1zM0 14h1v1h-1zM2 14h2v1h-2zM6 14h4v1h-4zM11 14h8v1h-8zM20 14h4v1h-4zM26 14h2v1h-2zM29 14h1v1h-1zM0 15h4v1h-4zM6 15h3v1h-3zM10 15h1v1h-1zM12 15h6v1h-6zM19 15h1v1h-1zM21 15h3v1h-3zM26 15h4v1h-4zM0 16h4v1h-4zM6 16h18v1h-18zM26 16h4v1h-4zM0 17h4v1h-4zM6 17h8v1h-8zM16 17h8v1h-8zM26 17h4v1h-4zM0 18h4v1h-4zM6 18h18v1h-18zM26 18h4v1h-4zM0 19h4v1h-4zM7 19h16v1h-16zM26 19h4v1h-4zM7 20h16v1h-16zM9 21h12v1h-12zM8 22h14v1h-14zM7 23h16v1h-16zM25 23h3v1h-3zM7 24h16v1h-16zM25 24h4v1h-4zM7 25h16v1h-16zM27 25h2v1h-2zM7 26h7v1h-7zM16 26h7v1h-7zM27 26h2v1h-2zM7 27h7v1h-7zM16 27h7v1h-7zM27 27h2v1h-2zM6 28h8v1h-8zM16 28h8v1h-8zM27 28h2v1h-2zM6 29h8v1h-8zM16 29h13v1h-13zM23 30h6v1h-6z"/></svg><svg class="nt" style="--dx:-30px;--d:2.8s;--l:10px;--c:#7dd3fc" viewBox="0 0 9 10" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h2v8H4z M1 6h3v1h1v2H4v1H1V9H0V7h1z M6 1h2v2H6z M8 3h1v2H8z"/></svg><svg class="nt" style="--dx:20px;--d:3.4s;--l:70px;--c:#eaf3ff" viewBox="0 0 13 10" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h9v2H3z M3 3h2v5H3z M10 3h2v5h-2z M0 7h3v3H0z M7 7h3v3H7z"/></svg><svg class="nt" style="--dx:40px;--d:3.0s;--l:110px;--c:#3b82f6" viewBox="0 0 9 10" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h2v8H4z M1 6h3v1h1v2H4v1H1V9H0V7h1z M6 1h2v2H6z M8 3h1v2H8z"/></svg><svg class="nt" style="--dx:-50px;--d:3.6s;--l:40px;--c:#eaf3ff" viewBox="0 0 9 10" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h2v8H4z M1 6h3v1h1v2H4v1H1V9H0V7h1z M6 1h2v2H6z M8 3h1v2H8z"/></svg><svg class="nt" style="--dx:-10px;--d:2.6s;--l:95px;--c:#7dd3fc" viewBox="0 0 13 10" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h9v2H3z M3 3h2v5H3z M10 3h2v5h-2z M0 7h3v3H0z M7 7h3v3H7z"/></svg><svg class="nt" style="--dx:55px;--d:3.2s;--l:30px;--c:#7dd3fc" viewBox="0 0 9 10" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h2v8H4z M1 6h3v1h1v2H4v1H1V9H0V7h1z M6 1h2v2H6z M8 3h1v2H8z"/></svg></div>
- <h1>Nova Music</h1>
- <p class="lead">Un reproductor para la música que ya descargaste en tu teléfono. Ordena tus canciones por álbum y artista, crea listas, marca favoritas y sigue escuchando con la pantalla apagada.</p>
- <a class="btn" id="dl" href="Ritmo.apk" download>Descargar para Android</a>
- <div class="meta"><span class="chip" id="mv">Versión …</span><span class="chip" id="ms">…</span><span class="chip" id="md">…</span><span class="chip">Gratis</span><span class="chip">Sin internet</span><span class="chip">Sin anuncios</span></div>
-</div><div class="shot"><img src="img/p.webp" alt="Nova Music en el teléfono"></div></div>
+ <span class="pill"><i></i>Gratis · Sin anuncios · Funciona sin internet</span>
+ <h1>Tu música, <em>como tú la quieres.</em></h1>
+ <p class="lead">Nova Music reproduce lo que ya tienes en el teléfono, con letras traducidas, playlists, widget, cola con arrastrar y un aspecto que tú eliges.</p>
+ <div class="cta"><a class="btn p" id="dl" href="Ritmo.apk" download><svg viewBox="0 0 24 24" fill="#fff"><path d="M10.8 3h2.4v8.8l3-3 1.7 1.7L12 16.3l-5.9-5.8 1.7-1.7 3 3zM4 19h16v2.2H4z"/></svg>Descargar para Android</a><a class="btn s" href="pc/">Escuchar en la PC</a></div>
+ <div class="meta"><span class="chip" id="mv">Versión …</span><span class="chip" id="ms">…</span><span class="chip" id="md">…</span><span class="chip">Android 6 o superior</span></div>
+</div>
+<div class="phones"><div class="ph a"><img src="img/app-biblioteca.webp" alt="Biblioteca de Nova Music" width="560" height="1212"></div><div class="ph c"><img src="img/app-letra.webp" alt="Letras traducidas" width="560" height="1212"></div><div class="ph b"><img src="img/app-inicio.webp" alt="Inicio de Nova Music" width="560" height="1212" fetchpriority="high"></div></div></div>
+<div class="stats"><div class="stat"><b>0</b><span>anuncios, nunca</span></div><div class="stat"><b>100%</b><span>sin internet para escuchar</span></div><div class="stat"><b>FLAC · MP3</b><span>muestra la calidad real</span></div><div class="stat"><b>3 temas</b><span>Negro, Blanco y Negro total</span></div></div>
+</div>
 
-<section><h2>Qué incluye</h2><div class="grid">
- <div class="card"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><h3>Tu música, tal cual</h3><p>Lee las canciones descargadas en tu teléfono. No sube nada a ningún lado y funciona sin internet.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><h3>Inicio y biblioteca</h3><p>Escuchadas recientemente, agregadas, tus artistas y álbumes, y mezclas como Más reproducidas o Para descubrir.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><h3>Reproductor con color</h3><p>El fondo toma el color de la portada, con animaciones suaves y un gesto para cerrar deslizando.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><h3>Favoritas y listas</h3><p>Marca tus favoritas y crea todas las listas que quieras.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Escuchar en la computadora</h3><p>Activa la opción en Ajustes y abre la dirección que te muestra en el navegador de tu PC: verás una versión pensada para computadora, con menú lateral, barra de reproducción, cola y letras. Tu música suena allí por Wi-Fi, sin copiar canciones. <a href="pc/" style="color:var(--acc)">Abrir en la computadora</a></p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Sin pausas y crossfade</h3><p>Las canciones se enlazan sin cortes y, si quieres, se mezclan entre sí (3 a 12 segundos). Opción de volumen parejo si tus archivos traen ReplayGain.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h4"/></svg><h3>Widget y pantalla de bloqueo</h3><p>Widget para tu pantalla de inicio con carátula y botones, y controles en la pantalla de bloqueo.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><h3>Edita y organiza</h3><p>Corrige título, artista, álbum o género; ve tu música por carpetas; encuentra canciones repetidas y busca carátulas que faltan.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.8l-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z"/></svg><h3>Listas y tu resumen</h3><p>Para entrenar, para dormir, las que más repites y las que olvidaste. Tu resumen del mes o del año para compartir.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Controla el teléfono desde la PC</h3><p>Desde la página de la computadora puedes manejar el reproductor del teléfono y agregar canciones a su cola.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M3 5h10M8 3v2M5 5c0 4 3 7 7 8M11 5c0 3-2 6-6 8M13 20l4-9 4 9M14.5 17h5"/></svg><h3>Traduce las letras</h3><p>Una traducción debajo de cada línea, en español, inglés, portugués, francés, italiano o alemán. Se guarda en el teléfono para no repetirla.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg><h3>Géneros</h3><p>Tu música agrupada por género, cada uno con su color e ícono: rock, pop, hip hop, electrónica, latina y más.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-7l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1zM8 9h8M8 12h5"/></svg><h3>Letras</h3><p>Letras sincronizadas que se resaltan mientras suena la canción. Usa la que trae el archivo y, si tú lo permites, la busca en internet.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="14" r="2" fill="currentColor"/><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="19" cy="15" r="2" fill="currentColor"/></svg><h3>Cola, velocidad y ecualizador</h3><p>Mira lo que viene, cambia la velocidad y ajusta graves y agudos.</p></div>
- <div class="card"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Con la pantalla apagada</h3><p>Sigue sonando en segundo plano, con controles en la notificación y un temporizador para dormir.</p></div>
-</div></section>
-<section><h2>Así se ve</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><img class="land" style="margin:0" src="img/l.webp" alt="Pantalla de reproducción"><img class="land" style="margin:0" src="img/a.webp" alt="Álbumes"><img class="land" style="margin:0" src="img/p.webp" alt="Canciones"></div></section>
+<section id="funciones"><div class="w"><span class="eyebrow">Funciones</span><h2>Todo lo que haces con tu música, bien hecho.</h2><p class="sub">Sin cuentas, sin suscripciones y sin que tu música salga del teléfono.</p>
+<div class="bento">
+ <div class="bx s4"><div class="ic" style="background:linear-gradient(135deg,#9b5cff,#5b2bd9)"><svg viewBox="0 0 24 24"><path d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v9a2.5 2.5 0 0 1-2.5 2.5h-6.2L8 21.8V17.5H5A2.5 2.5 0 0 1 2.5 15V6A2.5 2.5 0 0 1 5 3.5zM7.5 8.2V10h9V8.2zm0 3.6v1.8H13v-1.8z" fill-rule="evenodd"/></svg></div><h3>Letras que se mueven contigo, y traducidas</h3><p>Se resalta cada línea mientras suena y puedes ver la traducción debajo, en tu idioma.</p><div class="lyr"><span>Salt wind on my skin<small>Viento de sal sobre mi piel</small></span><b>I follow the light of the shore<small>Sigo la luz de la costa</small></b><span>Slow, slow, like a song</span></div></div>
+ <div class="bx s2"><div class="ic" style="background:linear-gradient(135deg,#ff4d94,#c4126a)"><svg viewBox="0 0 24 24"><path d="M3 5h13v2.4H3zM3 10.8h13v2.4H3zM3 16.6h8v2.4H3zM17 13v3h-3v2.4h3v3h2.4v-3h3V16h-3v-3z"/></svg></div><h3>Playlists a tu manera</h3><p>Crea, edita, cambia la portada y reordena arrastrando.</p></div>
+ <div class="bx s2"><div class="ic" style="background:linear-gradient(135deg,#19e3a0,#00875a)"><svg viewBox="0 0 24 24"><path d="M3 5.5h14v2.4H3zM3 11h14v2.4H3zM3 16.5h8v2.4H3zM15 15.5v6l5.5-3z"/></svg></div><h3>Cola con arrastrar</h3><p>Mantén y arrastra el asa para mover canciones, con animación.</p><div class="mini-q"><div><i style="background:#9b5cff"></i>Brisa del mar<em>≡</em></div><div class="lift"><i style="background:#ff4d94"></i>Luces de neón<em>≡</em></div></div></div>
+ <div class="bx s2"><div class="ic" style="background:linear-gradient(135deg,#ffae1a,#e0560a)"><svg viewBox="0 0 24 24"><path d="M12 2.2c.6 3 4.7 5 4.7 9.8a4.7 4.7 0 0 1-9.4 0c0-1.7.8-3 1.7-4 .1 1.6.9 2.6 1.9 2.8-.4-3 .1-6.4 1.1-8.6z"/></svg></div><h3>Sigue donde lo dejaste</h3><p>Al abrir, queda la última canción en el punto exacto, lista para dar play.</p></div>
+ <div class="bx s2"><div class="ic" style="background:linear-gradient(135deg,#4a90ff,#1b3fd1)"><svg viewBox="0 0 24 24"><path d="M12 2.5A3.5 3.5 0 0 0 8.5 6v6a3.5 3.5 0 0 0 7 0V6A3.5 3.5 0 0 0 12 2.5zM5 11.5a1.2 1.2 0 0 1 2.4 0 4.6 4.6 0 0 0 9.2 0 1.2 1.2 0 0 1 2.4 0 7 7 0 0 1-5.8 6.9v2.4h2.3v2H9.5v-2h2.3v-2.4A7 7 0 0 1 5 11.5z"/></svg></div><h3>Suena al conectar audífonos</h3><p>Cable, USB o Bluetooth: conectas y empieza la música.</p></div>
+ <div class="bx s2"><div class="ic" style="background:linear-gradient(135deg,#00c2ff,#0a6fa8)"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8v1.6H8z"/></svg></div><h3>Escucha desde la PC</h3><p>Abre tu música del teléfono en el navegador, sin copiar nada.</p></div>
+<div class="bx s4"><div class="ic" style="background:linear-gradient(135deg,#9b5cff,#4a90ff)"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div><h3>Un widget que se adapta</h3><p>Con los colores de la portada cuando suena, y con el gato cuando no hay música.</p><div class="wgs"><div class="wg on"><div class="cv"></div><div class="tx"><b>Bocanada</b><span>Gustavo Cerati</span><div class="bt"><svg class="l" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 3.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c2 0 3.2-1 4.3-2.7M13.2 8.7C14.3 7.7 15.5 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><svg viewBox="0 0 24 24"><path d="M19.5 5.6v12.8c0 1-1.1 1.6-1.9 1l-9.2-6.4c-.7-.5-.7-1.5 0-2l9.2-6.4c.8-.6 1.9 0 1.9 1zM6.8 4.6H5.4A1.4 1.4 0 0 0 4 6v12a1.4 1.4 0 0 0 1.4 1.4h1.4z"/></svg><span class="ppb"><svg viewBox="0 0 24 24" style="fill:#111"><path d="M7.4 3.8H7A2.2 2.2 0 0 0 4.8 6v12A2.2 2.2 0 0 0 7 20.2h.4A2.2 2.2 0 0 0 9.6 18V6a2.2 2.2 0 0 0-2.2-2.2zM16.6 3.8h.4A2.2 2.2 0 0 1 19.2 6v12a2.2 2.2 0 0 1-2.2 2.2h-.4A2.2 2.2 0 0 1 14.4 18V6a2.2 2.2 0 0 1 2.2-2.2z"/></svg></span><svg viewBox="0 0 24 24"><path d="M4.5 5.6v12.8c0 1 1.1 1.6 1.9 1l9.2-6.4c.7-.5.7-1.5 0-2L6.4 4.6c-.8-.6-1.9 0-1.9 1zM17.2 4.6h1.4A1.4 1.4 0 0 1 20 6v12a1.4 1.4 0 0 1-1.4 1.4h-1.4z"/></svg><svg class="l" viewBox="0 0 24 24"><path d="M12 20.6s-7.6-4.6-7.6-10.5A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.6 2.9c0 5.9-7.6 10.5-7.6 10.5z"/></svg></div></div></div><div class="wg off"><div class="cv"><svg class="cat" viewBox="0 0 30 31" shape-rendering="crispEdges" aria-label="Nova Music"><path fill="currentColor" d="M7 0h16v1h-16zM5 1h20v1h-20zM4 2h3v1h-3zM23 2h3v1h-3zM3 3h3v1h-3zM24 3h3v1h-3zM3 4h2v1h-2zM8 4h1v1h-1zM21 4h1v1h-1zM25 4h2v1h-2zM2 5h2v1h-2zM8 5h2v1h-2zM20 5h2v1h-2zM26 5h2v1h-2zM2 6h2v1h-2zM8 6h3v1h-3zM19 6h3v1h-3zM26 6h2v1h-2zM2 7h2v1h-2zM8 7h4v1h-4zM18 7h4v1h-4zM26 7h2v1h-2zM2 8h2v1h-2zM8 8h5v1h-5zM17 8h5v1h-5zM26 8h2v1h-2zM2 9h2v1h-2zM8 9h6v1h-6zM16 9h6v1h-6zM26 9h2v1h-2zM0 10h4v1h-4zM7 10h16v1h-16zM26 10h4v1h-4zM0 11h4v1h-4zM6 11h18v1h-18zM26 11h4v1h-4zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h18v1h-18zM26 12h2v1h-2zM29 12h1v1h-1zM0 13h1v1h-1zM2 13h2v1h-2zM6 13h18v1h-18zM26 13h2v1h-2zM29 13h1v1h-1zM0 14h1v1h-1zM2 14h2v1h-2zM6 14h4v1h-4zM11 14h8v1h-8zM20 14h4v1h-4zM26 14h2v1h-2zM29 14h1v1h-1zM0 15h4v1h-4zM6 15h3v1h-3zM10 15h1v1h-1zM12 15h6v1h-6zM19 15h1v1h-1zM21 15h3v1h-3zM26 15h4v1h-4zM0 16h4v1h-4zM6 16h18v1h-18zM26 16h4v1h-4zM0 17h4v1h-4zM6 17h8v1h-8zM16 17h8v1h-8zM26 17h4v1h-4zM0 18h4v1h-4zM6 18h18v1h-18zM26 18h4v1h-4zM0 19h4v1h-4zM7 19h16v1h-16zM26 19h4v1h-4zM7 20h16v1h-16zM9 21h12v1h-12zM8 22h14v1h-14zM7 23h16v1h-16zM25 23h3v1h-3zM7 24h16v1h-16zM25 24h4v1h-4zM7 25h16v1h-16zM27 25h2v1h-2zM7 26h7v1h-7zM16 26h7v1h-7zM27 26h2v1h-2zM7 27h7v1h-7zM16 27h7v1h-7zM27 27h2v1h-2zM6 28h8v1h-8zM16 28h8v1h-8zM27 28h2v1h-2zM6 29h8v1h-8zM16 29h13v1h-13zM23 30h6v1h-6z"/></svg></div><div class="tx"><b>Nova Music</b><span>Toca para abrir</span><div class="bt"><svg class="l" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 3.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c2 0 3.2-1 4.3-2.7M13.2 8.7C14.3 7.7 15.5 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><svg viewBox="0 0 24 24"><path d="M19.5 5.6v12.8c0 1-1.1 1.6-1.9 1l-9.2-6.4c-.7-.5-.7-1.5 0-2l9.2-6.4c.8-.6 1.9 0 1.9 1zM6.8 4.6H5.4A1.4 1.4 0 0 0 4 6v12a1.4 1.4 0 0 0 1.4 1.4h1.4z"/></svg><span class="ppb"><svg viewBox="0 0 24 24" style="fill:#111"><path d="M7.5 4.6v14.8c0 1.1 1.2 1.8 2.2 1.2l11.2-7.4c.9-.6.9-1.8 0-2.4L9.7 3.4c-1-.6-2.2.1-2.2 1.2z"/></svg></span><svg viewBox="0 0 24 24"><path d="M4.5 5.6v12.8c0 1 1.1 1.6 1.9 1l9.2-6.4c.7-.5.7-1.5 0-2L6.4 4.6c-.8-.6-1.9 0-1.9 1zM17.2 4.6h1.4A1.4 1.4 0 0 1 20 6v12a1.4 1.4 0 0 1-1.4 1.4h-1.4z"/></svg><svg class="l" viewBox="0 0 24 24"><path d="M12 20.6s-7.6-4.6-7.6-10.5A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.6 2.9c0 5.9-7.6 10.5-7.6 10.5z"/></svg></div></div></div></div></div>
+</div></div></section>
 
-<section class="row2">
- <div class="card"><h2 style="font-size:18px">Novedades de la app (APK)</h2><ul class="n" id="an"><li>Cargando…</li></ul></div>
- <div class="card"><h2 style="font-size:18px">Actualizaciones de contenido <span class="chip" id="wv" style="font-size:11px">…</span></h2><ul class="n" id="wn"><li>Cargando…</li></ul><p class="chip" style="margin-top:10px;display:inline-block" id="wd"></p></div>
-</section>
+<section id="capturas"><div class="w"><span class="eyebrow">Así se ve</span><h2>Capturas reales de la app.</h2><p class="sub">Desliza para verla completa.</p>
+<div class="gal">
+ <div class="shot"><div class="ph2"><img loading="lazy" src="img/app-inicio.webp" alt="Inicio" width="560" height="1212"></div><p>Inicio<small>Saludo, accesos rápidos y tu música</small></p></div>
+ <div class="shot"><div class="ph2"><img loading="lazy" src="img/app-reproductor.webp" alt="Reproductor" width="560" height="1212"></div><p>Reproductor<small>Calidad real y controles grandes</small></p></div>
+ <div class="shot"><div class="ph2"><img loading="lazy" src="img/app-letra.webp" alt="Letra traducida" width="560" height="1212"></div><p>Letra traducida<small>Línea por línea, en tu idioma</small></p></div>
+ <div class="shot"><div class="ph2"><img loading="lazy" src="img/app-biblioteca.webp" alt="Biblioteca" width="560" height="1212"></div><p>Biblioteca<small>Todo a un toque, sin buscar</small></p></div>
+ <div class="shot"><div class="ph2"><img loading="lazy" src="img/app-cola.webp" alt="Cola" width="560" height="1212"></div><p>Cola<small>Arrastra para cambiar el orden</small></p></div>
+ <div class="shot"><div class="ph2"><img loading="lazy" src="img/app-buscar.webp" alt="Buscar" width="560" height="1212"></div><p>Buscar<small>Explora por duración, géneros y más</small></p></div>
+ <div class="shot"><div class="ph2"><img loading="lazy" src="img/app-ajustes.webp" alt="Ajustes" width="560" height="1212"></div><p>Ajustes<small>Aspecto, rendimiento y estabilidad</small></p></div>
+</div></div></section>
 
-<section id="instalar"><h2>Cómo instalar</h2><div class="card"><ol>
- <li>Pulsa <b>Descargar para Android</b> y abre el archivo <code>Ritmo.apk</code>.</li>
- <li>Si Android lo pide, permite <b>instalar apps de esta fuente</b> (solo esta vez).</li>
- <li>Pulsa <b>Instalar</b> y abre Nova Music.</li>
- <li>Al abrir Nova Music por primera vez, <b>permite el acceso a la música</b> para que pueda mostrar tus canciones. Las mejoras llegan solas al abrir la app; solo cuando haya un APK nuevo te lo avisa.</li>
-</ol><p style="margin-top:12px;font-size:12px;color:var(--mut)">Huella SHA-256 del APK: <code id="sh">…</code></p></div></section>
-<footer>Nova Music<div style="margin-top:18px"><a href="/studio/"><img src="/studio/mish-logo-blanco.png" alt="Mish Studio" style="height:64px"></a></div></footer></div>
+<section id="aspecto"><div class="w"><span class="eyebrow">Aspecto</span><h2>Hecha a tu gusto.</h2><p class="sub">Cambia cómo se ve casi todo, desde Ajustes.</p>
+<div class="look">
+ <div class="lk"><h3>Temas</h3><p>Negro, Blanco y Negro total. Botones de colores vivos sobre una base sobria.</p><div class="sw"><i style="background:#0d0d0d"></i><i style="background:#f7f7f7"></i><i style="background:#000"></i></div></div>
+ <div class="lk"><h3>Mini reproductor</h3><p>Píldora, barra completa, tarjeta grande o círculo flotante.</p><div class="mi"><div class="m1"></div><div class="m2"></div><div class="m3"></div><div class="m4"></div></div></div>
+ <div class="lk"><h3>Iconos y formas</h3><p>Iconos sólidos, de línea o de dos tonos; esquinas cuadradas o muy redondas.</p><div class="ib"><svg viewBox="0 0 24 24"><path d="M12 2.6L2.8 10.4a1 1 0 0 0 .64 1.76H5V20a1.5 1.5 0 0 0 1.5 1.5H10v-6h4v6h3.5A1.5 1.5 0 0 0 19 20v-7.84h1.56a1 1 0 0 0 .64-1.76z"/></svg><svg class="l" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><svg viewBox="0 0 24 24" fill-opacity=".3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></div></div>
+</div></div></section>
+
+<section id="novedades"><div class="w"><span class="eyebrow">Novedades</span><h2>Siempre mejorando.</h2>
+<div class="two"><div class="card"><h3>Versión de la app (APK)</h3><ul class="n" id="an"><li>Cargando…</li></ul></div>
+<div class="card"><h3>Mejoras de contenido <span class="chip" id="wv">…</span></h3><ul class="n" id="wn"><li>Cargando…</li></ul><p class="chip" style="margin-top:12px;display:inline-block" id="wd">…</p><p style="margin-top:10px;color:var(--mut);font-size:13.5px">Llegan solas al abrir la app con internet, sin reinstalar.</p></div></div></div></section>
+
+<section id="instalar"><div class="w"><span class="eyebrow">Instalar</span><h2>En un minuto.</h2>
+<div class="steps"><div class="st"><b>1</b><p>Pulsa <strong>Descargar para Android</strong> y abre <code>Ritmo.apk</code>.</p></div><div class="st"><b>2</b><p>Si Android lo pide, permite <strong>instalar desde esta fuente</strong> (solo esta vez).</p></div><div class="st"><b>3</b><p>Toca <strong>Instalar</strong> y abre Nova Music.</p></div><div class="st"><b>4</b><p><strong>Permite el acceso a la música</strong> para que muestre tus canciones.</p></div></div>
+<p style="margin-top:16px;font-size:12.5px;color:var(--mut)">Huella SHA-256 del APK: <code id="sh">…</code></p>
+<details><summary>¿Es gratis? ¿Tiene anuncios?</summary><p>Es gratis y no tiene anuncios ni suscripciones. Es una app de Mish Studio.</p></details>
+<details><summary>¿Necesita internet?</summary><p>No para escuchar tu música. Solo se usa internet para las letras, la traducción y las actualizaciones, y puedes desactivarlo en Ajustes.</p></details>
+<details><summary>¿Mi música sale del teléfono?</summary><p>No. Tu música se queda en el teléfono; la página para la PC la lee directo de tu teléfono por tu Wi-Fi, con un PIN.</p></details>
+<details><summary>¿Cómo se actualiza?</summary><p>Las mejoras de contenido llegan solas al abrir la app. Cuando hay una APK nueva, la app te avisa y la instalas encima sin perder nada.</p></details>
+</div></section></main>
+<footer><div class="w"><a href="/studio/"><img src="/studio/mish-logo-blanco.png" alt="Mish Studio"></a>Nova Music, una app de Mish Studio · © 2026</div></footer>
 <script>
 function g(u,f){fetch(u+'?t='+Date.now()).then(function(r){return r.json()}).then(f,function(){})}
 function li(a){return(a&&a.length?a:['Primera versión']).map(function(x){var l=document.createElement('li');l.textContent=x;return l.outerHTML}).join('')}
