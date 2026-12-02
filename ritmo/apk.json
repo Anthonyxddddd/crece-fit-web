@@ -1,1 +1,1 @@
-{"version": "0.40", "code": 40, "size": 11305239, "date": "02/12/2026", "notes": ["Widget: fondo que no se estira en ningun tamaño, caratula cuadrada redondeada"], "sha256": "2ec9078447655045404ce17d4fd5adbd6661106640e21db84e0d8335c5d6225b"}
+{"version": "0.40", "code": 40, "size": 11305239, "date": "02/12/2026", "notes": ["Widget se adapta al tamaño y densidad de cada pantalla"], "sha256": "d895a94ccf29220d79c4b641f102b64c3ca34455e65e694a481144dcf5eb2b29"}
