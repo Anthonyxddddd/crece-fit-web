@@ -68,18 +68,13 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:40px 0 56px;text
   <div class="feat"><span>Tutoriales animados</span><span>Retos de 30 días</span><span>Hábitos</span><span>Racha y niveles</span><span>Widgets</span></div>
   <a class="btn" href="/descargar/">Ver y descargar</a><div class="ver" id="v-cf">&nbsp;</div></div>
   <div class="ph"><div><img loading="lazy" src="/studio/app-crecefit.webp" alt="Crece Fit" width="560" height="1212"></div></div></article>
- <article class="app rv"><div><div class="head"><img src="/studio/ambiente-icon.png" alt="Ambiente"><div><h3>Ambiente</h3><small>Sueño y relax · Android</small></div></div>
-  <p>Reloj de mesa de noche con sonidos de relajación que mezclas a tu gusto: lluvia, mar, fuego, bosque y más. Con temporizador y escenas guardadas.</p>
-  <div class="feat"><span>Sonidos mezclables</span><span>Temporizador</span><span>Escenas guardadas</span><span>Modo oscuro</span><span>Sin internet</span></div>
-  <a class="btn" href="/ambiente/">Ver y descargar</a><div class="ver" id="v-amb">&nbsp;</div></div>
-  <div class="ph"><div><img loading="lazy" src="/studio/app-ambiente.webp" alt="Ambiente" width="560" height="1212"></div></div></article>
 </div></div></section>
 
 
 <section id="nosotros"><div class="w"><span class="eyebrow">Nosotros</span><h2>Un estudio pequeño con ideas claras.</h2>
 <div class="abt"><div class="rv"><p class="sub" style="max-width:none">Mish Studio nació de una idea simple: que las apps de todos los días sean más bonitas, más rápidas y más respetuosas. Diseñamos y programamos cada app de principio a fin, y la probamos hasta que se siente bien en el teléfono.</p>
 <p class="sub" style="max-width:none;margin-top:14px">Trabajamos en español, para nuestra comunidad. Creemos que una app puede funcionar sin internet, sin anuncios y sin pedirte datos que no necesita.</p></div>
-<div class="nums rv"><div><b>3</b><span>apps publicadas</span></div><div><b>0</b><span>anuncios</span></div><div><b>100%</b><span>en español</span></div><div><b>Android</b><span>gratis y sin cuentas</span></div></div></div></div></section>
+<div class="nums rv"><div><b>2</b><span>apps publicadas</span></div><div><b>0</b><span>anuncios</span></div><div><b>100%</b><span>en español</span></div><div><b>Android</b><span>gratis y sin cuentas</span></div></div></div></div></section>
 
 <section id="proceso"><div class="w"><span class="eyebrow">Proceso</span><h2>Cómo hacemos cada app.</h2>
 <div class="vals"><div class="val rv"><b style="background:linear-gradient(135deg,#4a90ff,#1b3fd1)">1</b><h3>Diseñar</h3><p>Pensamos cada pantalla para que se entienda sin explicaciones.</p></div>
@@ -91,5 +86,5 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:40px 0 56px;text
 <script>
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 function v(u,id){fetch(u+'?t='+Date.now()).then(function(r){return r.json()}).then(function(a){document.getElementById(id).textContent='Versión '+a.version+' · '+(a.size/1048576).toFixed(2).replace(/\.?0+$/,'')+' MB · '+a.date},function(){})}
-v('/ritmo/apk.json','v-nova');v('/descargar/apk.json','v-cf');v('/ambiente/apk.json','v-amb')})();
+v('/ritmo/apk.json','v-nova');v('/descargar/apk.json','v-cf')})();
 </script></body></html>
