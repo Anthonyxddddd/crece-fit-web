@@ -1199,14 +1199,15 @@ function createPlaylist(then){
 })();
 
 
-/* ===== al escribir (teclado abierto) se esconden la barra y el mini reproductor ===== */
+/* ===== al escribir (teclado abierto) se esconden la barra y el mini reproductor; al desplazar, el teclado se cierra ===== */
 (function(){
  var el=document.documentElement,t;
  function set(on){el.classList.toggle('kb',!!on)}
  function isTxt(n){return n&&(n.tagName==='INPUT'&&/^(text|search|url|email|tel|password|number)?$/i.test(n.type||'text')||n.tagName==='TEXTAREA')}
  document.addEventListener('focusin',function(e){if(isTxt(e.target)){clearTimeout(t);set(true)}});
- document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(function(){if(!isTxt(document.activeElement))set(false)},150)});
- try{if(window.visualViewport){var base=window.innerHeight;window.visualViewport.addEventListener('resize',function(){var h=window.visualViewport.height;if(h<base*0.78)set(true);else if(!isTxt(document.activeElement))set(false)})}}catch(e){}
+ document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(function(){if(!isTxt(document.activeElement))set(false)},200)});
+ var m=$('main'),y0=0;
+ m.addEventListener('scroll',function(){var a=document.activeElement;if(isTxt(a)&&Math.abs(m.scrollTop-y0)>10&&a.closest&&!a.closest('#sh')){a.blur()}y0=m.scrollTop},{passive:true});
 })();
 
 
