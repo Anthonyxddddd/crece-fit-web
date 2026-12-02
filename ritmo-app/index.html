@@ -392,6 +392,27 @@ html.ico-glass .eqb{box-shadow:none}
 html.ico-glass .mx>svg,html.ico-glass .lc>svg,html.ico-glass .pt .ptc.ic svg,html.ico-glass .qkt i svg{background:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 45%,rgba(0,0,0,.22) 100%);border:1.2px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -8px rgba(0,0,0,.55)}
 html.ico-glass .sr .si,html.ico-glass .tstc .si{background-image:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.22) 100%);border:1.2px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 10px -8px rgba(0,0,0,.5)}
 html.ico-glass .lc{background-image:linear-gradient(160deg,rgba(255,255,255,.14),rgba(0,0,0,.2))}
+
+/* ===== LIQUID GLASS (por defecto, sin desenfoque en vivo: capas de degradado estáticas, rápido en cualquier móvil) ===== */
+:root{--lgb:linear-gradient(150deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.11) 100%);--lgs:inset 0 1.2px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 1.2px 0 0 rgba(255,255,255,.18),inset -1.2px 0 0 rgba(255,255,255,.10),inset 0 0 22px rgba(255,255,255,.05);--lgbd:rgba(255,255,255,.20)}
+html[data-mode=claro]{--lgb:linear-gradient(150deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.8) 100%);--lgs:inset 0 1.2px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.06),inset 0 0 18px rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.06);--lgbd:rgba(0,0,0,.08)}
+html .sg,html .tstc,html .about.card,html .chip:not(.on),html .bt,html .sh2 span,html .row.on,html #pl .meta,html #pl .pbar button,html #pSrc{background:var(--lgb),#15151b;border:1px solid var(--lgbd);box-shadow:var(--lgs)}
+html[data-mode=claro] .sg,html[data-mode=claro] .tstc,html[data-mode=claro] .about.card,html[data-mode=claro] .chip:not(.on),html[data-mode=claro] .bt,html[data-mode=claro] .sh2 span,html[data-mode=claro] .row.on,html[data-mode=claro] #pl .meta,html[data-mode=claro] #pl .pbar button{background:var(--lgb),#eceef3}
+html #tabs,html #mini,html #sh,html #toast{background:var(--lgb),#17171e;border:1px solid var(--lgbd);box-shadow:var(--lgs),0 10px 22px -14px rgba(0,0,0,.8)}
+html[data-mode=claro] #tabs,html[data-mode=claro] #mini,html[data-mode=claro] #sh,html[data-mode=claro] #toast{background:var(--lgb),#f1f2f7}
+html #tabs button.on{background:linear-gradient(160deg,rgba(255,255,255,.32),rgba(255,255,255,.1));box-shadow:inset 0 1.2px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22)}
+html[data-mode=claro] #tabs button.on{background:linear-gradient(160deg,#fff,rgba(255,255,255,.5));border-color:rgba(0,0,0,.08)}
+html .ib,html #pl .ctl button:not(.pp),html .mb{background:var(--lgb),#1c1c24;border:1px solid var(--lgbd);box-shadow:var(--lgs)}
+html[data-mode=claro] .ib,html[data-mode=claro] #pl .ctl button:not(.pp),html[data-mode=claro] .mb{background:var(--lgb),#e6e8ee}
+html #mini .ib,html #pl .ctl #cSh,html #pl .ctl #cRe{background:transparent;border:0;box-shadow:none}
+html #hdr.sc{background:var(--lgb),#0c0c10;box-shadow:inset 0 -1px 0 rgba(255,255,255,.14)}
+html[data-mode=claro] #hdr.sc{background:var(--lgb),#f6f7fa}
+/* botones de color: vidrio teñido con brillo en el borde */
+html .mx,html .lc,html .gc,html .pt .ptc.ic{border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -1.5px 0 rgba(0,0,0,.18),inset 0 0 26px rgba(255,255,255,.08)}
+html #pl .ctl button.pp{box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),inset 0 2px 0 #fff}
+/* animaciones solo con transform/opacity (baratas) */
+html #tabs button,html .chip,html .bt,html .ib{transition:background .2s,transform .12s}
+html #tabs button:active,html .chip:active,html .bt:active,html .ib:active,html .mx:active,html .lc:active{transform:scale(.96)}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -1403,13 +1424,10 @@ function createPlaylist(then){
  genresList=memo(genresList,'ge',function(){return LIB});foldersList=memo(foldersList,'fo',function(){return LIB});
  dupGroups=memo(dupGroups,'du',function(){return RAWLIB});
  // modo ligero (por defecto activado): sin animaciones continuas, sombras ni filtros pesados
- function lite(){return DB.lite!==false}
+ function lite(){return true}
  function applyLite(){document.documentElement.classList.toggle('lite',lite())}
  var _lkLt=look;look=function(){_lkLt();applyLite()};applyLite();
- var st=document.createElement('style');st.textContent='html.lite *,html.lite *::before,html.lite *::after{animation:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;will-change:auto!important}html.lite .qdrag{box-shadow:0 0 0 1px rgba(255,255,255,.18)!important}html.lite #glow{display:none!important}html.lite .mx,html.lite .qkt i,html.lite .gc{background:#2a2a2e!important}html.lite[data-view=lib] .lc,html.lite[data-view=lib] .pt .ptc.ic{filter:none!important}html[data-mode=claro].lite .mx,html[data-mode=claro].lite .gc{background:#55555a!important}html.lite[data-view=home] .mix .mx:nth-child(4n+1),html.lite[data-view=home] .qkt:nth-child(4n+1) i,html.lite[data-view=search] .mix .mx:nth-child(4n+1){background:linear-gradient(135deg,#4a90ff,#1b3fd1)!important}html.lite[data-view=home] .mix .mx:nth-child(4n+2),html.lite[data-view=home] .qkt:nth-child(4n+2) i,html.lite[data-view=search] .mix .mx:nth-child(4n+2){background:linear-gradient(135deg,#ff4d94,#c4126a)!important}html.lite[data-view=home] .mix .mx:nth-child(4n+3),html.lite[data-view=home] .qkt:nth-child(4n+3) i,html.lite[data-view=search] .mix .mx:nth-child(4n+3){background:linear-gradient(135deg,#ffae1a,#e0560a)!important}html.lite[data-view=home] .mix .mx:nth-child(4n+4),html.lite[data-view=home] .qkt:nth-child(4n+4) i,html.lite[data-view=search] .mix .mx:nth-child(4n+4){background:linear-gradient(135deg,#19e3a0,#00875a)!important}html{--shb:#17171d}html[data-mode=amoled]{--shb:#0d0d10}html[data-mode=claro]{--shb:#fff}html #sh{background:var(--shb)!important}#sh .row[data-jq],.er{background:transparent!important}#sh .qdrag,#sh .row.qdrag,#sh .er.qdrag{background:var(--shb)!important}';document.head.appendChild(st);
- var _shLt=settingsHtml;settingsHtml=function(){var h=_shLt();var row=sTog('bolt','Modo ligero',lite(),'lite','Menos animaciones y sombras: la app va más fluida y gasta menos memoria');
-  var k='<div class="sgt">Biblioteca</div>';return h.indexOf(k)>=0?h.replace(k,'<div class="sgt">Rendimiento</div><div class="sg">'+row+'</div>'+k):h};
- document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st="lite"]');if(!el)return;ev.stopPropagation();ev.preventDefault();DB.lite=!lite();save();applyLite();var tg=el.querySelector('.tg');if(tg)tg.classList.toggle('on',lite())},true);
+ var st=document.createElement('style');st.textContent='html.lite *,html.lite *::before,html.lite *::after{animation:none!important;text-shadow:none!important;filter:none!important;will-change:auto!important}html.lite .qdrag{box-shadow:0 0 0 1px rgba(255,255,255,.18)!important}html.lite #glow{display:none!important}html.lite .mx,html.lite .qkt i,html.lite .gc{background:#2a2a2e!important}html.lite[data-view=lib] .lc,html.lite[data-view=lib] .pt .ptc.ic{filter:none!important}html[data-mode=claro].lite .mx,html[data-mode=claro].lite .gc{background:#55555a!important}html.lite[data-view=home] .mix .mx:nth-child(4n+1),html.lite[data-view=home] .qkt:nth-child(4n+1) i,html.lite[data-view=search] .mix .mx:nth-child(4n+1){background:linear-gradient(135deg,#4a90ff,#1b3fd1)!important}html.lite[data-view=home] .mix .mx:nth-child(4n+2),html.lite[data-view=home] .qkt:nth-child(4n+2) i,html.lite[data-view=search] .mix .mx:nth-child(4n+2){background:linear-gradient(135deg,#ff4d94,#c4126a)!important}html.lite[data-view=home] .mix .mx:nth-child(4n+3),html.lite[data-view=home] .qkt:nth-child(4n+3) i,html.lite[data-view=search] .mix .mx:nth-child(4n+3){background:linear-gradient(135deg,#ffae1a,#e0560a)!important}html.lite[data-view=home] .mix .mx:nth-child(4n+4),html.lite[data-view=home] .qkt:nth-child(4n+4) i,html.lite[data-view=search] .mix .mx:nth-child(4n+4){background:linear-gradient(135deg,#19e3a0,#00875a)!important}html{--shb:#17171d}html[data-mode=amoled]{--shb:#0d0d10}html[data-mode=claro]{--shb:#fff}html #sh{background:var(--shb)!important}#sh .row[data-jq],.er{background:transparent!important}#sh .qdrag,#sh .row.qdrag,#sh .er.qdrag{background:var(--shb)!important}';document.head.appendChild(st);
  // animación al cambiar de canción en la píldora
  var mi=$('mini'),lastMini=null;window.__miniDir=1;
  function parts(){return [$('mArt'),mi.querySelector('.rt')]}
@@ -1483,7 +1501,7 @@ function createPlaylist(then){
  var _shF=settingsHtml;settingsHtml=function(){var h=_shF();var row=sRow('star','Fondo con imagen',BG[A().bg||'ninguno'],'apbg');
   var k='<div class="sgt">Reproducción</div>';return h.indexOf(k)>=0?h.replace(k,'<div class="sg" style="margin-top:12px">'+row+'</div>'+k):h};
  document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st="apbg"]');if(!el)return;ev.stopPropagation();ev.preventDefault();
-  var cur=A().bg||'ninguno';sheet('<h3>Fondo con imagen</h3><div class="sub">Aparece detrás de Inicio, Biblioteca y Ajustes. «Navidad» lleva nieve cuando el Modo ligero está apagado.</div><div class="bgg">'+Object.keys(BG).map(function(k){return '<div class="bgo'+(k===cur?' on':'')+'" data-bgk="'+k+'" style="'+(k==='ninguno'?'background:var(--card)':'background:url(img/bg-'+k+'.webp) center/cover')+'"><span>'+BG[k]+'</span></div>'}).join('')+'</div>');
+  var cur=A().bg||'ninguno';sheet('<h3>Fondo con imagen</h3><div class="sub">Aparece detrás de Inicio, Biblioteca y Ajustes. «Navidad» tiene un degradado festivo.</div><div class="bgg">'+Object.keys(BG).map(function(k){return '<div class="bgo'+(k===cur?' on':'')+'" data-bgk="'+k+'" style="'+(k==='ninguno'?'background:var(--card)':'background:url(img/bg-'+k+'.webp) center/cover')+'"><span>'+BG[k]+'</span></div>'}).join('')+'</div>');
   $('sh').querySelector('.bgg').onclick=function(e){var o=e.target.closest('.bgo');if(!o)return;A().bg=o.dataset.bgk;save();applyBg();closeSheet();if(top().t==='settings')render('f')}},true);
  var st2=document.createElement('style');st2.textContent='.bgg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}.bgo{aspect-ratio:3/4;border-radius:18px;position:relative;overflow:hidden;border:3px solid transparent;display:flex;align-items:flex-end}.bgo.on{border-color:var(--tx)}.bgo span{width:100%;padding:8px 6px;font-size:12.5px;font-weight:700;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.7))}';document.head.appendChild(st2);
 })();
@@ -1560,7 +1578,7 @@ function createPlaylist(then){
 /* ===== Ajustes reorganizados: categorías y subpantallas ===== */
 (function(){
  var G=[['apariencia','Apariencia','sun','#8b5cf6','Tema, fondo, iconos, esquinas, mini reproductor',['Apariencia','Aspecto']],
-  ['reproduccion','Reproducción','wave','#3b82f6','Transición, temporizador, volumen, audífonos, rendimiento',['Reproducción','Audífonos','Rendimiento']],
+  ['reproduccion','Reproducción','wave','#3b82f6','Transición, temporizador, volumen, audífonos',['Reproducción','Audífonos']],
   ['musica','Música y letras','note','#10b981','Orden, buscar música, traductor y letras sin internet',['Biblioteca','Sin internet']],
   ['conexion','Computadora','lib','#06b6d4','Escuchar desde el navegador de la PC',['Computadora']],
   ['privacidad','Privacidad','mic','#f59e0b','Letras en internet, idioma de traducción, historial',['Privacidad']],
