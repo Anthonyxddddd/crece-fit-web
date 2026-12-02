@@ -369,6 +369,25 @@ html.rd-xl .cd .cv,html.rd-xl .hero .cv,html.rd-xl #art,html.rd-xl #art .cv{bord
 html.rd-xl .bt,html.rd-xl .npl,html.rd-xl .sbar,html.rd-xl input.t{border-radius:99px!important}html.rd-xl #sh{border-radius:44px 44px 0 0!important}html.rd-xl .qkt i{border-radius:38px 0 0 38px!important}
 html.ico-line svg.i,html.ico-duo svg.i{stroke-width:1.5}html.ico-duo svg.i{stroke-width:1.7}
 .greet{padding:0 20px 12px;margin-top:-4px;font-size:18px;font-weight:600;color:var(--mut)}
+
+/* ===== ICONOS CRISTAL: cada icono en una burbuja de vidrio, en toda la app ===== */
+html.ico-glass{--gbg:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.06));--gbd:rgba(255,255,255,.42);--gsh:inset 0 1px 0 rgba(255,255,255,.55),0 8px 16px -8px rgba(0,0,0,.6)}
+html.ico-glass[data-mode=claro]{--gbg:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.45));--gbd:rgba(0,0,0,.14);--gsh:inset 0 1px 0 #fff,0 8px 16px -8px rgba(30,40,80,.35)}
+html.ico-glass svg.i{stroke-width:1.9}
+html.ico-glass #tabs button svg,html.ico-glass .mi svg,html.ico-glass .tile svg,html.ico-glass .qa svg,html.ico-glass .mx>svg,html.ico-glass .lc>svg,html.ico-glass .lr .ic svg,html.ico-glass .empty .big svg,html.ico-glass .pt .ptc.ic svg,html.ico-glass .pt .ptc.add svg{background:var(--gbg);border:1.4px solid var(--gbd);box-shadow:var(--gsh);border-radius:50%;box-sizing:content-box;padding:.28em}
+html.ico-glass #tabs button svg{font-size:19px;margin-bottom:1px}
+html.ico-glass #tabs button.on svg{background:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.12));border-color:rgba(255,255,255,.7)}
+html.ico-glass .mi svg{font-size:19px}html.ico-glass .tile svg{font-size:19px}
+html.ico-glass .mx>svg{font-size:22px}
+html.ico-glass .lc>svg{font-size:20px}
+html.ico-glass .pt .ptc.ic svg,html.ico-glass .pt .ptc.add svg{font-size:34px}
+html.ico-glass .qkt i{background-image:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,0))}
+html.ico-glass .qkt i svg{font-size:26px;background:var(--gbg);border:1.4px solid var(--gbd);box-shadow:var(--gsh);border-radius:50%;box-sizing:content-box;padding:.22em}
+html.ico-glass .sr .si,html.ico-glass .tstc .si{border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background-image:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,0));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 12px -6px rgba(0,0,0,.5)}
+html.ico-glass .ib,html.ico-glass .mb,html.ico-glass #pl .ctl button:not(.pp),html.ico-glass #cFav{background-image:var(--gbg);border:1.4px solid var(--gbd);box-shadow:var(--gsh)}
+html.ico-glass #pl .ctl #cSh,html.ico-glass #pl .ctl #cRe{background-image:none;border:0;box-shadow:none}
+html.ico-glass #pl .pbar button{border:1.4px solid var(--gbd);background-image:var(--gbg)}
+html.ico-glass .eqb{box-shadow:none}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -1405,25 +1424,26 @@ function createPlaylist(then){
  function symbols(){return [].slice.call(document.querySelectorAll('symbol[id^="i-"]'))}
  function captureSolid(){symbols().forEach(function(sy){var n=sy.id.slice(2);if(!(n in ICS))ICS[n]=sy.innerHTML})}
  function swapIcons(mode){captureSolid();symbols().forEach(function(sy){var n=sy.id.slice(2),src=ICS[n];
-   if(mode==='line'&&ICL[n])src=ICL[n];
+   if((mode==='line'||mode==='cristal')&&ICL[n])src=ICL[n];
    else if(mode==='duo'&&ICL[n]){src=ICL[n];if(CLOSED[n])src=src.replace('<path ','<path fill="currentColor" fill-opacity=".26" ')}
    if(src!=null&&sy.innerHTML!==src)sy.innerHTML=src});
-  document.documentElement.classList.toggle('ico-line',mode==='line');document.documentElement.classList.toggle('ico-duo',mode==='duo')}
+  document.documentElement.classList.toggle('ico-line',mode==='line'||mode==='cristal');document.documentElement.classList.toggle('ico-glass',mode==='cristal');document.documentElement.classList.toggle('ico-duo',mode==='duo')}
  function A(){DB.ap=DB.ap||{};return DB.ap}
  var CL=['mi-bar','mi-card','mi-dot','pb-thick','pb-dot','pb-wave','an-bounce','an-min','sp-fast','sp-slow','rd-sq','rd-xl'];
  function apply(){var a=A(),el=document.documentElement;CL.forEach(function(c){el.classList.remove(c)});
   var map={mini:{barra:'mi-bar',tarjeta:'mi-card',circulo:'mi-dot'},pb:{gruesa:'pb-thick',bolita:'pb-dot',ondulada:'pb-wave'},an:{rebote:'an-bounce',minimas:'an-min'},spd:{rapida:'sp-fast',lenta:'sp-slow'},rd:{cuadradas:'rd-sq',redondas:'rd-xl'}};
   Object.keys(map).forEach(function(k){var c=map[k][a[k]];if(c)el.classList.add(c)});
-  swapIcons(a.ico||'solid')}
+  if(!a.icoV){a.icoV=2;a.ico='cristal';save()}
+  swapIcons(a.ico||'cristal')}
  var _lkAp=look;look=function(){_lkAp();apply()};setTimeout(apply,0);
  // saludo en Inicio
  function greet(){if(A().greet===false)return '';var h=new Date().getHours(),g=h<6?'Buenas noches':h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches',n=(A().name||'').trim();return '<div class="greet">'+g+(n?', '+esc(n):'')+'</div>'}
  var _hmAp=home;home=function(){var r=_hmAp();try{if(r&&r.h&&r.h.indexOf('<div class="greet">')<0){var g=greet();if(g)r.h=r.h.replace(/(<div class="lt hl">[\s\S]*?<\/div>)/,'$1'+g)}}catch(e){}return r};
  // filas en Ajustes
- var LB={mini:{pildora:'Píldora (como ahora)',barra:'Barra de ancho completo',tarjeta:'Tarjeta grande',circulo:'Círculo flotante'},pb:{fina:'Fina (como ahora)',gruesa:'Gruesa',ondulada:'Ondulada',bolita:'Con bolita'},an:{suave:'Suaves (como ahora)',rebote:'Con rebote',minimas:'Mínimas'},spd:{normal:'Normal',rapida:'Rápida',lenta:'Lenta'},rd:{normales:'Normales (como ahora)',cuadradas:'Cuadradas',redondas:'Muy redondas'},ico:{solid:'Sólidos (como ahora)',line:'Línea fina',duo:'Dos tonos'}};
+ var LB={mini:{pildora:'Píldora (como ahora)',barra:'Barra de ancho completo',tarjeta:'Tarjeta grande',circulo:'Círculo flotante'},pb:{fina:'Fina (como ahora)',gruesa:'Gruesa',ondulada:'Ondulada',bolita:'Con bolita'},an:{suave:'Suaves (como ahora)',rebote:'Con rebote',minimas:'Mínimas'},spd:{normal:'Normal',rapida:'Rápida',lenta:'Lenta'},rd:{normales:'Normales (como ahora)',cuadradas:'Cuadradas',redondas:'Muy redondas'},ico:{cristal:'Cristal (burbujas de vidrio)',solid:'Sólidos',line:'Línea fina',duo:'Dos tonos'}};
  function lab(k,d){return LB[k][A()[k]||d]}
  var _shAp=settingsHtml;settingsHtml=function(){var h=_shAp();
-  var rows='<div class="sgt">Aspecto</div><div class="sg">'+sTog('home','Saludo en Inicio',A().greet!==false,'apgr','Muestra «Buenas noches, tu nombre»')+sRow('pencil','Tu nombre',A().name||'Sin nombre','apnm')+sRow('note','Mini reproductor',lab('mini','pildora'),'apmini')+sRow('wave','Barra de progreso',lab('pb','fina'),'appb')+sRow('bolt','Animaciones',lab('an','suave'),'apan')+sRow('timer','Velocidad de animaciones',lab('spd','normal'),'apspd')+sRow('expand','Esquinas',lab('rd','normales'),'aprd')+sRow('star','Estilo de iconos',lab('ico','solid'),'apico')+'</div>';
+  var rows='<div class="sgt">Aspecto</div><div class="sg">'+sTog('home','Saludo en Inicio',A().greet!==false,'apgr','Muestra «Buenas noches, tu nombre»')+sRow('pencil','Tu nombre',A().name||'Sin nombre','apnm')+sRow('note','Mini reproductor',lab('mini','pildora'),'apmini')+sRow('wave','Barra de progreso',lab('pb','fina'),'appb')+sRow('bolt','Animaciones',lab('an','suave'),'apan')+sRow('timer','Velocidad de animaciones',lab('spd','normal'),'apspd')+sRow('expand','Esquinas',lab('rd','normales'),'aprd')+sRow('star','Estilo de iconos',lab('ico','cristal'),'apico')+'</div>';
   var k='<div class="sgt">Reproducción</div>';return h.indexOf(k)>=0?h.replace(k,rows+k):h+rows};
  function opts(k){return Object.keys(LB[k]).map(function(x){return [x,LB[k][x]]})}
  function choose(k,title,def){pick(title,opts(k),A()[k]||def,function(v){A()[k]=v;save();apply();if(top().t==='settings')render('f')})}
@@ -1435,7 +1455,7 @@ function createPlaylist(then){
   else if(s==='apan')choose('an','Animaciones','suave');
   else if(s==='apspd')choose('spd','Velocidad de animaciones','normal');
   else if(s==='aprd')choose('rd','Esquinas','normales');
-  else if(s==='apico')choose('ico','Estilo de iconos','solid')},true);
+  else if(s==='apico')choose('ico','Estilo de iconos','cristal')},true);
 })();
 
 
