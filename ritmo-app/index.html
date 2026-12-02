@@ -370,27 +370,11 @@ html.rd-xl .bt,html.rd-xl .npl,html.rd-xl .sbar,html.rd-xl input.t{border-radius
 html.ico-line svg.i,html.ico-duo svg.i{stroke-width:1.5}html.ico-duo svg.i{stroke-width:1.7}
 .greet{padding:0 20px 12px;margin-top:-4px;font-size:18px;font-weight:600;color:var(--mut)}
 
-/* ===== ICONOS CRISTAL: cada icono en una burbuja de vidrio, en toda la app ===== */
-html.ico-glass{--gbg:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.06));--gbd:rgba(255,255,255,.42);--gsh:inset 0 1px 0 rgba(255,255,255,.55),0 8px 16px -8px rgba(0,0,0,.6)}
-html.ico-glass[data-mode=claro]{--gbg:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.45));--gbd:rgba(0,0,0,.14);--gsh:inset 0 1px 0 #fff,0 8px 16px -8px rgba(30,40,80,.35)}
-html.ico-glass svg.i{stroke-width:1.9}
-html.ico-glass #tabs button svg,html.ico-glass .mi svg,html.ico-glass .tile svg,html.ico-glass .qa svg,html.ico-glass .mx>svg,html.ico-glass .lc>svg,html.ico-glass .lr .ic svg,html.ico-glass .empty .big svg,html.ico-glass .pt .ptc.ic svg,html.ico-glass .pt .ptc.add svg{background:var(--gbg);border:1.4px solid var(--gbd);box-shadow:var(--gsh);border-radius:50%;box-sizing:content-box;padding:.28em}
-html.ico-glass #tabs button svg{font-size:19px;margin-bottom:1px}
-html.ico-glass #tabs button.on svg{background:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.12));border-color:rgba(255,255,255,.7)}
-html.ico-glass .mi svg{font-size:19px}html.ico-glass .tile svg{font-size:19px}
-html.ico-glass .mx>svg{font-size:22px}
-html.ico-glass .lc>svg{font-size:20px}
-html.ico-glass .pt .ptc.ic svg,html.ico-glass .pt .ptc.add svg{font-size:34px}
-html.ico-glass .qkt i{background-image:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,0))}
-html.ico-glass .qkt i svg{font-size:26px;background:var(--gbg);border:1.4px solid var(--gbd);box-shadow:var(--gsh);border-radius:50%;box-sizing:content-box;padding:.22em}
-html.ico-glass .sr .si,html.ico-glass .tstc .si{border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background-image:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,0));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 12px -6px rgba(0,0,0,.5)}
-html.ico-glass .ib,html.ico-glass .mb,html.ico-glass #pl .ctl button:not(.pp),html.ico-glass #cFav{background-image:var(--gbg);border:1.4px solid var(--gbd);box-shadow:var(--gsh)}
-html.ico-glass #pl .ctl #cSh,html.ico-glass #pl .ctl #cRe{background-image:none;border:0;box-shadow:none}
-html.ico-glass #pl .pbar button{border:1.4px solid var(--gbd);background-image:var(--gbg)}
+/* iconos de línea limpios, sin burbujas */
+html.ico-glass svg.i{stroke-width:1.8}
+html.ico-glass #tabs button svg{font-size:23px;margin-bottom:2px}
+html.ico-glass #tabs button.on svg{stroke-width:2.1}
 html.ico-glass .eqb{box-shadow:none}
-/* cristal que se funde con el color del botón (degradado), en vez de una burbuja blanca */
-html.ico-glass .mx>svg,html.ico-glass .lc>svg,html.ico-glass .pt .ptc.ic svg,html.ico-glass .qkt i svg{background:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 45%,rgba(0,0,0,.22) 100%);border:1.2px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -8px rgba(0,0,0,.55)}
-
 /* ===== LIQUID GLASS (por defecto, sin desenfoque en vivo: capas de degradado estáticas, rápido en cualquier móvil) ===== */
 :root{--lgb:linear-gradient(150deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.11) 100%);--lgs:inset 0 1.2px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 1.2px 0 0 rgba(255,255,255,.18),inset -1.2px 0 0 rgba(255,255,255,.10),inset 0 0 22px rgba(255,255,255,.05);--lgbd:rgba(255,255,255,.20)}
 html[data-mode=claro]{--lgb:linear-gradient(150deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.8) 100%);--lgs:inset 0 1.2px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.06),inset 0 0 18px rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.06);--lgbd:rgba(0,0,0,.08)}
@@ -414,6 +398,17 @@ html #tabs button:active,html .chip:active,html .bt:active,html .ib:active,html 
 /* botones de color como al principio: color liso, icono directo sin burbuja */
 html.ico-glass .qkt i svg,html.ico-glass .mx>svg,html.ico-glass .lc>svg,html.ico-glass .pt .ptc.ic svg{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 html.ico-glass .qkt i{background-image:none}
+
+/* ===== cristal solo en lo importante: barra, píldora, hojas, Aleatorio y controles principales ===== */
+html .sg,html .tstc,html .about.card,html .chip:not(.on),html .sh2 span,html .row.on,html #pl .meta,html #pl .pbar button,html #pSrc{background:var(--gl);border:1px solid var(--gb);box-shadow:none}
+html[data-mode=claro] .sg,html[data-mode=claro] .tstc,html[data-mode=claro] .about.card,html[data-mode=claro] .chip:not(.on),html[data-mode=claro] .sh2 span,html[data-mode=claro] .row.on,html[data-mode=claro] #pl .meta,html[data-mode=claro] #pl .pbar button{background:var(--gl)}
+html .sg,html .tstc{background:#141418}html[data-mode=claro] .sg,html[data-mode=claro] .tstc{background:#fff}
+html .ib:not([style*="background"]):not([data-newpl]),html .mb,html #cFav{background:transparent!important;border:0!important;box-shadow:none!important}
+html .ib[data-newpl]{background:#3b82f6!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html .mb{border-radius:0!important;color:var(--mut)}
+html #hdr .ib#bSet{background:var(--gl)!important;border-radius:50%!important}
+html .sr .si{border-radius:10px;border:0;background-image:none;box-shadow:none}
+html .sortbar{padding:0 18px 4px;display:flex}html .sortbar .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;font-weight:600;font-size:13.5px;border-radius:99px;margin:0;white-space:nowrap}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -508,7 +503,7 @@ function setLib(a){LIB=a;BY={};a.forEach(function(t){BY[t.i]=t});loaded=true;
  DB.recent=DB.recent.filter(function(i){return BY[i]});
  if(!ST.id&&DB.lastq&&BY[DB.lastq.id]){var t=BY[DB.lastq.id];ST.id=t.i;ST.title=t.t;ST.artist=t.a;ST.dur=t.d;ST.pos=0;ST.idle=true}
  render();onState()}
-function srt(a){var s=DB.sort,c=a.slice();c.sort(function(x,y){if(s==='a')return x.a.localeCompare(y.a)||x.t.localeCompare(y.t);if(s==='n')return y.da-x.da;if(s==='d')return y.d-x.d;return x.t.localeCompare(y.t)});return c}
+function srt(a){var s=DB.sort,c=a.slice();c.sort(function(x,y){if(s==='a')return x.a.localeCompare(y.a)||x.t.localeCompare(y.t);if(s==='n')return y.da-x.da;if(s==='o')return x.da-y.da;if(s==='z')return y.t.localeCompare(x.t);if(s==='d')return y.d-x.d;return x.t.localeCompare(y.t)});return c}
 function albums(){var m={};LIB.forEach(function(t){var k=t.ai+'|'+t.al;(m[k]=m[k]||{key:k,name:t.al,artist:t.a,tr:[]}).tr.push(t)});return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.name.localeCompare(b.name)})}
 function artists(){var m={};LIB.forEach(function(t){(m[t.a]=m[t.a]||{key:t.a,name:t.a,tr:[]}).tr.push(t)});return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.tr.length-a.tr.length||a.name.localeCompare(b.name)})}
 function favs(){return LIB.filter(function(t){return DB.fav[t.i]})}
@@ -592,6 +587,7 @@ function rows(items){CTX=items.map(function(t){return t.i});LST={items:items,n:0
 function moreRows(){if(!LST)return;var r=$('rows');if(!r)return;var end=Math.min(LST.items.length,LST.n+100),h='';for(var k=LST.n;k<end;k++)h+=row(LST.items[k],k);LST.n=end;var d=document.createElement('div');d.innerHTML=h;while(d.firstChild)r.appendChild(d.firstChild);observe(r)}
 $('main').addEventListener('scroll',function(){var m=$('main');$('hdr').classList.toggle('sc',m.scrollTop>(nav.stack.length?150:52));if(LST&&LST.n<LST.items.length&&m.scrollTop+m.clientHeight>m.scrollHeight-700)moreRows()});
 function lrow(icn,t,n,attr,i){return '<div class="lr press" '+attr+' style="animation-delay:'+(i||0)*30+'ms"><div class="ic">'+ic(icn)+'</div><div class="rt" style="flex:1;border-bottom:1px solid var(--line)"><b>'+t+'</b></div><div class="n" style="border-bottom:1px solid var(--line);padding:14px 0">'+(n==null?'':n)+ic('chev','','font-size:14px')+'</div></div>'}
+function sortBar(){return '<div class="sortbar"><button class="chip press" data-a="sort">'+ic('list')+' Ordenar: '+(SORTN[DB.sort]||'A–Z')+'</button></div>'}
 function actBtns(){return '<div class="btns"><button class="bt p press" data-a="all">'+ic('play','f')+' Reproducir</button><button class="bt press" data-a="shuf">'+ic('shuf')+' Aleatorio</button></div>'}
 function demoBan(){return DEMO&&!REM?'<div class="demo">Modo demostración: estas canciones son de ejemplo. En el teléfono verás tu música real.</div>':''}
 /* ---------- pantallas ---------- */
@@ -620,7 +616,7 @@ function genreCards(l,max){return '<div class="hs">'+l.slice(0,max||12).map(gcar
 function genreNote(){if(!DEMO&&!has('genres'))return '<div class="empty" style="padding:20px 24px">Para ver los géneros instala la última versión de Nova Music.</div>';return ''}
 function view_(v){var t=v.t;
  if(t==='home')return home();if(t==='lib')return lib();if(t==='search')return search();
- if(t==='songs'){var a=srt(LIB);return {t:'Canciones',h:'<div class="lt">Canciones</div>'+demoBan()+actBtns()+rows(a)}}
+ if(t==='songs'){var a=srt(LIB);return {t:'Canciones',h:'<div class="lt">Canciones</div>'+demoBan()+actBtns()+sortBar()+rows(a)}}
  if(t==='albums'){var al=albums();return {t:'Álbumes',h:'<div class="lt">Álbumes</div>'+grid(al,'al')}}
  if(t==='artists'){var ar=artists();return {t:'Artistas',h:'<div class="lt">Artistas</div>'+ar.map(function(x,k){var id='R'+x.key;HOLD[id]=x;return '<div class="row press" data-ar="'+esc(id)+'" style="animation-delay:'+Math.min(k,12)*22+'ms"><div style="width:52px;height:52px;flex:none">'+cover(x.tr[0].i,x.name,'width:52px;height:52px;border-radius:50%')+'</div><div class="rt"><b>'+esc(x.name)+'</b><span>'+plural(x.tr.length,'canción','canciones')+'</span></div><div class="end">'+ic('chev','','font-size:14px')+'</div></div>'}).join('')}}
  if(t==='genres'){var gl=genresList();return {t:'Géneros',h:'<div class="lt">Géneros</div>'+genreNote()+'<div class="ggrid">'+gl.map(gcard).join('')+'</div>'}}
@@ -703,7 +699,7 @@ function remoteSheet(start){var inf={};try{inf=JSON.parse(start?nat('remoteStart
  if(!inf.on){sheet('<h3>Escuchar en la computadora</h3><div class="sub">Usa tu música del teléfono en el navegador de tu PC, sin copiar ni instalar canciones.</div><div class="about" style="margin:14px 0">Funciona por tu Wi-Fi: el teléfono y la computadora deben estar en la misma red. Nada sale a internet y solo entra quien tenga el PIN. Mientras esté activado, deja la app abierta.</div><div class="btns"><button class="bt press" data-s="rmon" style="background:var(--acc);color:#fff">Activar</button></div>');return}
  if(!inf.url){sheet('<h3>Escuchar en la computadora</h3><div class="about" style="margin:14px 0">No encuentro tu red. Conecta el teléfono a Wi-Fi (o activa el punto de acceso) y vuelve a intentarlo.</div><div class="btns"><button class="bt press" data-s="rmoff">Apagar</button></div>');return}
  sheet('<h3>Escuchar en la computadora</h3><div class="sub">Activado. En tu computadora abre esta dirección en el navegador:</div><div style="margin:14px 0;padding:14px;border-radius:14px;background:var(--card);font-size:19px;font-weight:700;text-align:center;user-select:text;word-break:break-all">'+esc(inf.url)+'</div><div class="sub" style="text-align:center">PIN</div><div style="margin:6px 0 14px;text-align:center;font-size:38px;font-weight:800;letter-spacing:.2em;user-select:text">'+esc(inf.pin)+'</div><div class="about">Escribe ese PIN cuando te lo pida. El PIN cambia cada vez que activas esta opción.</div><div class="btns"><button class="bt press" data-s="rmoff" style="color:#ff5a5a">Apagar</button></div>')}
-function settings(){sheet('<h3>Ajustes</h3><div class="sub">Ordenar canciones por</div><div class="chips" style="padding:0">'+[['t','Título'],['a','Artista'],['n','Más nuevas'],['d','Duración']].map(function(o){return '<button class="chip press'+(DB.sort===o[0]?' on':'')+'" data-s="sort" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'+
+function settings(){sheet('<h3>Ajustes</h3><div class="sub">Ordenar canciones por</div><div class="chips" style="padding:0">'+[['t','Título A–Z'],['z','Título Z–A'],['n','Fecha: más recientes'],['o','Fecha: más antiguas'],['a','Artista'],['d','Duración']].map(function(o){return '<button class="chip press'+(DB.sort===o[0]?' on':'')+'" data-s="sort" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'+
   '<div class="sub" style="margin-top:14px">Apariencia</div><div class="chips" style="padding:0">'+MODES.map(function(m){return '<button class="chip press'+(DB.mode===m[0]?' on':'')+'" data-s="mode" data-v="'+m[0]+'">'+m[1]+'</button>'}).join('')+'</div>'+
   '<div class="sub" style="margin-top:14px">Color</div><div class="chips" style="padding:0">'+ACC.map(function(a,i){return '<button class="sw press'+(i==DB.acc?' on':'')+'" data-s="acc" data-v="'+i+'" style="background:'+a[1]+'"></button>'}).join('')+'</div>'+
   '<div style="margin-top:8px"><button class="mi" data-s="rescan">'+ic('disc')+' Buscar música de nuevo</button><button class="mi" data-s="clear">'+ic('clock')+' Borrar historial de reproducciones</button>'+(has('remoteStart')?'<button class="mi" data-s="remote">'+ic('wave')+' Escuchar en la computadora</button>':'')+'<button class="mi" data-s="upd">'+ic('down')+' Buscar actualizaciones</button></div><div class="about" id="ustat"></div>'+
@@ -915,7 +911,7 @@ var _view2=view_;view_=function(v){if(v.t==='settings')return {t:'Ajustes',h:set
 settings=function(){closeSheet();if(top().t!=='settings')go({t:'settings'});else render('f')};
 function sRow(icn,label,val,st,extra){return '<div class="sr press" data-st="'+st+'"'+(extra||'')+'><span class="si">'+ic(icn)+'</span><span class="sl">'+label+'</span><span class="sv">'+(val==null?'':val)+'</span>'+ic('chev','','font-size:13px;opacity:.5')+'</div>'}
 function sTog(icn,label,on,st,sub){return '<div class="sr" data-st="'+st+'"><span class="si">'+ic(icn)+'</span><span class="sl">'+label+(sub?'<small>'+sub+'</small>':'')+'</span><div class="tg'+(on?' on':'')+'"></div></div>'}
-var SORTN={t:'Título',a:'Artista',n:'Más nuevas',d:'Duración'};
+var SORTN={t:'A–Z',z:'Z–A',a:'Artista',n:'Más recientes',o:'Más antiguas',d:'Duración'};
 function settingsHtml(){
  var th={oscuro:['#0d0d0d','#1c1c1c','Negro'],claro:['#f4f4f4','#ffffff','Blanco'],amoled:['#000000','#121212','Negro total']};
  var h='<div class="lt">Ajustes</div>';
@@ -935,7 +931,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
  if(s==='mode'){DB.mode=v;save();look();render('f')}
  else if(s==='acc'){DB.acc=+v;save();look();render('f')}
  else if(s==='xf')pick('Transición entre canciones',[[0,'Sin pausas (enlazadas)'],[3,'Mezclar 3 segundos'],[6,'Mezclar 6 segundos'],[9,'Mezclar 9 segundos'],[12,'Mezclar 12 segundos']],DB.xf||0,function(x){DB.xf=+x;save();sendAudio()});
- else if(s==='sort')pick('Ordenar canciones por',[['t','Título'],['a','Artista'],['n','Más nuevas'],['d','Duración']],DB.sort,function(x){DB.sort=x;save()});
+ else if(s==='sort')pick('Ordenar canciones por',[['t','Título A–Z'],['z','Título Z–A'],['n','Fecha: más recientes'],['o','Fecha: más antiguas'],['a','Artista'],['d','Duración']],DB.sort,function(x){DB.sort=x;save()});
  else if(s==='pick'){var cb=window.__pickCb;closeSheet();if(cb)cb(v);setTimeout(function(){if(top().t==='settings')render('f')},60)}
  else if(s==='speed')speedSheet();
  else if(s==='eq')eqSheet();
@@ -1220,7 +1216,7 @@ function createPlaylist(then){
   if(k==='artists')return tabArtists();
   if(k==='albums'){var al=albums();return al.length?grid(al,'al'):'<div class="empty">Aún no hay álbumes.</div>'}
   if(k==='genres'){var gl=realGenres();return gl.length?'<div class="pgrid">'+gl.map(gcard).join('')+'</div>':'<div class="empty">Tus canciones aún no tienen género.</div>'}
-  if(k==='songs')return actBtns()+rows(srt(LIB));
+  if(k==='songs')return actBtns()+sortBar()+rows(srt(LIB));
   return tabMore()}
  var CATS=[['lists','Playlists','list','linear-gradient(135deg,#9b5cff,#5b2bd9)',function(){return DB.lists.length}],['artists','Artistas','user','linear-gradient(135deg,#4a90ff,#1b3fd1)',function(){return artists().length}],['albums','Álbumes','disc','linear-gradient(135deg,#ff4d94,#c4126a)',function(){return albums().length}],['songs','Canciones','note','linear-gradient(135deg,#19e3a0,#00875a)',function(){return LIB.length}],['genres','Géneros','tag','linear-gradient(135deg,#ffae1a,#e0560a)',function(){return realGenres().length}],['more','Más','star','linear-gradient(135deg,#00c2ff,#0a6fa8)',function(){return null}]];
  lib=function(){
@@ -1616,6 +1612,9 @@ function createPlaylist(then){
  var _pnL=paint;paint=function(){_pnL();later()};later();
 })();
 
+
+(function(){document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-a="sort"]');if(!el)return;ev.stopPropagation();ev.preventDefault();
+pick('Ordenar canciones por',[['t','Título A–Z'],['z','Título Z–A'],['n','Fecha: más recientes'],['o','Fecha: más antiguas'],['a','Artista'],['d','Duración']],DB.sort||'t',function(x){DB.sort=x;save();render()})},true)})();
 window.__R={setLib:setLib,uniqLib:uniqLib,P:P,render:render,nav:nav,go:go,get ST(){return ST},DB:DB};
 })();
 </script>
