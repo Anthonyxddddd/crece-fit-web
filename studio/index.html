@@ -42,10 +42,13 @@ section{padding:60px 0}h2{font-size:clamp(28px,4.2vw,44px);letter-spacing:-.04em
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.val{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}.val b{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:18px;margin-bottom:14px}.val h3{font-size:19px;margin-bottom:6px}.val p{color:var(--mut);font-size:15px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:40px 0 56px;text-align:center;color:var(--mut);font-size:14px}footer img{height:80px;margin:0 auto 14px}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.abt{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;margin-top:26px;align-items:center}.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nums div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}.nums b{display:block;font-size:28px;letter-spacing:-.03em}.nums span{color:var(--mut);font-size:14px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,rgba(155,92,255,.2),rgba(74,144,255,.16));border:1px solid var(--line);border-radius:34px;padding:34px;flex-wrap:wrap}
+@media(max-width:860px){.abt{grid-template-columns:1fr}}
 @media(max-width:860px){.app,.app:nth-child(even){grid-template-columns:1fr;padding:26px}.app:nth-child(even) .ph{order:0}.ph{min-height:0}.vals{grid-template-columns:1fr}.links a:nth-child(n+3){display:none}.soon{flex-direction:column;text-align:center}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.soon .q{animation:none}}
 </style></head><body><div class="glow"></div>
-<header><div class="w nav"><a href="#inicio"><img src="/studio/mish-logo-blanco.png" alt="Mish Studio"></a><div class="links"><a href="#apps">Apps</a><a href="#proximo">Próximamente</a><a href="#valores">Cómo trabajamos</a></div></div></header>
+<header><div class="w nav"><a href="#inicio"><img src="/studio/mish-logo-blanco.png" alt="Mish Studio"></a><div class="links"><a href="#apps">Apps</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a href="#valores">Cómo trabajamos</a></div></div></header>
 <main id="inicio"><div class="w">
 <div class="hero"><img class="mark" src="/studio/mish-logo-blanco.svg" alt="Mish Studio">
  <h1>Apps simples, bonitas y que <em>funcionan sin internet.</em></h1>
@@ -72,14 +75,18 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:40px 0 56px;text
   <div class="ph"><div><img loading="lazy" src="/studio/app-ambiente.webp" alt="Ambiente" width="560" height="1212"></div></div></article>
 </div></div></section>
 
-<section id="proximo"><div class="w"><div class="soon rv"><div class="q">?</div><div><h3>Nuestro primer juego</h3><p>Estamos trabajando en algo nuevo. Pronto más noticias.</p></div></div></div></section>
 
-<section id="valores"><div class="w"><span class="eyebrow">Cómo trabajamos</span><h2>Tres ideas en cada app.</h2>
-<div class="vals">
- <div class="val rv"><b style="background:linear-gradient(135deg,#4a90ff,#1b3fd1)">1</b><h3>Mejoran cada semana</h3><p>Las actualizaciones llegan a la app sin reinstalar nada. Cuando hay una versión nueva, te avisamos.</p></div>
- <div class="val rv"><b style="background:linear-gradient(135deg,#ff8fa3,#c4126a)">2</b><h3>Tu información es tuya</h3><p>Tu música, tus rutinas y tus ajustes se quedan en tu teléfono. Sin cuentas ni anuncios.</p></div>
- <div class="val rv"><b style="background:linear-gradient(135deg,#19e3a0,#00875a)">3</b><h3>Hechas en español</h3><p>Pensadas primero para nuestra comunidad, con detalles que se sienten bien en el teléfono.</p></div>
-</div></div></section></main>
+<section id="nosotros"><div class="w"><span class="eyebrow">Nosotros</span><h2>Un estudio pequeño con ideas claras.</h2>
+<div class="abt"><div class="rv"><p class="sub" style="max-width:none">Mish Studio nació de una idea simple: que las apps de todos los días sean más bonitas, más rápidas y más respetuosas. Diseñamos y programamos cada app de principio a fin, y la probamos hasta que se siente bien en el teléfono.</p>
+<p class="sub" style="max-width:none;margin-top:14px">Trabajamos en español, para nuestra comunidad. Creemos que una app puede funcionar sin internet, sin anuncios y sin pedirte datos que no necesita.</p></div>
+<div class="nums rv"><div><b>3</b><span>apps publicadas</span></div><div><b>0</b><span>anuncios</span></div><div><b>100%</b><span>en español</span></div><div><b>Android</b><span>gratis y sin cuentas</span></div></div></div></div></section>
+
+<section id="proceso"><div class="w"><span class="eyebrow">Proceso</span><h2>Cómo hacemos cada app.</h2>
+<div class="vals"><div class="val rv"><b style="background:linear-gradient(135deg,#4a90ff,#1b3fd1)">1</b><h3>Diseñar</h3><p>Pensamos cada pantalla para que se entienda sin explicaciones.</p></div>
+<div class="val rv"><b style="background:linear-gradient(135deg,#9b5cff,#5b2bd9)">2</b><h3>Construir</h3><p>Apps ligeras, nativas y hechas para funcionar sin conexión.</p></div>
+<div class="val rv"><b style="background:linear-gradient(135deg,#ff8fa3,#c4126a)">3</b><h3>Probar y mejorar</h3><p>Escuchamos a quienes las usan y publicamos mejoras seguido.</p></div></div></div></section>
+
+<section id="contacto"><div class="w"><div class="cta rv"><div><h2 style="margin:0 0 6px">¿Quieres probar nuestras apps?</h2><p class="sub">Descárgalas gratis. Si tienes ideas o encuentras algo que mejorar, nos encantaría saberlo.</p></div><a class="btn" href="#apps">Ver las apps</a></div></div></section></main>
 <footer><div class="w"><img src="/studio/mish-logo-blanco.png" alt="Mish Studio">&copy; 2026 Mish Studio. Todos los derechos reservados.</div></footer>
 <script>
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
