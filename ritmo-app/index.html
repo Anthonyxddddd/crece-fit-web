@@ -390,8 +390,6 @@ html.ico-glass #pl .pbar button{border:1.4px solid var(--gbd);background-image:v
 html.ico-glass .eqb{box-shadow:none}
 /* cristal que se funde con el color del botón (degradado), en vez de una burbuja blanca */
 html.ico-glass .mx>svg,html.ico-glass .lc>svg,html.ico-glass .pt .ptc.ic svg,html.ico-glass .qkt i svg{background:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 45%,rgba(0,0,0,.22) 100%);border:1.2px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -8px rgba(0,0,0,.55)}
-html.ico-glass .sr .si,html.ico-glass .tstc .si{background-image:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.22) 100%);border:1.2px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 10px -8px rgba(0,0,0,.5)}
-html.ico-glass .lc{background-image:linear-gradient(160deg,rgba(255,255,255,.14),rgba(0,0,0,.2))}
 
 /* ===== LIQUID GLASS (por defecto, sin desenfoque en vivo: capas de degradado estáticas, rápido en cualquier móvil) ===== */
 :root{--lgb:linear-gradient(150deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.11) 100%);--lgs:inset 0 1.2px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 1.2px 0 0 rgba(255,255,255,.18),inset -1.2px 0 0 rgba(255,255,255,.10),inset 0 0 22px rgba(255,255,255,.05);--lgbd:rgba(255,255,255,.20)}
@@ -408,25 +406,14 @@ html #mini .ib,html #pl .ctl #cSh,html #pl .ctl #cRe{background:transparent;bord
 html #hdr.sc{background:var(--lgb),#0c0c10;box-shadow:inset 0 -1px 0 rgba(255,255,255,.14)}
 html[data-mode=claro] #hdr.sc{background:var(--lgb),#f6f7fa}
 /* botones de color: vidrio teñido con brillo en el borde */
-html .mx,html .lc,html .gc,html .pt .ptc.ic{border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -1.5px 0 rgba(0,0,0,.18),inset 0 0 26px rgba(255,255,255,.08)}
 html #pl .ctl button.pp{box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),inset 0 2px 0 #fff}
 /* animaciones solo con transform/opacity (baratas) */
 html #tabs button,html .chip,html .bt,html .ib{transition:background .2s,transform .12s}
 html #tabs button:active,html .chip:active,html .bt:active,html .ib:active,html .mx:active,html .lc:active{transform:scale(.96)}
 
-/* ===== botones de color: TODO el botón es vidrio líquido (sin disco aparte para el icono) ===== */
-html .qkt{position:relative;border-radius:999px!important;background:var(--tn),#14141a!important;border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1.6px 0 rgba(255,255,255,.65),inset 0 -1.6px 0 rgba(255,255,255,.14),inset 1.4px 0 0 rgba(255,255,255,.2),inset 0 0 26px rgba(255,255,255,.08);padding-left:6px}
-html .qkt:nth-child(4n+1){--tn:linear-gradient(135deg,rgba(74,144,255,.78),rgba(27,63,209,.5))}
-html .qkt:nth-child(4n+2){--tn:linear-gradient(135deg,rgba(255,77,148,.78),rgba(196,18,106,.5))}
-html .qkt:nth-child(4n+3){--tn:linear-gradient(135deg,rgba(255,174,26,.78),rgba(224,86,10,.5))}
-html .qkt:nth-child(4n+4){--tn:linear-gradient(135deg,rgba(25,227,160,.78),rgba(0,135,90,.5))}
-html .qkt::before,html .lc::before,html .gc::before{content:"";position:absolute;left:7%;right:7%;top:2px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
-html:root.lite[data-view] .qkt:nth-child(n) i,html:root[data-view] .qkt:nth-child(n) i,html .qkt i{background:transparent!important;background-image:none!important;border:0;box-shadow:none;border-radius:0!important;width:46px}
-html.ico-glass .qkt i svg,html.ico-glass .mx>svg,html.ico-glass .lc>svg,html.ico-glass .pt .ptc.ic svg{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-html.ico-glass .sr .si,html.ico-glass .tstc .si{border-radius:999px}
-html .mx,html .lc,html .gc,html .pt .ptc.ic{position:relative;box-shadow:inset 0 1.6px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(255,255,255,.14),inset 1.4px 0 0 rgba(255,255,255,.22),inset -1.4px 0 0 rgba(255,255,255,.1),inset 0 0 30px rgba(255,255,255,.1)}
-html .mx::after{background:linear-gradient(165deg,rgba(255,255,255,.38),rgba(255,255,255,.04) 48%,rgba(255,255,255,.12) 100%)}
-html .lc,html .gc{overflow:hidden}
+/* botones de color como al principio: color liso, icono directo sin burbuja */
+html.ico-glass .qkt i svg,html.ico-glass .mx>svg,html.ico-glass .lc>svg,html.ico-glass .pt .ptc.ic svg{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.ico-glass .qkt i{background-image:none}
 </style></head><body>
 <script src="js/version.js"></script>
 <svg width="0" height="0" style="position:absolute"><defs>
