@@ -56,7 +56,7 @@ svg.f{fill:currentColor;stroke:none}
 .lr{display:flex;align-items:center;gap:14px;padding:0 18px;animation:up .38s var(--ease) both}
 .lr .ic{width:34px;font-size:22px;color:var(--acc);text-align:center}
 .lr .rt{padding:14px 0}.lr .rt b{font-size:17px;font-weight:400}.lr .n{color:var(--mut);font-size:15px;display:flex;align-items:center;gap:4px}
-.gc{flex:none;border-radius:18px;padding:14px;color:#fff;position:relative;overflow:hidden;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;opacity:0;animation:cin .45s var(--ease) forwards;box-shadow:0 14px 26px -16px rgba(0,0,0,.6)}
+.gc{flex:none;border-radius:18px;padding:14px;color:#fff;position:relative;overflow:hidden;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;animation:cin .45s var(--ease) both;box-shadow:0 14px 26px -16px rgba(0,0,0,.6)}
 .gc .gi{position:absolute;right:-6px;top:-6px;font-size:86px;opacity:.2;transform:rotate(14deg);stroke-width:1.5}
 .gc b{font-size:16px;font-weight:700;position:relative}.gc span{font-size:12px;opacity:.8;position:relative}
 .hs .gc{width:148px}.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 18px}
@@ -1499,27 +1499,39 @@ function createPlaylist(then){
 
 /* ===== Fondos con imagen, portadas con el gato y gato animado ===== */
 (function(){
- var BG={ninguno:'Sin fondo',aurora:'Aurora',atardecer:'Atardecer',oceano:'Océano',bosque:'Bosque',navidad:'Navidad',noche:'Noche estrellada'};
  var st=document.createElement('style');st.textContent='#app::before{content:"";position:absolute;inset:0;z-index:0;background:var(--bgi) center/cover no-repeat;opacity:0;transition:opacity .4s;pointer-events:none}html[data-bgi] #app::before{opacity:.62}html[data-bgi][data-mode=claro] #app::before{opacity:.18}html[data-bgi] #glow{display:none}#snow{position:fixed;inset:0;z-index:1;pointer-events:none}.empty::before{content:"";display:block;width:130px;height:138px;margin:0 auto 10px;background:url(img/gato-baila.webp) center/contain no-repeat}.covc{background-size:cover!important;background-position:center!important}';document.head.appendChild(st);
- function A(){DB.ap=DB.ap||{};return DB.ap}
  var snow=null,raf=0;
  function snowOn(on){if(on&&!snow){snow=document.createElement('canvas');snow.id='snow';document.body.appendChild(snow);var c=snow.getContext('2d'),W=snow.width=innerWidth,H=snow.height=innerHeight,F=[];for(var i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,v:Math.random()*.7+.3,w:Math.random()*Math.PI*2});
    (function loop(){if(!snow)return;c.clearRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.85)';F.forEach(function(f){f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.4;if(f.y>H){f.y=-6;f.x=Math.random()*W}c.beginPath();c.arc(f.x,f.y,f.r,0,6.3);c.fill()});raf=requestAnimationFrame(loop)})()}
   else if(!on&&snow){cancelAnimationFrame(raf);snow.remove();snow=null}}
- function applyBg(){var k=A().bg||'ninguno',el=document.documentElement;if(k==='ninguno'||!BG[k]){el.removeAttribute('data-bgi');el.style.removeProperty('--bgi');snowOn(false);return}
-  el.style.setProperty('--bgi','url(img/bg-'+k+'.webp)');el.setAttribute('data-bgi',k);snowOn(k==='navidad'&&DB.lite===false)}
+ function nthSun(y,m,n){var d=new Date(y,m,1);d.setDate(1+((7-d.getDay())%7)+(n-1)*7);return d}
+ // Épocas del año: fondo (días antes/después) y felicitaciones [fecha/hora]
+ function seasons(y){return [
+  {id:'anonuevo',n:'Año Nuevo',bg:[new Date(y-1,11,30),new Date(y,0,3)],g:[[new Date(y-1,11,31,21,0),'Gracias por este año 💛','Gracias por acompañarte con tu música todo el año. ¡Que el próximo suene aún mejor!'],[new Date(y,0,1,0,2),'¡Feliz Año Nuevo! 🎆','Que este año esté lleno de buena música y mejores momentos. ¡Felicidades!']]},
+  {id:'sanvalentin',n:'San Valentín',bg:[new Date(y,1,10),new Date(y,1,15)],g:[[new Date(y,1,14,9,0),'¡Feliz San Valentín! 💘','Una canción para quien más quieres. ¡Que tengas un día lleno de amor!']]},
+  {id:'madre',n:'Día de la Madre',bg:[new Date(y,4,8),new Date(y,4,12)],g:[[(function(){var d=nthSun(y,4,2);d.setHours(9,0,0,0);return d})(),'¡Feliz Día de la Madre! 🌸','Hoy suena algo especial para mamá. ¡Felicidades a todas las madres!']]},
+  {id:'padre',n:'Día del Padre',bg:[new Date(y,5,13),new Date(y,5,22)],g:[[(function(){var d=nthSun(y,5,3);d.setHours(9,0,0,0);return d})(),'¡Feliz Día del Padre! ⭐','Un buen tema para papá. ¡Felicidades en su día!']]},
+  {id:'halloween',n:'Halloween',bg:[new Date(y,9,25),new Date(y,10,1)],g:[[new Date(y,9,31,17,0),'¡Feliz Halloween! 🎃','Noche de sustos y buena música. ¡Que no te falten los dulces!']]},
+  {id:'navidad',n:'Navidad',bg:[new Date(y,10,28),new Date(y,11,27)],g:[[new Date(y,11,24,20,0),'¡Feliz Nochebuena! 🎄','Que esta noche suenen villancicos y se llene de paz tu hogar.'],[new Date(y,11,25,9,0),'¡Feliz Navidad! 🎁','Gracias por estar aquí. ¡Que tengas una Navidad llena de música y alegría!']]}]}
+ function allSeasons(){var y=new Date().getFullYear();return seasons(y).concat(seasons(y+1))}
+ function curSeason(){var n=new Date(),e=allSeasons();for(var i=0;i<e.length;i++){var b=e[i].bg;if(n>=b[0]&&n<new Date(b[1].getTime()+864e5))return e[i]}return null}
+ window.__season=curSeason;
+ function applyBg(){var s=DB.seaBg===false?null:curSeason(),el=document.documentElement;if(!s){el.removeAttribute('data-bgi');el.style.removeProperty('--bgi');snowOn(false);return}
+  el.style.setProperty('--bgi','url(img/bg-'+s.id+'.webp)');el.setAttribute('data-bgi',s.id);snowOn(s.id==='navidad'&&DB.lite===false)}
  var _lkB=look;look=function(){_lkB();applyBg()};setTimeout(applyBg,0);
+ // felicitaciones: el teléfono las programa; si la app es vieja, se avisa al abrirla ese día
+ function greetList(){var out=[],now=Date.now();allSeasons().forEach(function(s){s.g.forEach(function(g){var t=g[0].getTime();if(t>now-6*36e5)out.push({t:t,h:g[1],b:g[2],k:s.id+g[0].getFullYear()+'-'+g[0].getMonth()+'-'+g[0].getDate()+'-'+g[0].getHours()})})});out.sort(function(x,y){return x.t-y.t});return out}
+ function greetSync(){try{var L=DB.greet===false?[]:greetList();if(has('greetings'))N.greetings(JSON.stringify(L.map(function(x){return{t:x.t,h:x.h,b:x.b}})));else if(L.length&&!DEMO){var seen=DB.gSeen=DB.gSeen||{},now=Date.now();for(var i=0;i<L.length;i++){var x=L[i];if(x.t<=now&&now-x.t<20*36e5&&!seen[x.k]){seen[x.k]=1;save();sheet('<h3>'+x.h+'</h3><div class="sub">'+x.b+'</div>');break}}}}catch(e){}}
+ setTimeout(greetSync,3000);
  // portada por defecto con el gato
  function catUrl(seed){return 'img/cat'+(hue(String(seed))%6)+'.webp'}
  var _cvr=cover;cover=function(id,seed,sty){var u=ART[id];if(u)return _cvr(id,seed,sty);return '<div class="cv covc" data-art="'+id+'" style="background:url('+catUrl(seed)+');'+(sty||'')+'"></div>'};
  var _pntC=paint;paint=function(){_pntC();if(!ART[ST.id]){var t=BY[ST.id]||{},bgc='url('+catUrl((t.a||'')+(t.al||''))+') center/cover';[$('pArt'),$('mArt')].forEach(function(e){if(e){e.style.background=bgc;e.innerHTML=''}})}};
  // ajustes
- var _shF=settingsHtml;settingsHtml=function(){var h=_shF();var row=sRow('star','Fondo con imagen',BG[A().bg||'ninguno'],'apbg');
-  var k='<div class="sgt">Reproducción</div>';return h.indexOf(k)>=0?h.replace(k,'<div class="sg" style="margin-top:12px">'+row+'</div>'+k):h};
- document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st="apbg"]');if(!el)return;ev.stopPropagation();ev.preventDefault();
-  var cur=A().bg||'ninguno';sheet('<h3>Fondo con imagen</h3><div class="sub">Aparece detrás de Inicio, Biblioteca y Ajustes. «Navidad» tiene un degradado festivo.</div><div class="bgg">'+Object.keys(BG).map(function(k){return '<div class="bgo'+(k===cur?' on':'')+'" data-bgk="'+k+'" style="'+(k==='ninguno'?'background:var(--card)':'background:url(img/bg-'+k+'.webp) center/cover')+'"><span>'+BG[k]+'</span></div>'}).join('')+'</div>');
-  $('sh').querySelector('.bgg').onclick=function(e){var o=e.target.closest('.bgo');if(!o)return;A().bg=o.dataset.bgk;save();applyBg();closeSheet();if(top().t==='settings')render('f')}},true);
- var st2=document.createElement('style');st2.textContent='.bgg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}.bgo{aspect-ratio:3/4;border-radius:18px;position:relative;overflow:hidden;border:3px solid transparent;display:flex;align-items:flex-end}.bgo.on{border-color:var(--tx)}.bgo span{width:100%;padding:8px 6px;font-size:12.5px;font-weight:700;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.7))}';document.head.appendChild(st2);
+ var _shF=settingsHtml;settingsHtml=function(){var h=_shF();var rows=sTog('star','Fondos de temporada',DB.seaBg!==false,'seabg','Navidad, Año Nuevo, Halloween, San Valentín y más')+sTog('star','Felicitaciones de temporada',DB.greet!==false,'greet',has('greetings')||DEMO?'Un aviso en las fechas especiales':'Un aviso al abrir la app (instala la última versión para recibirlo en el teléfono)');
+  var k='<div class="sgt">Reproducción</div>';return h.indexOf(k)>=0?h.replace(k,'<div class="sg" style="margin-top:12px">'+rows+'</div>'+k):h};
+ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st="seabg"],[data-st="greet"]');if(!el)return;ev.stopPropagation();ev.preventDefault();
+  var k=el.dataset.st==='seabg'?'seaBg':'greet';DB[k]=DB[k]===false;save();applyBg();greetSync();if(top().t==='settings')render('f')},true);
 })();
 
 
