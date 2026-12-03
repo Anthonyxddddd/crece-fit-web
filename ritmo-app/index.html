@@ -826,7 +826,14 @@ DB.ov=DB.ov||{};DB.hide=DB.hide||{};DB.log=DB.log||[];DB.cov=DB.cov||{};DB.lyrOv
 var RAWLIB=[];
 function applyOv(t){var o=DB.ov[t.i];if(!o)return t;var c={};for(var k in t)c[k]=t[k];if(o.t)c.t=o.t;if(o.a)c.a=o.a;if(o.al)c.al=o.al;if(o.g!=null&&o.g!=='')c.g=o.g;return c}
 function uniqLib(a){var seen={},out=[];a.slice().sort(function(x,y){return x.i-y.i}).forEach(function(t){var k=String(t.t||'').toLowerCase().trim()+'|'+String(t.a||'').toLowerCase().trim()+'|'+String(t.al||'').toLowerCase().trim()+'|'+Math.round((t.d||0)/3000);if(seen[k])return;seen[k]=1;out.push(t)});var keep={};out.forEach(function(t){keep[t.i]=1});return a.filter(function(t){return keep[t.i]})}
-var _setLib=setLib;setLib=function(a){RAWLIB=a;_setLib(uniqLib(a.map(applyOv)).filter(function(t){return !DB.hide[t.i]}))};
+/* audios que no son música: notas de voz, grabaciones, audios de WhatsApp, llamadas, podcasts */
+function isNm(t){var p=String(t.p||'').toLowerCase(),n=String(t.t||'');
+ var unk=(!t.a||t.a==='Artista desconocido')&&(!t.al||t.al==='Álbum desconocido');
+ if(/(whatsapp|voice ?notes?|notas? de voz|llamadas?|call ?recordings?|ringtones?|notifications?|alarms?|podcasts?|audiobooks?|dictaphone|\bptt\b)/.test(p))return true;
+ if(unk&&/(recordings?|recorder|grabaci)/.test(p))return true;
+ if(/^(aud|ptt|voice|rec|vn)[-_ ]?\d{4,}/i.test(n)||/^(recording|grabaci[oó]n|nota de voz|voice note|voice memo)\b/i.test(n))return true;
+ return unk&&(t.d||0)<60000}
+var _setLib=setLib;setLib=function(a){RAWLIB=a;_setLib(uniqLib(a.map(applyOv)).filter(function(t){return !DB.hide[t.i]&&(DB.showNm||!isNm(t))}))};
 var _art=window.__art;window.__art=function(id,url){_art(id,url||DB.cov[id]||null)};
 /* historial con fechas */
 function logPlay(id){DB.log.push([id,Date.now()]);if(DB.log.length>4000)DB.log=DB.log.slice(-4000);save()}
@@ -930,7 +937,7 @@ function settingsHtml(){
   '</div>';
  h+='<div class="sgt">Reproducción</div><div class="sg">'+sRow('wave','Transición entre canciones',DB.xf?DB.xf+' s':'Sin pausas','xf')+sRow('timer','Temporizador para dormir',ST.sleep>0?'Activo':'Apagado','sleep')+sTog('vol','Volumen parejo',DB.norm,'norm','Usa ReplayGain si el archivo lo trae')+'</div>';
  var hid=Object.keys(DB.hide).length;
- h+='<div class="sgt">Biblioteca</div><div class="sg">'+sRow('list','Ordenar canciones',SORTN[DB.sort]||'Título','sort')+sRow('disc','Buscar música de nuevo',null,'rescan')+(hid?sRow('tag','Canciones ocultas',hid,'unhide'):'')+'</div>';
+ h+='<div class="sgt">Biblioteca</div><div class="sg">'+sRow('list','Ordenar canciones',SORTN[DB.sort]||'Título','sort')+sRow('disc','Buscar música de nuevo',null,'rescan')+(hid?sRow('tag','Canciones ocultas',hid,'unhide'):'')+sTog('note','Mostrar audios que no son música',!!DB.showNm,'shownm',(function(){var n=RAWLIB.filter(isNm).length;return n?n+' audios ocultos (notas de voz, grabaciones, WhatsApp)':'Notas de voz, grabaciones y audios de WhatsApp'})())+'</div>';
  h+='<div class="sgt">Computadora</div><div class="sg">'+sRow('wave','Escuchar en la computadora',(function(){try{return JSON.parse(nat('remoteInfo')||'{}').on?'Activado':'Apagado'}catch(e){return 'Apagado'}})(),'remote')+'</div>';
  h+='<div class="sgt">Privacidad</div><div class="sg">'+sTog('mic','Buscar letras en internet',!!DB.lyrOnline,'lyrnet','Envía título, artista y duración a LRCLIB')+sRow('trash','Borrar historial de reproducciones',null,'clear','')+'</div>';
  h+='<div class="sgt">Acerca de</div><div class="sg">'+sRow('down','Buscar actualizaciones',null,'upd')+'<div class="sr" style="display:block"><span class="sl" style="display:block;opacity:.85">Nova Music '+(window.APK_NAME||'')+' · contenido v'+(window.APP_VERSION||0)+'</span><span id="ustat" class="sv" style="display:block;margin-top:2px;text-align:left"></span></div></div>';
@@ -948,6 +955,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
  else if(s==='eq')eqSheet();
  else if(s==='sleep')sleepSheet();
  else if(s==='norm'){DB.norm=!DB.norm;save();sendAudio();el.querySelector('.tg').classList.toggle('on',DB.norm)}
+ else if(s==='shownm'){DB.showNm=!DB.showNm;save();el.querySelector('.tg').classList.toggle('on',!!DB.showNm);setLib(RAWLIB)}
  else if(s==='lyrnet'){DB.lyrOnline=!DB.lyrOnline;save();el.querySelector('.tg').classList.toggle('on',DB.lyrOnline)}
  else if(s==='rescan'){loaded=false;nat('scan');if(DEMO)setTimeout(function(){setLib(DEMO_LIB())},300);toast('Buscando música…')}
  else if(s==='unhide'){DB.hide={};save();setLib(RAWLIB);render('f')}
