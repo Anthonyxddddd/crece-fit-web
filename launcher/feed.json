@@ -3,10 +3,15 @@
   "host": "localhost",
   "port": 25565
  },
- "hot": {
-  "n": 1796415781,
-  "base": "0.3.0",
-  "url": "https://daijstudio.daijstudio.workers.dev/launcher/hot-0.3.0-1796415781750.json",
-  "sha256": "8b332f41b1d407e101eb65611016d8d2181bcaeb5b2baf2dd6a166b6e3e4037d"
+ "big": {
+  "version": "0.4.0",
+  "url": "https://raw.githubusercontent.com/Anthonyxddddd/crece-fit-web/launcher-downloads/MishLauncher-Setup-0.4.0.exe",
+  "sha256": "f88f4d62079f047ac2fa41b8a86904047c9c0abde81e7d95a862f72b642dc527",
+  "size": 77783011,
+  "notes": [
+   "Versión fija 1.21.11",
+   "Instalador de actualizaciones integrado",
+   "Arreglo de mods de versiones anteriores"
+  ]
  }
 }
