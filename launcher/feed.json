@@ -4,12 +4,14 @@
   "port": 25565
  },
  "big": {
-  "version": "0.5.1",
-  "url": "https://raw.githubusercontent.com/Anthonyxddddd/crece-fit-web/launcher-downloads/MishLauncher-Setup-0.5.1.exe",
-  "sha256": "f893823caaa0c44fabf36ac13b0ff1885e12a4af836bf243e1791f6d1835b30f",
-  "size": 77808153,
+  "version": "0.6.0",
+  "url": "https://raw.githubusercontent.com/Anthonyxddddd/crece-fit-web/launcher-downloads/MishLauncher-Setup-0.6.0.exe",
+  "sha256": "e1ed06e22efddd816069161af0e51f459a10c49b05fdeca483a230af8d7ed380",
+  "size": 78073853,
   "notes": [
-   "Arreglo: el mod del menú ahora es el de 1.21.11"
+   "Nuevo nombre: Mish One",
+   "Diseño en blanco y negro (con tema claro/oscuro)",
+   "Nuevo icono"
   ]
  },
  "news": [
@@ -21,11 +23,5 @@
    "t": "Servidor en camino",
    "d": "Muy pronto abrimos el servidor de Mish Survival."
   }
- ],
- "hot": {
-  "n": 1796419039,
-  "base": "0.5.1",
-  "url": "https://daijstudio.daijstudio.workers.dev/launcher/hot-0.5.1-1796419039197.json",
-  "sha256": "ef90edde154c7415d78b01212eeba73695adf7b2490447188adc871965dd0443"
- }
+ ]
 }
