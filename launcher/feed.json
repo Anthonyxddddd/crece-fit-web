@@ -1,0 +1,6 @@
+{
+ "brand": {
+  "host": "localhost",
+  "port": 25565
+ }
+}
