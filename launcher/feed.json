@@ -4,13 +4,12 @@
   "port": 25565
  },
  "big": {
-  "version": "0.5.0",
-  "url": "https://raw.githubusercontent.com/Anthonyxddddd/crece-fit-web/launcher-downloads/MishLauncher-Setup-0.5.0.exe",
-  "sha256": "23a8b1917d25c62d3d79816466b5790a242a99c69ce3ace4cd5883fefbc6ca6f",
-  "size": 77808343,
+  "version": "0.5.1",
+  "url": "https://raw.githubusercontent.com/Anthonyxddddd/crece-fit-web/launcher-downloads/MishLauncher-Setup-0.5.1.exe",
+  "sha256": "f893823caaa0c44fabf36ac13b0ff1885e12a4af836bf243e1791f6d1835b30f",
+  "size": 77808153,
   "notes": [
-   "Cosméticos: 7 capas y 7 auras",
-   "Novedades en la pantalla de inicio"
+   "Arreglo: el mod del menú ahora es el de 1.21.11"
   ]
  },
  "news": [
