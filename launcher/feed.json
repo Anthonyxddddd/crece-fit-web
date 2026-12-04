@@ -4,9 +4,9 @@
   "port": 25565
  },
  "hot": {
-  "n": 1796415435,
+  "n": 1796415781,
   "base": "0.3.0",
-  "url": "https://daijstudio.daijstudio.workers.dev/launcher/hot-0.3.0-1796415435505.json",
-  "sha256": "433af0159cec1e4c410236639aa6baad274d0d9ce3f360f773ec68091251174d"
+  "url": "https://daijstudio.daijstudio.workers.dev/launcher/hot-0.3.0-1796415781750.json",
+  "sha256": "8b332f41b1d407e101eb65611016d8d2181bcaeb5b2baf2dd6a166b6e3e4037d"
  }
 }
