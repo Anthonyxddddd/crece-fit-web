@@ -13,5 +13,15 @@
    "Instalador de actualizaciones integrado",
    "Arreglo de mods de versiones anteriores"
   ]
- }
+ },
+ "news": [
+  {
+   "t": "Cosméticos nuevos",
+   "d": "Capas y auras: elígelas en la pestaña Cosméticos."
+  },
+  {
+   "t": "Servidor en camino",
+   "d": "Muy pronto abrimos el servidor de Mish Survival."
+  }
+ ]
 }
