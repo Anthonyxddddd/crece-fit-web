@@ -21,5 +21,11 @@
    "t": "Servidor en camino",
    "d": "Muy pronto abrimos el servidor de Mish Survival."
   }
- ]
+ ],
+ "hot": {
+  "n": 1796417866,
+  "base": "0.5.1",
+  "url": "https://daijstudio.daijstudio.workers.dev/launcher/hot-0.5.1-1796417866583.json",
+  "sha256": "e377906e540c87acdc547cf4acf8a0cd34690d759ed9c748b67d79f4e3e819e1"
+ }
 }
