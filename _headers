@@ -10,3 +10,7 @@
   Cache-Control: no-store
 /tareas/*
   X-Robots-Tag: noindex, nofollow
+
+/cosmeticos/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache

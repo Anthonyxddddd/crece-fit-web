@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0}body{font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Mish Cosméticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Visor de cosméticos: escenario 3D a la izquierda, categorías y lista a la derecha. Oscuro primero. */
+:root{--bg:#0d0d11;--panel:#15151b;--line:rgba(255,255,255,.08);--fg:#f4f4f6;--mut:#9a9aa6;--acc:#ffffff;--acc-fg:#0d0d11;--stage1:#262633;--stage2:#101015;--font:'Inter',system-ui,sans-serif;--disp:'Space Grotesk','Inter',sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f1f5;--panel:#ffffff;--line:rgba(0,0,0,.1);--fg:#14141a;--mut:#5d5d6b;--acc:#14141a;--acc-fg:#ffffff;--stage1:#ffffff;--stage2:#dcdce6;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f1f1f5;--panel:#ffffff;--line:rgba(0,0,0,.1);--fg:#14141a;--mut:#5d5d6b;--acc:#14141a;--acc-fg:#ffffff;--stage1:#ffffff;--stage2:#dcdce6;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);padding-block:20px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:700 clamp(22px,4vw,30px) var(--disp);margin:0;letter-spacing:.02em}
+.ver{font-size:12px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:18px;border:1px solid var(--line);background:radial-gradient(circle at 50% 38%,var(--stage1),var(--stage2) 75%);overflow:hidden;aspect-ratio:4/5;max-height:70vh;width:100%;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:12px;top:12px;font-size:12px;color:var(--mut);pointer-events:none}
+.bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+button{font:600 12.5px var(--font);color:var(--fg);background:rgba(127,127,140,.18);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer;min-height:36px}
+button:hover{background:rgba(127,127,140,.3)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+aside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border-radius:99px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px;border-radius:14px;background:var(--panel);min-height:84px}
+.card b{font-size:14px}
+.card span{font-weight:400;font-size:12px;color:var(--mut)}
+.card[aria-pressed="true"] span{color:inherit;opacity:.7}
+.empty{padding:22px;border-radius:14px;border:1px dashed var(--line);color:var(--mut);font-size:14px;line-height:1.5}
+.empty b{color:var(--fg)}
+.worn{padding:14px;border-radius:14px;background:var(--panel);font-size:13px;display:flex;flex-direction:column;gap:6px}
+.worn small{font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:700}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main>
+  <header><h1>Mish Cosméticos</h1><span class="ver" id="count">0 cosméticos</span></header>
+  <div class="layout">
+    <section class="stage" id="stage" aria-label="Vista 3D del jugador">
+      <span class="hint">Arrastra para girar · rueda para acercar</span>
+      <div class="bar" id="views"></div>
+    </section>
+    <aside>
+      <div class="tabs" id="tabs" role="group" aria-label="Categorías"></div>
+      <div class="list" id="list"></div>
+      <div class="worn"><small>PUESTO AHORA</small><span id="worn">Nada</span></div>
+      <div class="toggles" id="opts"></div>
+    </aside>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
+<script>
+/* ===== Registro de cosméticos =====
+   Cada uno: {cat, id, name, note, build(ctx) -> {obj, update(t)}}.
+   ctx.anchor.back = origen en la parte alta del torso (unidades = 1 píxel de Minecraft, y hacia arriba)
+   ctx.anchor.head = centro de la cabeza. Aún no hay ninguno: se agregan aquí a medida que se piden. */
+const COSMETICS=[
+{cat:'Alas',id:'v7_abiertas',name:'V7 abiertas',note:'2 barras: gruesa y delgada',anchor:'back',
+ build({THREE:T}){
+  const root=new T.Group();
+  const cv=document.createElement('canvas');cv.width=4;cv.height=8;const c=cv.getContext('2d');
+  const pal=['#17171b','#2d2d33','#55555e','#8a8a94'];
+  for(let y=0;y<8;y++)for(let x=0;x<4;x++){c.fillStyle=(y%4===0)?pal[0]:((x*7+y*13)%5===0?pal[3]:((x+y)%3===0?pal[2]:pal[1]));c.fillRect(x,y,1,1)}
+  const tx=new T.CanvasTexture(cv);tx.magFilter=tx.minFilter=T.NearestFilter;tx.colorSpace=T.SRGBColorSpace;
+  const mat=new T.MeshLambertMaterial({map:tx});mat.color.setRGB(2.4,2.4,2.4);
+  const white=new T.MeshLambertMaterial({color:0xf4f4f6,emissive:0x555555});
+  const unit=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(.55,2,4);
+  const K=.5,L1=18.6*K,L2=16*K;               /* V7 a 0.7 del tamaño (V7 = 18.6 y 16) */
+  const LINES=[{dA:0,phi:46,k:1,ph:0}];
+  const arms=[];
+  [-1,1].forEach(s=>LINES.forEach(L=>{
+   const b1=new T.Mesh(unit,mat),b2=new T.Mesh(unit,mat),tip=new T.Mesh(cone,white),jo=new T.Mesh(unit,white);
+   root.add(b1,b2);arms.push({s,L,b1,b2,tip,jo});}));
+  const V=(x,y,z)=>new T.Vector3(x,y,z);
+  function placeBar(m,a,b,sec,n){const d=b.clone().sub(a),len=d.length();m.position.copy(a).addScaledVector(d,.5);m.scale.set(len,sec,sec);const x=d.clone().normalize(),z=new T.Vector3().crossVectors(x,n).normalize(),y=new T.Vector3().crossVectors(z,x);m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))}
+  function update(t){
+   arms.forEach(a=>{const {s,L}=a;const wv=Math.PI*(t+L.ph);
+    const AT=(16+L.dA+44*Math.sin(wv))*Math.PI/180,AN=(8+22*Math.sin(wv-1))*Math.PI/180,PHI=L.phi*Math.PI/180;
+    const h=V(s*Math.cos(PHI),0,Math.sin(PHI)),n=V(-Math.sin(PHI),0,s*Math.cos(PHI));
+    const pt=(p,ang,len)=>p.clone().addScaledVector(h,Math.cos(ang)*len).add(V(0,Math.sin(ang)*len,0));
+    const O=V(s*1.8,-2.5,.4),e1=pt(O,AT,L1*L.k),e2=pt(e1,AN,L2*L.k);
+    placeBar(a.b1,O,e1,1.15,n);placeBar(a.b2,e1,e2,.65,n);
+    });}
+  update(0);
+  return {obj:root,update};
+ }}
+];
+const CATS=['Capas','Alas','Espalda','Auras','Cabeza'];
+
+const stage=document.getElementById('stage');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x555566,1.0));
+const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(30,60,40);scene.add(sun);
+
+/* Jugador tipo Steve con cajas planas (1 unidad = 1 píxel de skin) */
+const player=new THREE.Group();scene.add(player);
+function box(w,h,d,c,x,y,z,p){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);(p||player).add(m);return m}
+box(8,12,4,0x2fa3a7,0,18,0);          // torso (y 12..24)
+box(4,12,4,0xd7b08c,-6,18,0);         // brazos
+box(4,12,4,0xd7b08c,6,18,0);
+box(4,12,4,0x3b3f8f,-2,6,0);          // piernas
+box(4,12,4,0x3b3f8f,2,6,0);
+const headG=new THREE.Group();headG.position.set(0,28,0);player.add(headG);
+box(8,8,8,0xd7b08c,0,0,0,headG);
+box(8.4,2.6,8.4,0x3a2a1e,0,3.2,0,headG);   // pelo
+box(8.4,8,2,0x3a2a1e,0,0,3.2,headG);
+box(1.6,1.6,.2,0x222233,-2,.2,-4.05,headG);box(1.6,1.6,.2,0x222233,2,.2,-4.05,headG);
+const helm=new THREE.Mesh(new THREE.BoxGeometry(9.2,9.2,9.2),new THREE.MeshLambertMaterial({color:0x9aa4b0,transparent:true,opacity:.55}));
+helm.visible=false;headG.add(helm);
+
+const anchors={back:new THREE.Group(),head:new THREE.Group(),body:new THREE.Group()};
+anchors.back.position.set(0,24,2.2);player.add(anchors.back);   // detrás del torso (z+ = espalda)
+anchors.head.position.set(0,0,0);headG.add(anchors.head);
+anchors.body.position.set(0,18,0);player.add(anchors.body);
+
+/* Cámara orbital sencilla */
+const st={yaw:0,pitch:.12,dist:85,auto:true,target:new THREE.Vector3(0,16,0)};
+function place(){cam.position.set(st.target.x+st.dist*Math.sin(st.yaw)*Math.cos(st.pitch),st.target.y+st.dist*Math.sin(st.pitch),st.target.z+st.dist*Math.cos(st.yaw)*Math.cos(st.pitch));cam.lookAt(st.target)}
+let drag=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY};st.auto=false;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;st.yaw-=(e.clientX-drag.x)*.01;st.pitch=Math.max(-.6,Math.min(1.1,st.pitch+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY}});
+stage.addEventListener('pointerup',()=>{drag=null});
+stage.addEventListener('wheel',e=>{e.preventDefault();st.dist=Math.max(50,Math.min(220,st.dist+e.deltaY*.08))},{passive:false});
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+
+/* Estado y UI */
+const sel={};CATS.forEach(c=>sel[c]=null);
+let active=[],tab=CATS[0];
+const $=id=>document.getElementById(id);
+function equip(){active.forEach(a=>a.obj.parent&&a.obj.parent.remove(a.obj));active=[];
+  const worn=[];
+  CATS.forEach(c=>{const it=COSMETICS.find(x=>x.cat===c&&x.id===sel[c]);if(!it)return;
+    const r=it.build({THREE,anchors,helmet:helm.visible});const host=it.anchor?anchors[it.anchor]:(c==='Cabeza'?anchors.head:c==='Auras'?anchors.body:anchors.back);
+    host.add(r.obj);active.push({obj:r.obj,update:r.update});worn.push(it.name)});
+  $('worn').textContent=worn.length?worn.join(' · '):'Nada'}
+function renderList(){const L=$('list');L.textContent='';
+  const items=COSMETICS.filter(x=>x.cat===tab);
+  if(!items.length){const d=document.createElement('div');d.className='empty';d.innerHTML='<b>Aún no hay '+tab.toLowerCase()+'.</b><br>Pídeme el primero y aparece aquí para verlo en el jugador, de frente, de espalda y de lado.';L.style.display='block';L.appendChild(d);return}
+  L.style.display='grid';
+  const none=document.createElement('button');none.className='card';none.innerHTML='<b>Ninguno</b><span>Quitar</span>';none.setAttribute('aria-pressed',sel[tab]===null);none.onclick=()=>{sel[tab]=null;equip();renderList()};L.appendChild(none);
+  items.forEach(it=>{const b=document.createElement('button');b.className='card';b.innerHTML='<b></b><span></span>';b.firstChild.textContent=it.name;b.lastChild.textContent=it.note||'';b.setAttribute('aria-pressed',sel[tab]===it.id);b.onclick=()=>{sel[tab]=it.id;equip();renderList()};L.appendChild(b)})}
+CATS.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===tab);b.onclick=()=>{tab=c;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()};$('tabs').appendChild(b)});
+[['Frente',Math.PI],['Lado',Math.PI/2],['Espalda',0]].forEach(([n,y])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{st.yaw=y;st.auto=false;st.pitch=.12;syncAuto()};$('views').appendChild(b)});
+const autoB=document.createElement('button');autoB.onclick=()=>{st.auto=!st.auto;syncAuto()};$('views').appendChild(autoB);
+function syncAuto(){autoB.textContent=st.auto?'Girando':'Girar';autoB.setAttribute('aria-pressed',st.auto)}
+const helmB=document.createElement('button');helmB.textContent='Casco';helmB.setAttribute('aria-pressed',false);helmB.onclick=()=>{helm.visible=!helm.visible;helmB.setAttribute('aria-pressed',helm.visible);equip()};$('opts').appendChild(helmB);
+$('count').textContent=COSMETICS.length+(COSMETICS.length===1?' cosmético':' cosméticos');
+if(COSMETICS.length){const f=COSMETICS[COSMETICS.length-1];tab=f.cat;sel[f.cat]=f.id;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x.textContent===tab));equip()}
+syncAuto();renderList();
+
+/* El frente del jugador mira a -z; la cámara arranca detrás para ver la espalda donde van capas y alas */
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();if(st.auto)st.yaw+=.008;place();active.forEach(a=>a.update&&a.update(t));renderer.render(scene,cam)});
+window.mishCos={COSMETICS,equip,renderList,sel};
+</script>
+<!-- prueba sync -->
+
+</html>
