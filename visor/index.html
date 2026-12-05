@@ -67,10 +67,10 @@ const COSMETICS=[
   const pal=['#17171b','#2d2d33','#55555e','#8a8a94'];
   for(let y=0;y<8;y++)for(let x=0;x<4;x++){c.fillStyle=(y%4===0)?pal[0]:((x*7+y*13)%5===0?pal[3]:((x+y)%3===0?pal[2]:pal[1]));c.fillRect(x,y,1,1)}
   const tx=new T.CanvasTexture(cv);tx.magFilter=tx.minFilter=T.NearestFilter;tx.colorSpace=T.SRGBColorSpace;
-  const mat=new T.MeshLambertMaterial({map:tx});mat.color.setRGB(1.7,1.7,1.7);
+  const mat=new T.MeshLambertMaterial({map:tx});mat.color.setRGB(2.4,2.4,2.4);
   const white=new T.MeshLambertMaterial({color:0xf4f4f6,emissive:0x555555});
   const unit=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(.55,2,4);
-  const K=.35,L1=18.6*K,L2=16*K;               /* V7 a 0.7 del tamaño (V7 = 18.6 y 16) */
+  const K=.5,L1=18.6*K,L2=16*K;               /* V7 a 0.7 del tamaño (V7 = 18.6 y 16) */
   const LINES=[{dA:0,phi:46,k:1,ph:0}];
   const arms=[];
   [-1,1].forEach(s=>LINES.forEach(L=>{
@@ -123,7 +123,7 @@ anchors.head.position.set(0,0,0);headG.add(anchors.head);
 anchors.body.position.set(0,18,0);player.add(anchors.body);
 
 /* Cámara orbital sencilla */
-const st={yaw:0,pitch:.12,dist:120,auto:true,target:new THREE.Vector3(0,16,0)};
+const st={yaw:0,pitch:.12,dist:85,auto:true,target:new THREE.Vector3(0,16,0)};
 function place(){cam.position.set(st.target.x+st.dist*Math.sin(st.yaw)*Math.cos(st.pitch),st.target.y+st.dist*Math.sin(st.pitch),st.target.z+st.dist*Math.cos(st.yaw)*Math.cos(st.pitch));cam.lookAt(st.target)}
 let drag=null;
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY};st.auto=false;stage.setPointerCapture(e.pointerId)});
@@ -155,6 +155,7 @@ const autoB=document.createElement('button');autoB.onclick=()=>{st.auto=!st.auto
 function syncAuto(){autoB.textContent=st.auto?'Girando':'Girar';autoB.setAttribute('aria-pressed',st.auto)}
 const helmB=document.createElement('button');helmB.textContent='Casco';helmB.setAttribute('aria-pressed',false);helmB.onclick=()=>{helm.visible=!helm.visible;helmB.setAttribute('aria-pressed',helm.visible);equip()};$('opts').appendChild(helmB);
 $('count').textContent=COSMETICS.length+(COSMETICS.length===1?' cosmético':' cosméticos');
+if(COSMETICS.length){const f=COSMETICS[COSMETICS.length-1];tab=f.cat;sel[f.cat]=f.id;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x.textContent===tab));equip()}
 syncAuto();renderList();
 
 /* El frente del jugador mira a -z; la cámara arranca detrás para ver la espalda donde van capas y alas */
