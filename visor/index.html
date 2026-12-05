@@ -60,7 +60,7 @@ aside{display:flex;flex-direction:column;gap:12px;min-width:0}
    ctx.anchor.back = origen en la parte alta del torso (unidades = 1 píxel de Minecraft, y hacia arriba)
    ctx.anchor.head = centro de la cabeza. Aún no hay ninguno: se agregan aquí a medida que se piden. */
 const COSMETICS=[
-{cat:'Alas',id:'v7_abiertas',name:'V7 abiertas',note:'3 líneas por lado · pequeñas',anchor:'back',
+{cat:'Alas',id:'v7_abiertas',name:'V7 abiertas',note:'2 barras: gruesa y delgada',anchor:'back',
  build({THREE:T}){
   const root=new T.Group();
   const cv=document.createElement('canvas');cv.width=4;cv.height=8;const c=cv.getContext('2d');
@@ -71,11 +71,11 @@ const COSMETICS=[
   const white=new T.MeshLambertMaterial({color:0xf4f4f6,emissive:0x555555});
   const unit=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(.55,2,4);
   const K=.35,L1=18.6*K,L2=16*K;               /* V7 a 0.7 del tamaño (V7 = 18.6 y 16) */
-  const LINES=[{dA:-2,phi:18,k:.85,ph:0},{dA:22,phi:42,k:1,ph:.18},{dA:46,phi:70,k:.8,ph:.36}];
+  const LINES=[{dA:0,phi:46,k:1,ph:0}];
   const arms=[];
   [-1,1].forEach(s=>LINES.forEach(L=>{
    const b1=new T.Mesh(unit,mat),b2=new T.Mesh(unit,mat),tip=new T.Mesh(cone,white),jo=new T.Mesh(unit,white);
-   root.add(b1,b2,tip,jo);arms.push({s,L,b1,b2,tip,jo});}));
+   root.add(b1,b2);arms.push({s,L,b1,b2,tip,jo});}));
   const V=(x,y,z)=>new T.Vector3(x,y,z);
   function placeBar(m,a,b,sec,n){const d=b.clone().sub(a),len=d.length();m.position.copy(a).addScaledVector(d,.5);m.scale.set(len,sec,sec);const x=d.clone().normalize(),z=new T.Vector3().crossVectors(x,n).normalize(),y=new T.Vector3().crossVectors(z,x);m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))}
   function update(t){
@@ -85,9 +85,7 @@ const COSMETICS=[
     const pt=(p,ang,len)=>p.clone().addScaledVector(h,Math.cos(ang)*len).add(V(0,Math.sin(ang)*len,0));
     const O=V(s*1.8,-2.5,.4),e1=pt(O,AT,L1*L.k),e2=pt(e1,AN,L2*L.k);
     placeBar(a.b1,O,e1,1.15,n);placeBar(a.b2,e1,e2,.65,n);
-    a.jo.position.copy(e1);a.jo.scale.set(1.1,1.1,1.1);
-    a.tip.position.copy(e2).addScaledVector(e2.clone().sub(e1).normalize(),.9);
-    a.tip.quaternion.setFromUnitVectors(V(0,1,0),e2.clone().sub(e1).normalize());});}
+    });}
   update(0);
   return {obj:root,update};
  }}
