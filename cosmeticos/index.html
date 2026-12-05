@@ -72,8 +72,8 @@ const COSMETICS=[
   const mat=new T.MeshLambertMaterial({map:tx});mat.color.setRGB(2.4,2.4,2.4);
   const white=new T.MeshLambertMaterial({color:0xf4f4f6,emissive:0x555555});
   const unit=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(.55,2,4);
-  const K=.5,L1=18.6*K,L2=16*K;               /* V7 a 0.7 del tamaño (V7 = 18.6 y 16) */
-  const LINES=[{dA:0,phi:46,k:1,ph:0}];
+  const K=.42,L1=18.6*K,L2=16*K;               /* V7 a 0.7 del tamaño (V7 = 18.6 y 16) */
+  const LINES=[{dA:12,dN:16,phi:30,k:1,ph:0}];
   const arms=[];
   [-1,1].forEach(s=>LINES.forEach(L=>{
    const b1=new T.Mesh(unit,mat),b2=new T.Mesh(unit,mat),tip=new T.Mesh(cone,white),jo=new T.Mesh(unit,white);
@@ -82,7 +82,7 @@ const COSMETICS=[
   function placeBar(m,a,b,sec,n){const d=b.clone().sub(a),len=d.length();m.position.copy(a).addScaledVector(d,.5);m.scale.set(len,sec,sec);const x=d.clone().normalize(),z=new T.Vector3().crossVectors(x,n).normalize(),y=new T.Vector3().crossVectors(z,x);m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))}
   function update(t){
    arms.forEach(a=>{const {s,L}=a;const wv=Math.PI*(t+L.ph);
-    const AT=(16+L.dA+44*Math.sin(wv))*Math.PI/180,AN=(8+22*Math.sin(wv-1))*Math.PI/180,PHI=L.phi*Math.PI/180;
+    const AT=(16+L.dA+44*Math.sin(wv))*Math.PI/180,AN=(8+L.dN+22*Math.sin(wv-1))*Math.PI/180,PHI=L.phi*Math.PI/180;
     const h=V(s*Math.cos(PHI),0,Math.sin(PHI)),n=V(-Math.sin(PHI),0,s*Math.cos(PHI));
     const pt=(p,ang,len)=>p.clone().addScaledVector(h,Math.cos(ang)*len).add(V(0,Math.sin(ang)*len,0));
     const O=V(s*1.8,-2.5,.4),e1=pt(O,AT,L1*L.k),e2=pt(e1,AN,L2*L.k);
