@@ -484,7 +484,7 @@ document.addEventListener('click',function(e){var d=$('dev');if(d&&d.classList.c
 (function(){
  var PCID=(function(){var x='';try{x=localStorage.getItem('nvpc')||''}catch(e){}if(!/^[a-z0-9]{6,30}$/.test(x)){x='pc'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('nvpc',x)}catch(e){}}return x})();
  var ua=navigator.userAgent,NAME=NV?'Computadora':'Navegador'+(/Windows/.test(ua)?' (Windows)':/Mac OS/.test(ua)?' (Mac)':/Linux/.test(ua)?' (Linux)':'');
- if(NV&&NV.cfgGet)NV.cfgGet().then(function(c){if(c&&c.platform)NAME='Computadora'+(c.platform==='win32'?' (Windows)':c.platform==='darwin'?' (Mac)':'')}).catch(function(){});
+ var ready=!(NV&&NV.cfgGet);if(!ready)NV.cfgGet().then(function(c){if(c&&c.pcid)PCID=c.pcid;if(c&&c.host)NAME=c.host;else if(c&&c.platform)NAME='Computadora'+(c.platform==='win32'?' (Windows)':c.platform==='darwin'?' (Mac)':'');ready=true}).catch(function(){ready=true});
  var lastQ='',fails=0,stopped=false;
  function base(){return '&id='+PCID+'&name='+encodeURIComponent(NAME)}
  function upcoming(){if(!Q.ids||!Q.order||!Q.id)return '';var a=[];for(var k=Q.p;k<Q.order.length&&a.length<400;k++)a.push(Q.ids[Q.order[k]]);return a.join(',')}
@@ -509,7 +509,8 @@ document.addEventListener('click',function(e){var d=$('dev');if(d&&d.classList.c
   else if(c.c==='rp'){DB.rp=(c.mode|0)%3;save();repPaint()}
   else if(c.c==='jump'){var k=Q.p+(c.k|0);if(k>=0&&k<Q.order.length){Q.p=k;load()}}
   else if(c.c==='release'){AUD.pause();toast('La música volvió al teléfono')}}
- function poll(){if(stopped)return;if(!TOK){setTimeout(poll,1500);return}
+ window.__cxRun=function(c){try{run(c)}catch(e){}};
+ function poll(){if(stopped)return;if(!TOK||!ready){setTimeout(poll,1000);return}
   fetch(ru('/api/pc/poll?x=1'+base()),{cache:'no-store'}).then(function(r){if(r.status===404)throw 'viejo';if(!r.ok)throw 'err';return r.json()})
   .then(function(L){fails=0;(L||[]).forEach(function(c){try{run(c)}catch(e){}});report();poll()})
   .catch(function(e){if(e==='viejo'){stopped=true;return}fails++;setTimeout(poll,Math.min(15000,800*fails))})}
