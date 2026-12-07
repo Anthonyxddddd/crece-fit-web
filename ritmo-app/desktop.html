@@ -479,5 +479,42 @@ function devOpen(){phoneName(function(n){var d=$('dev');if(!d){d=document.create
  d.classList.add('on');[].forEach.call(d.querySelectorAll('.dv'),function(el){el.onclick=function(){var wantPh=el.dataset.dv==='ph';if(wantPh!==RM)setRM(wantPh);devClose()}})})}
 $('bRm').onclick=function(e){e.stopPropagation();var d=$('dev');if(d&&d.classList.contains('on'))devClose();else devOpen()};
 document.addEventListener('click',function(e){var d=$('dev');if(d&&d.classList.contains('on')&&!d.contains(e.target))devClose()});
+
+/* ---------- Conectar: el teléfono manda su música a esta computadora y la controla ---------- */
+(function(){
+ var PCID=(function(){var x='';try{x=localStorage.getItem('nvpc')||''}catch(e){}if(!/^[a-z0-9]{6,30}$/.test(x)){x='pc'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('nvpc',x)}catch(e){}}return x})();
+ var ua=navigator.userAgent,NAME=NV?'Computadora':'Navegador'+(/Windows/.test(ua)?' (Windows)':/Mac OS/.test(ua)?' (Mac)':/Linux/.test(ua)?' (Linux)':'');
+ if(NV&&NV.cfgGet)NV.cfgGet().then(function(c){if(c&&c.platform)NAME='Computadora'+(c.platform==='win32'?' (Windows)':c.platform==='darwin'?' (Mac)':'')}).catch(function(){});
+ var lastQ='',fails=0,stopped=false;
+ function base(){return '&id='+PCID+'&name='+encodeURIComponent(NAME)}
+ function upcoming(){if(!Q.ids||!Q.order||!Q.id)return '';var a=[];for(var k=Q.p;k<Q.order.length&&a.length<400;k++)a.push(Q.ids[Q.order[k]]);return a.join(',')}
+ function stObj(){var t=BY[Q.id]||{},d=isFinite(AUD.duration)?AUD.duration*1000:0;return {id:Q.id||0,t:t.t||'',a:t.a||'',playing:!RM&&!AUD.paused,pos:Math.round((AUD.currentTime||0)*1000),dur:Math.round(d||t.d||0),vol:DB.vol,sh:!!DB.sh,rp:DB.rp||0,rm:RM?1:0}}
+ var rT=0;function report(){if(!TOK||stopped)return;var q=upcoming(),x='';if(q!==lastQ){x='&q='+q;lastQ=q}fetch(ru('/api/pc/state?s='+encodeURIComponent(JSON.stringify(stObj()))+base()+x),{cache:'no-store'}).catch(function(){lastQ=''})}
+ function soon(){clearTimeout(rT);rT=setTimeout(report,120)}
+ ['play','pause','loadstart','seeked','volumechange','ended'].forEach(function(e){AUD.addEventListener(e,soon)});setInterval(report,2000);
+ function take(c,tries){if(!LIB.length&&(tries||0)<20){setTimeout(function(){take(c,(tries||0)+1)},700);return}
+  var ids=(c.ids||[]).filter(function(i){return BY[i]});if(!ids.length){toast('Esa canción no está en la biblioteca de esta computadora');return}
+  if(RM){RM=false;DB.rm=false;clearInterval(rsT);RS=null;try{rmPaint()}catch(e){}}
+  Q.ids=ids;Q.order=ids.map(function(_,k){return k});Q.p=Math.max(0,Math.min(ids.length-1,c.i||0));DB.sh=!!c.sh;if(c.rp!=null)DB.rp=c.rp|0;save();
+  try{$('bSh').classList.toggle('on',DB.sh);repPaint()}catch(e){}
+  var pos=(c.pos||0)/1000;if(pos>1){var once=function(){AUD.removeEventListener('loadedmetadata',once);try{AUD.currentTime=pos}catch(e){}};AUD.addEventListener('loadedmetadata',once)}
+  if(c.play===false){var stp=function(){AUD.removeEventListener('playing',stp);AUD.pause()};AUD.addEventListener('playing',stp)}
+  load();toast('Ahora suena aquí: '+(c.from||'desde el teléfono'))}
+ function run(c){if(!c||!c.c)return;if(c.c==='take')return take(c);if(RM)return;
+  if(c.c==='toggle')toggle();else if(c.c==='play'){if(AUD.paused)AUD.play()}else if(c.c==='pause')AUD.pause();
+  else if(c.c==='next')next();else if(c.c==='prev')prev();
+  else if(c.c==='seek'){try{AUD.currentTime=Math.max(0,(+c.ms||0)/1000)}catch(e){}}
+  else if(c.c==='vol'){DB.vol=Math.max(0,Math.min(100,c.v|0));save();volPaint()}
+  else if(c.c==='sh'){if(!!c.on!==!!DB.sh)$('bSh').onclick()}
+  else if(c.c==='rp'){DB.rp=(c.mode|0)%3;save();repPaint()}
+  else if(c.c==='jump'){var k=Q.p+(c.k|0);if(k>=0&&k<Q.order.length){Q.p=k;load()}}
+  else if(c.c==='release'){AUD.pause();toast('La música volvió al teléfono')}}
+ function poll(){if(stopped)return;if(!TOK){setTimeout(poll,1500);return}
+  fetch(ru('/api/pc/poll?x=1'+base()),{cache:'no-store'}).then(function(r){if(r.status===404)throw 'viejo';if(!r.ok)throw 'err';return r.json()})
+  .then(function(L){fails=0;(L||[]).forEach(function(c){try{run(c)}catch(e){}});report();poll()})
+  .catch(function(e){if(e==='viejo'){stopped=true;return}fails++;setTimeout(poll,Math.min(15000,800*fails))})}
+ setTimeout(function(){report();poll()},1200);
+})();
+
 })();
 </script></body></html>
