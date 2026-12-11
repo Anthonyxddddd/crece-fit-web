@@ -1,1 +1,1 @@
-{"version": "0.42", "code": 42, "size": 11448605, "date": "07/12/2026", "notes": ["Conectar a un dispositivo: pasa tu música a la computadora y contrólala desde el teléfono"], "sha256": "921801c93ce03c99f02ba8e0ba2920ef456d953a1b048b44f77893d9a786ccd1"}
+{"version": "0.43", "code": 43, "size": 11452701, "date": "11/12/2026", "notes": ["Las actualizaciones ya no fallan por timeout: si un servidor no responde, la app prueba otro"], "sha256": "a4572cc858ec33d8b57cd16cbd62b5b27a6733e1218cd8f68c26a916376a2971"}

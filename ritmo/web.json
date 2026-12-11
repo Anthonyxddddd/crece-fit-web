@@ -1,1 +1,1 @@
-{"version": 99, "date": "09/12/2026", "notes": ["Ordenar ahora está dentro de cada playlist, artista y favoritas", "Ajustes más cortos y ordenados; el botón atrás ya no te saca de Ajustes", "Búsqueda que entiende sin acentos, en cualquier orden y con errores", "La traducción de la letra toma el color de la canción", "Botones sin bloques blancos en el tema negro"]}
+{"version": 100, "date": "11/12/2026", "notes": ["Las actualizaciones ya no fallan por timeout: si un servidor no responde, la app prueba otro"]}
