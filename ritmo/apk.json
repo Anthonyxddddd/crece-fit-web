@@ -1,1 +1,1 @@
-{"version": "0.43", "code": 43, "size": 11452701, "date": "11/12/2026", "notes": ["Las actualizaciones ya no fallan por timeout: si un servidor no responde, la app prueba otro"], "sha256": "a4572cc858ec33d8b57cd16cbd62b5b27a6733e1218cd8f68c26a916376a2971"}
+{"version": "0.44", "code": 44, "size": 11645794, "date": "11/12/2026", "notes": ["Nuevos widgets: Letra en vivo, Tu semana y Mixes del día", "La app cuenta lo que escuchas (solo en tu teléfono) para tus estadísticas y mixes"], "sha256": "c290bd81b22f0dfdee02067c78a752dab1c39d6651af7a5b7a62280f75b5dc4a"}
