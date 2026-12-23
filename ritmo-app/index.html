@@ -43,6 +43,27 @@ svg.f{fill:currentColor;stroke:none}
 .mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 18px}
 .mx{border-radius:18px;padding:16px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;animation:up .4s var(--ease) both}
 .mx b{display:block;font-size:16px;font-weight:700;line-height:1.15}.mx span{display:block;font-size:12px;opacity:.82;margin-top:2px}.mx svg{font-size:24px}
+.topf{display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;text-align:left;width:calc(100% - 36px);min-height:158px;margin:6px 18px 14px;padding:20px 16px;border:1px solid rgba(255,255,255,.2);border-radius:22px;color:#fff;background:linear-gradient(115deg,#a52962 0%,#e34f74 52%,#492b65 100%);box-shadow:0 16px 34px -18px rgba(219,61,125,.65);animation:up .45s var(--ease) both}
+.topf::before,.topf::after{content:"";position:absolute;inset:-45%;z-index:-1;pointer-events:none}
+.topf::before{background:radial-gradient(ellipse at 75% 42%,rgba(255,191,134,.62),transparent 30%),radial-gradient(ellipse at 25% 80%,rgba(255,94,152,.55),transparent 35%);animation:topfGlow 8s ease-in-out infinite alternate}
+.topf::after{inset:-20% auto -20% -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-18deg);animation:topfShine 7s ease-in-out infinite}
+.topf .tf-copy{display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:2;width:60%;min-width:0}
+.topf .tf-kicker{font-size:10px;font-weight:800;letter-spacing:.13em;opacity:.85}
+.topf .tf-title{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-top:7px}
+.topf .tf-song{font-size:12px;line-height:1.3;opacity:.92;margin-top:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topf .tf-note{font-size:10px;font-weight:600;letter-spacing:.02em;opacity:.76;margin-top:7px}
+.topf .tf-art{position:absolute;z-index:1;right:5px;top:0;bottom:0;width:42%;pointer-events:none}
+.topf .tf-cover{position:absolute;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.42);background:linear-gradient(135deg,#fda4af,#7c2d62);color:#fff;box-shadow:0 14px 28px rgba(40,8,36,.42),inset 0 1px 0 rgba(255,255,255,.35)}
+.topf .tf-cover svg{font-size:24px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.topf .tf-cover.back{z-index:1;width:64px;height:64px;right:54px;top:21px;border-radius:13px;transform:rotate(-13deg);animation:topfBack 4.8s ease-in-out infinite}
+.topf .tf-cover.mid{z-index:2;width:69px;height:69px;right:44px;top:70px;border-radius:14px;transform:rotate(-7deg);animation:topfMid 5.4s ease-in-out infinite}
+.topf .tf-cover.front{z-index:3;width:88px;height:88px;right:6px;top:36px;border-radius:17px;transform:rotate(7deg);animation:topfFront 4.2s ease-in-out infinite}
+@keyframes topfGlow{from{transform:translate3d(-3%,2%,0) scale(.96)}to{transform:translate3d(4%,-3%,0) scale(1.06)}}
+@keyframes topfShine{0%,55%{transform:translateX(0) skewX(-18deg);opacity:0}65%{opacity:.8}100%{transform:translateX(520%) skewX(-18deg);opacity:0}}
+@keyframes topfBack{0%,100%{transform:translateY(0) rotate(-13deg)}50%{transform:translateY(-5px) rotate(-9deg)}}
+@keyframes topfMid{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(5px) rotate(-11deg)}}
+@keyframes topfFront{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.topf,.topf::before,.topf::after,.topf .tf-cover{animation:none!important}}
 .row{display:flex;align-items:center;gap:13px;padding:7px 18px;animation:up .38s var(--ease) both}
 .row .cv{width:52px;height:52px;border-radius:9px}
 .row .rt{flex:1;min-width:0;padding:6px 0;border-bottom:1px solid var(--line)}.row:last-child .rt{border:0}
@@ -1028,10 +1049,16 @@ var _lib3=lib;lib=function(){var h='<div class="lt">Biblioteca</div>'+demoBan();
  h+=secH('Mezclas')+'<div class="mix">'+[['short','Cortas','linear-gradient(135deg,#34d399,#0f5f4a)','timer'],['long','Largas','linear-gradient(135deg,#a78bfa,#3a2a7a)','clock'],['unheard','Para descubrir','linear-gradient(135deg,#ff9a3d,#7a3a12)','bolt'],['top','Más reproducidas','linear-gradient(135deg,#ff4f7b,#6a1840)','bolt']].map(function(x,i){return '<div class="mx press" data-go="'+x[0]+'" style="background:'+x[2]+';animation-delay:'+i*50+'ms">'+ic(x[3])+'<div><b>'+x[1]+'</b></div></div>'}).join('')+'</div>'+secH('Listas para ti')+mixHtml();
  var al=albums().sort(function(a,b){return b.tr[0].da-a.tr[0].da}).slice(0,6);if(al.length)h+=secH('Agregados recientemente')+grid(al,'al');
  return {t:'Biblioteca',h:h}};
-/* Inicio: accesos rápidos */
+/* Inicio: accesos rápidos y mix personal */
+function topFeature(){var tracks=topPlayed(3),first=tracks[0],art=tracks.map(function(t,i){var c=ART[t.i];return '<span class="tf-cover '+(i===0?'front':i===1?'mid':'back')+'" data-art="'+t.i+'" style="background:'+(c?'url('+c+') center/cover':grad(t.a+t.al))+'">'+(c?'':ic('note'))+'</span>'}).join('');
+ var song=first?esc(first.t+' · '+first.a):'Escucha canciones y tu mix irá apareciendo aquí';
+ return '<button class="topf press" id="topFeature" type="button" data-go="top" aria-label="Abrir tus canciones más escuchadas"><span class="tf-copy"><span class="tf-kicker">TU MIX PERSONAL</span><span class="tf-title">Más escuchadas</span><span class="tf-song">'+song+'</span><span class="tf-note">SOLO EN ESTE TELÉFONO</span></span><span class="tf-art" aria-hidden="true">'+art+(tracks.length?'':'<span class="tf-cover front">'+ic('wave')+'</span>')+'</span></button>'}
+function demoNewsCard(){return '<button class="xmas-news press" type="button" data-demo-news><span class="xn-symbol">'+ic('star')+'</span><span class="xn-body"><span class="xn-label">NOVEDADES · DEMOSTRACIÓN</span><b>Novedades de Nova Music</b><span class="xn-desc">Mejoras y cambios, explicados sin vueltas.</span></span><span class="xn-action">Ver</span></button>'}
+function refreshTopFeature(){var old=$('topFeature');if(!old||top().t!=='home')return;var box=document.createElement('div');box.innerHTML=topFeature();var fresh=box.firstElementChild;if(fresh){old.parentNode.replaceChild(fresh,old);observe(fresh)}}
+var _countTopFeature=countPlay;countPlay=function(){var before=lastCounted;_countTopFeature();if(lastCounted&&lastCounted!==before)refreshTopFeature()};
 var _home3=home;home=function(){var r=_home3();var qk=[['shuf','Mezcla aleatoria','linear-gradient(135deg,var(--acc),#1a1f4d)','shuf','data-sm="shuf"'],['fav','Favoritas','linear-gradient(135deg,#ff4f7b,#6a1840)','heart','data-go="fav"'],['top','Más reproducidas','linear-gradient(135deg,#ff9a3d,#7a3a12)','bolt','data-go="top"'],['rec','Recientes','linear-gradient(135deg,#34d399,#0f5f4a)','clock','data-go="rec"']];
  var html='<div class="qk">'+qk.map(function(x,i){return '<div class="qkt press" '+x[4]+' style="animation-delay:'+i*45+'ms"><i style="background:'+x[2]+'">'+ic(x[3])+'</i><span>'+x[1]+'</span></div>'}).join('')+'</div>';
- r.h=r.h.replace(/<div class="mix"><div class="mx press" data-sm="shuf"[\s\S]*?<\/div><\/div><\/div>/,html);return r};
+ r.h=r.h.replace(/<div class="mix"><div class="mx press" data-sm="shuf"[\s\S]*?<\/div><\/div><\/div>/,html);var preview=DEMO&&!REM&&new URLSearchParams(location.search).get('demo')==='navidad';r.h=r.h.replace(html,html+(preview?demoNewsCard():'')+topFeature());return r};
 /* Búsqueda: géneros */
 var _res3=results;results=function(){var h=_res3();if(!q){var g=realGenres();if(g.length)h+=secH('Tus géneros')+'<div class="ggrid">'+g.slice(0,12).map(gcard).join('')+'</div>'}return h};
 /* brillo de la carátula con su color */
@@ -1499,25 +1526,31 @@ function createPlaylist(then){
 /* ===== Fondos con imagen, portadas con el gato y gato animado ===== */
 (function(){
  var st=document.createElement('style');st.textContent='#app::before{content:"";position:absolute;inset:0;z-index:0;background:var(--bgi) center/cover no-repeat;opacity:0;transition:opacity .4s;pointer-events:none}html[data-bgi] #app::before{opacity:.62}html[data-bgi][data-mode=claro] #app::before{opacity:.18}html[data-bgi] #glow{display:none}#snow{position:fixed;inset:0;z-index:1;pointer-events:none}.empty::before{content:"";display:block;width:130px;height:138px;margin:0 auto 10px;background:url(img/gato-baila.webp) center/contain no-repeat}.covc{background-size:cover!important;background-position:center!important}';document.head.appendChild(st);
- var snow=null,raf=0;
- function snowOn(on){if(on&&!snow){snow=document.createElement('canvas');snow.id='snow';document.body.appendChild(snow);var c=snow.getContext('2d'),W=snow.width=innerWidth,H=snow.height=innerHeight,F=[];for(var i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,v:Math.random()*.7+.3,w:Math.random()*Math.PI*2});
-   (function loop(){if(!snow)return;c.clearRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.85)';F.forEach(function(f){f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.4;if(f.y>H){f.y=-6;f.x=Math.random()*W}c.beginPath();c.arc(f.x,f.y,f.r,0,6.3);c.fill()});raf=requestAnimationFrame(loop)})()}
-  else if(!on&&snow){cancelAnimationFrame(raf);snow.remove();snow=null}}
+ var snow=null,raf=0,snowResize=null;
+ function snowOn(on){if(on&&!snow){snow=document.createElement('canvas');snow.id='snow';snow.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none';document.body.appendChild(snow);var c=snow.getContext('2d'),W=0,H=0,dpr=1,F=[],count=previewChristmas?34:52,last=0;
+   function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;snow.width=Math.round(W*dpr);snow.height=Math.round(H*dpr);c.setTransform(dpr,0,0,dpr,0,0)}
+   function flake(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+1.5,v:Math.random()*.55+.3,drift:(Math.random()-.5)*.24,phase:Math.random()*6.28,turn:(Math.random()-.5)*.012,alpha:Math.random()*.42+.38}}
+   resize();for(var i=0;i<count;i++)F.push(flake());snowResize=resize;addEventListener('resize',snowResize);
+   (function loop(now){if(!snow)return;var dt=last?Math.min((now-last)/16.67,2):1;last=now;c.clearRect(0,0,W,H);F.forEach(function(f){f.y+=f.v*dt;f.phase+=.018*dt;f.x+=(f.drift+Math.sin(f.phase)*.24)*dt;f.turn+=.0015*dt;if(f.y>H+8){f.y=-8;f.x=Math.random()*W}if(f.x<-8)f.x=W+8;else if(f.x>W+8)f.x=-8;c.save();c.translate(f.x,f.y);c.rotate(f.turn);c.globalAlpha=f.alpha;c.strokeStyle='#fff';c.lineWidth=.72;c.lineCap='round';if(f.r<2.35){c.beginPath();c.arc(0,0,f.r*.42,0,6.28);c.fillStyle='#fff';c.fill()}else{for(var a=0;a<6;a++){c.rotate(1.0472);c.beginPath();c.moveTo(0,0);c.lineTo(0,-f.r);c.moveTo(0,-f.r*.57);c.lineTo(-f.r*.25,-f.r*.83);c.moveTo(0,-f.r*.57);c.lineTo(f.r*.25,-f.r*.83);c.stroke()}}c.restore()});raf=requestAnimationFrame(loop)})()}
+  else if(!on&&snow){cancelAnimationFrame(raf);if(snowResize)removeEventListener('resize',snowResize);snowResize=null;snow.remove();snow=null}}
  function nthSun(y,m,n){var d=new Date(y,m,1);d.setDate(1+((7-d.getDay())%7)+(n-1)*7);return d}
  // Épocas del año: fondo (días antes/después) y felicitaciones [fecha/hora]
  function seasons(y){return [
   {id:'anonuevo',n:'Año Nuevo',bg:[new Date(y-1,11,30),new Date(y,0,3)],g:[[new Date(y-1,11,31,21,0),'Gracias por este año 💛','Gracias por acompañarte con tu música todo el año. ¡Que el próximo suene aún mejor!'],[new Date(y,0,1,0,2),'¡Feliz Año Nuevo! 🎆','Que este año esté lleno de buena música y mejores momentos. ¡Felicidades!']]},
-  {id:'sanvalentin',n:'San Valentín',bg:[new Date(y,1,10),new Date(y,1,15)],g:[[new Date(y,1,14,9,0),'¡Feliz San Valentín! 💘','Una canción para quien más quieres. ¡Que tengas un día lleno de amor!']]},
-  {id:'madre',n:'Día de la Madre',bg:[new Date(y,4,8),new Date(y,4,12)],g:[[(function(){var d=nthSun(y,4,2);d.setHours(9,0,0,0);return d})(),'¡Feliz Día de la Madre! 🌸','Hoy suena algo especial para mamá. ¡Felicidades a todas las madres!']]},
-  {id:'padre',n:'Día del Padre',bg:[new Date(y,5,13),new Date(y,5,22)],g:[[(function(){var d=nthSun(y,5,3);d.setHours(9,0,0,0);return d})(),'¡Feliz Día del Padre! ⭐','Un buen tema para papá. ¡Felicidades en su día!']]},
-  {id:'halloween',n:'Halloween',bg:[new Date(y,9,25),new Date(y,10,1)],g:[[new Date(y,9,31,17,0),'¡Feliz Halloween! 🎃','Noche de sustos y buena música. ¡Que no te falten los dulces!']]},
-  {id:'navidad',n:'Navidad',bg:[new Date(y,10,28),new Date(y,11,27)],g:[[new Date(y,11,24,20,0),'¡Feliz Nochebuena! 🎄','Que esta noche suenen villancicos y se llene de paz tu hogar.'],[new Date(y,11,25,9,0),'¡Feliz Navidad! 🎁','Gracias por estar aquí. ¡Que tengas una Navidad llena de música y alegría!']]}]}
+  {id:'sanvalentin',n:'San Valentín',bg:[new Date(y,1,10),new Date(y,1,15)],g:[[new Date(y,1,14,9,0),'¡Feliz San Valentín! 💘','Una canción para quien más quieres. ¡Que tengas un día lleno de amor!'],[new Date(y,1,14,20,0),'Gracias por compartir música con Nova 💛','Gracias por dejar que Nova acompañe tus momentos especiales.']]},
+  {id:'madre',n:'Día de la Madre',bg:[new Date(y,4,8),new Date(y,4,12)],g:[[(function(){var d=nthSun(y,4,2);d.setHours(9,0,0,0);return d})(),'¡Feliz Día de la Madre! 🌸','Hoy suena algo especial para mamá. ¡Felicidades a todas las madres!'],[(function(){var d=nthSun(y,4,2);d.setHours(20,0,0,0);return d})(),'Gracias, mamá 💐','Gracias por todo el cariño, la paciencia y la música que compartes.']]},
+  {id:'padre',n:'Día del Padre',bg:[new Date(y,5,13),new Date(y,5,22)],g:[[(function(){var d=nthSun(y,5,3);d.setHours(9,0,0,0);return d})(),'¡Feliz Día del Padre! ⭐','Un buen tema para papá. ¡Felicidades en su día!'],[(function(){var d=nthSun(y,5,3);d.setHours(20,0,0,0);return d})(),'Gracias, papá 🎶','Gracias por las historias, los consejos y las canciones compartidas.']]},
+  {id:'halloween',n:'Halloween',bg:[new Date(y,9,25),new Date(y,10,1)],g:[[new Date(y,9,31,17,0),'¡Feliz Halloween! 🎃','Noche de sustos y buena música. ¡Que no te falten los dulces!'],[new Date(y,9,31,20,0),'Gracias por otra noche de música 🍬','Gracias por celebrar y compartir tus canciones favoritas con Nova.']]},
+  {id:'navidad',n:'Navidad',bg:[new Date(y,10,28),new Date(y,11,27)],g:[[new Date(y,11,24,20,0),'¡Feliz Nochebuena! 🎄','Que esta noche suenen villancicos y se llene de paz tu hogar.'],[new Date(y,11,25,9,0),'¡Feliz Navidad! 🎁','Gracias por estar aquí y compartir otro año de música con Nova. ¡Que tengas una Navidad llena de alegría!']]}]}
  function allSeasons(){var y=new Date().getFullYear();return seasons(y).concat(seasons(y+1))}
+ var previewChristmas=DEMO&&!REM&&new URLSearchParams(location.search).get('demo')==='navidad';window.__xmasDemo=previewChristmas;if(previewChristmas)document.documentElement.classList.add('demo-navidad');
  function curSeason(){var n=new Date(),e=allSeasons();for(var i=0;i<e.length;i++){var b=e[i].bg;if(n>=b[0]&&n<new Date(b[1].getTime()+864e5))return e[i]}return null}
  window.__season=curSeason;
- function applyBg(){var s=DB.seaBg===false?null:curSeason(),el=document.documentElement;if(!s){el.removeAttribute('data-bgi');el.style.removeProperty('--bgi');snowOn(false);return}
-  el.style.setProperty('--bgi','url(img/bg-'+s.id+'.webp)');el.setAttribute('data-bgi',s.id);snowOn(s.id==='navidad'&&DB.lite===false)}
- var _lkB=look;look=function(){_lkB();applyBg()};setTimeout(applyBg,0);
+ function applyBg(){var s=previewChristmas?seasons(new Date().getFullYear()).filter(function(x){return x.id==='navidad'})[0]:curSeason(),el=document.documentElement,reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(previewChristmas){el.removeAttribute('data-bgi');el.style.removeProperty('--bgi');snowOn(!reduceMotion);return}if(!s){el.removeAttribute('data-bgi');el.style.removeProperty('--bgi');snowOn(false);return}
+  el.style.setProperty('--bgi','url(img/bg-'+s.id+'.webp)');el.setAttribute('data-bgi',s.id);snowOn(s.id==='navidad'&&DB.lite===false&&!reduceMotion)}
+ var seasonTimer=0;function scheduleSeasonChange(){if(seasonTimer)clearTimeout(seasonTimer);var n=new Date(),next=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,1);seasonTimer=setTimeout(function(){applyBg();greetSync();scheduleSeasonChange()},Math.max(1000,next.getTime()-n.getTime()))}
+ document.addEventListener('visibilitychange',function(){if(!document.hidden){applyBg();greetSync();scheduleSeasonChange()}});
+ var _lkB=look;look=function(){_lkB();applyBg()};setTimeout(function(){applyBg();scheduleSeasonChange()},0);
  // felicitaciones: el teléfono las programa; si la app es vieja, se avisa al abrirla ese día
  function greetList(){var out=[],now=Date.now();allSeasons().forEach(function(s){s.g.forEach(function(g){var t=g[0].getTime();if(t>now-6*36e5)out.push({t:t,h:g[1],b:g[2],k:s.id+g[0].getFullYear()+'-'+g[0].getMonth()+'-'+g[0].getDate()+'-'+g[0].getHours()})})});out.sort(function(x,y){return x.t-y.t});return out}
  function greetSync(){try{var L=DB.greet===false?[]:greetList();if(has('greetings'))N.greetings(JSON.stringify(L.map(function(x){return{t:x.t,h:x.h,b:x.b}})));else if(L.length&&!DEMO){var seen=DB.gSeen=DB.gSeen||{},now=Date.now();for(var i=0;i<L.length;i++){var x=L[i];if(x.t<=now&&now-x.t<20*36e5&&!seen[x.k]){seen[x.k]=1;save();sheet('<h3>'+x.h+'</h3><div class="sub">'+x.b+'</div>');break}}}}catch(e){}}
@@ -1527,10 +1560,10 @@ function createPlaylist(then){
  var _cvr=cover;cover=function(id,seed,sty){var u=ART[id];if(u)return _cvr(id,seed,sty);return '<div class="cv covc" data-art="'+id+'" style="background:url('+catUrl(seed)+');'+(sty||'')+'"></div>'};
  var _pntC=paint;paint=function(){_pntC();if(!ART[ST.id]){var t=BY[ST.id]||{},bgc='url('+catUrl((t.a||'')+(t.al||''))+') center/cover';[$('pArt'),$('mArt')].forEach(function(e){if(e){e.style.background=bgc;e.innerHTML=''}})}};
  // ajustes
- var _shF=settingsHtml;settingsHtml=function(){var h=_shF();var rows=sTog('star','Fondos de temporada',DB.seaBg!==false,'seabg','Navidad, Año Nuevo, Halloween, San Valentín y más')+sTog('star','Felicitaciones de temporada',DB.greet!==false,'greet',has('greetings')||DEMO?'Un aviso en las fechas especiales':'Un aviso al abrir la app (instala la última versión para recibirlo en el teléfono)');
+ var _shF=settingsHtml;settingsHtml=function(){var h=_shF();var rows=sTog('star','Mensajes de temporada',DB.greet!==false,'greet',has('greetings')||DEMO?'Felicitaciones y agradecimientos en fechas especiales':'Felicitaciones y agradecimientos al abrir la app (instala la última versión para recibirlos en el teléfono)');
   var k='<div class="sgt">Reproducción</div>';return h.indexOf(k)>=0?h.replace(k,'<div class="sg" style="margin-top:12px">'+rows+'</div>'+k):h};
- document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st="seabg"],[data-st="greet"]');if(!el)return;ev.stopPropagation();ev.preventDefault();
-  var k=el.dataset.st==='seabg'?'seaBg':'greet';DB[k]=DB[k]===false;save();applyBg();greetSync();if(top().t==='settings')render('f')},true);
+ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-st="greet"]');if(!el)return;ev.stopPropagation();ev.preventDefault();
+  DB.greet=DB.greet===false;save();greetSync();if(top().t==='settings')render('f')},true);
 })();
 
 
@@ -1716,7 +1749,7 @@ var _lsE=lyrShow;lyrShow=function(){var en=isEn(LY.res),tb=$('lyTr');if(tb)tb.st
 /* ===== Ajustes más cortos, ordenar dentro de cada lista, atrás del teléfono, búsqueda tolerante ===== */
 (function(){
  /* opciones que quedan con su valor normal y ya no se muestran */
- var HIDE=['sort','apmini','appb','apan','apspd','aprd','trkey','greet'];
+ var HIDE=['sort','appb','apspd','aprd','trkey','greet'];
  var _shZ=settingsHtml;settingsHtml=function(){var h=_shZ();try{var d=document.createElement('div');d.innerHTML=h;
   HIDE.forEach(function(k){[].forEach.call(d.querySelectorAll('[data-st="'+k+'"]'),function(e){e.parentNode.removeChild(e)})});
   [].forEach.call(d.querySelectorAll('.sg'),function(g){if(!g.children.length){var p=g.previousElementSibling;if(p&&p.classList.contains('sgt'))p.parentNode.removeChild(p);g.parentNode.removeChild(g)}});
@@ -1810,7 +1843,9 @@ function startRocket(svg){
   svg.innerHTML=o;st.raf=requestAnimationFrame(frame)}
  st.raf=requestAnimationFrame(frame)}
 /* dialogos */
-function showUpd(){show('<h3>Actualización disponible</h3><p>Hay mejoras nuevas y <b>no necesitas instalar nada</b>. Se descargan ahora: la app se cerrará sola y, al abrirla de nuevo, ya estará actualizada.</p><div class="rw"><button class="bt2" data-a="no">Más tarde</button><button class="bt2 pri" data-a="go">Actualizar</button></div>')}
+function showUpd(){if(window.__xmasDemo){show('<div class="xmas-update"><div class="xu-badge">NOVA · DEMOSTRACIÓN NAVIDEÑA</div><div class="xu-icon">🎄</div><h3>Un toque de Navidad en Nova</h3><p class="xu-intro">Conservamos tu fondo y el aspecto habitual de la app; solo añadimos pequeños detalles festivos y animaciones suaves. Tu biblioteca y tus ajustes no cambian.</p><div class="xu-sub">Detalles de temporada</div><ul><li>Guirnalda de luces discreta y destellos navideños en Inicio.</li><li>Copos estilizados con caída suave y portadas con movimiento sutil.</li><li>Los fondos festivos se activan durante sus fechas y vuelven al tema habitual al terminar.</li><li>Cada festividad tendrá su saludo y un mensaje especial de agradecimiento.</li></ul><div class="xu-foot">✨ Es una demostración visual local.<br>🧪 No se descarga, instala ni publica ninguna actualización.</div><div class="rw"><button class="bt2 pri" data-a="no">¡Ver los detalles!</button></div></div>');return}show('<h3>Actualización disponible</h3><p>Hay mejoras nuevas y <b>no necesitas instalar nada</b>. Se descargan ahora: la app se cerrará sola y, al abrirla de nuevo, ya estará actualizada.</p><div class="rw"><button class="bt2" data-a="no">Más tarde</button><button class="bt2 pri" data-a="go">Actualizar</button></div>')}
+function showDemoNews(){show('<div class="xmas-update"><div class="xu-badge">NOVEDADES · VISTA PREVIA</div><div class="xu-icon xu-kitty">'+CAT()+'</div><h3>Novedades de Nova Music</h3><p class="xu-intro">Cuando haya una versión nueva, la tarjeta mostrará qué cambió y qué necesitas hacer, con información clara y sin sorpresas.</p><div class="xu-sub">Así funcionará el aviso</div><ul><li>Un resumen breve de las mejoras incluidas.</li><li>Las notas y el número de versión para saber qué hay de nuevo.</li><li>Una indicación clara si basta la actualización en la app o se requiere una APK.</li></ul><div class="xu-foot">🧪 Esta tarjeta es solo una prueba de diseño.<br>No hay una actualización real pendiente y no se descargará ni instalará nada.</div><div class="rw"><button class="bt2 pri" data-a="no">Entendido</button></div></div>')}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-demo-news]');if(!b||!window.__xmasDemo)return;e.preventDefault();e.stopPropagation();showDemoNews()},true);
 function showUpdFail(web){var d='Instalada: v'+(window.APP_VERSION||0)+' · Disponible: v'+upd.target+' · APK '+(window.APK_NAME||'?')+' ('+apkCode()+')';show('<h3>La actualización no se aplicó</h3><p>Se descargó pero la app sigue en la versión anterior.</p><p style="margin-top:8px;font-size:12px">'+esc(d)+'</p><div class="rw"><button class="bt2" data-a="no">Más tarde</button><button class="bt2 pri" data-a="go">Reintentar</button></div>')}
 function notes(i){return(i&&i.notes&&i.notes.length)?'<ul>'+i.notes.slice(0,3).map(function(n){return'<li>'+esc(n)+'</li>'}).join('')+'</ul>':''}
 function showApk(info,req){lastInfo=info;lastApk=req?0:(info&&info.code)||0;var v=info&&info.version?info.version:'?',legacy=true;try{legacy=!A||!A.appId||A.appId()!=='com.daij.novamusic'}catch(x){}var migration=legacy&&!req;var installText=legacy?'Nova Music se instalará aparte. Ritmo y tus datos seguirán en el teléfono; no se copiarán.':'Se instalará encima de esta app y conservará tus ajustes.';var title=migration?'Ritmo ahora es Nova Music':(req?'Necesitas la nueva versión':'Nueva versión disponible');var intro=migration?'Nos cambiamos de app. Instala Nova Music para recibir las próximas novedades.':'Hay un APK nuevo (v'+esc(v)+') con mejoras. ';var closeLabel=migration?'Seguir usando Ritmo':'Más tarde';var actionLabel=migration?'Instalar Nova Music':'Actualizar ahora';show('<h3>'+title+'</h3><p>'+intro+(A&&A.installApk?'Se descarga aquí mismo y Android te pedirá confirmar la instalación. ':'Descárgalo desde la página, ábrelo e instálalo. ')+installText+'</p>'+notes(info)+'<div class="rw"><button class="bt2" data-a="no">'+closeLabel+'</button>'+(A&&A.installApk?'<button class="bt2 pri" data-a="apk">'+actionLabel+'</button>':'<button class="bt2 pri" data-a="site">Ir a descargar</button>')+'</div>'+(A&&A.installApk?'<button class="lk" data-a="site">Descargar desde la página</button>':''))}
@@ -1879,6 +1914,7 @@ var lastChk=Date.now();function resumeCheck(){if(document.hidden||!A||upd.busy||
 document.addEventListener('visibilitychange',resumeCheck);window.addEventListener('focus',resumeCheck);setInterval(resumeCheck,600000);
 startRocket=function(svg){return startFill(svg)};
 $('bUpd').onclick=openBadge;
+window.__demoShowUpdate=showUpd;if(window.__xmasDemo)setTimeout(function(){if(!upd.busy)showUpd()},900);
 setTimeout(function(){if(A)jsCheck(false)},2500);
 window.__updateAvailable=function(v){if(upd.busy)return;loadMeta(function(o){decide(o,v,false)})};
 window.__apkProgress=function(p){var t=$('upt');if(upd.rk)upd.rk.target=p;if(t)t.textContent=p+'%'};
@@ -1933,6 +1969,38 @@ html:not(#_)[data-bgi=navidad] .xmb{display:block;position:absolute;left:0;right
 @keyframes xmbob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-1px)}}
 html:not(#_)[data-bgi=navidad] #seek::-webkit-slider-runnable-track{background:transparent!important;box-shadow:none!important}
 html:not(#_)[data-bgi=navidad] #seek::-webkit-slider-thumb{opacity:0!important}
+html.demo-navidad .lt:has(>svg.cat){position:relative}
+html.demo-navidad .lt:has(>svg.cat)::before{content:"";position:absolute;left:16px;top:-13px;width:32px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M4 18C8 11 14 5 23 3c-1 6 1 11 6 15-8-2-16-2-25 0Z' fill='%23d83b48'/%3E%3Cpath d='M3 17c8-2 17-1 26 1v5c-9-3-18-3-27 0Z' fill='%23f7f5ef'/%3E%3Ccircle cx='23' cy='4' r='3' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-12deg);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+html.demo-navidad #topFeature .tf-copy::after{content:"";position:absolute;left:1px;top:-15px;width:86px;height:11px;pointer-events:none;background:radial-gradient(circle at 7px 7px,#ffe3a3 0 1.8px,transparent 2.6px),radial-gradient(circle at 29px 7px,#d98766 0 1.8px,transparent 2.6px),radial-gradient(circle at 51px 7px,#a8dfb8 0 1.8px,transparent 2.6px),radial-gradient(circle at 73px 7px,#ffe3a3 0 1.8px,transparent 2.6px),linear-gradient(180deg,transparent 0 2px,rgba(210,191,142,.48) 2px 3px,transparent 3px);background-size:86px 11px,86px 11px,86px 11px,86px 11px,86px 11px}
+html.demo-navidad #topFeature .tf-kicker::before{content:"✦";display:inline-block;margin-right:5px;color:#ffe3a3;transform-origin:50% 60%}
+html.demo-navidad .xmas-news{display:flex;align-items:center;gap:11px;width:calc(100% - 36px);margin:4px 18px 12px;padding:12px;text-align:left;border:1px solid rgba(228,196,129,.2);border-radius:16px;background:var(--card);color:var(--tx)}
+html.demo-navidad .xn-symbol{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:rgba(228,196,129,.12);color:#e8c879}
+html.demo-navidad .xn-symbol svg{font-size:19px}
+html.demo-navidad .xn-body{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+html.demo-navidad .xn-label{font-size:9px;font-weight:800;letter-spacing:.1em;color:#e8c879}
+html.demo-navidad .xn-body b{font-size:14px;line-height:1.2}
+html.demo-navidad .xn-desc{font-size:11px;line-height:1.3;color:var(--mut)}
+html.demo-navidad .xn-action{flex:none;padding:7px 9px;border-radius:10px;background:rgba(228,196,129,.1);color:#eed99f;font-size:11px;font-weight:700}
+html.demo-navidad #mini{border-color:rgba(228,196,129,.28)!important}
+html.demo-navidad .xmb{display:none!important}
+html.demo-navidad #umodal .dlg{border-color:rgba(228,196,129,.3)!important}
+html.demo-navidad .xmas-update{text-align:left}
+html.demo-navidad .xmas-update .xu-badge{display:inline-flex;padding:6px 10px;border:1px solid rgba(228,196,129,.3);border-radius:99px;background:rgba(228,196,129,.08);color:#f3daa0;font-size:10px;font-weight:800;letter-spacing:.1em}
+html.demo-navidad .xmas-update .xu-icon{display:grid;place-items:center;width:54px;height:54px;margin:14px auto 10px;border-radius:18px;background:rgba(228,196,129,.12);border:1px solid rgba(228,196,129,.24);font-size:28px}
+html.demo-navidad .xmas-update .xu-icon.xu-kitty{width:auto;height:auto;border:0;border-radius:0;background:transparent}
+html.demo-navidad .xmas-update .xu-icon.xu-kitty svg.cat{display:block;width:48px;height:50px;color:var(--tx)}
+html.demo-navidad .xmas-update h3{text-align:center;font-size:22px;line-height:1.15}
+html.demo-navidad .xmas-update .xu-intro{font-size:13px;color:rgba(255,255,255,.78);line-height:1.55;text-align:center}
+html.demo-navidad .xmas-update .xu-sub{margin:16px 0 5px;color:#f3daa0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+html.demo-navidad .xmas-update ul{padding-left:19px;margin-top:8px;color:rgba(255,255,255,.8);font-size:12.5px;line-height:1.55}
+html.demo-navidad .xmas-update li{padding-left:2px;margin:5px 0}
+html.demo-navidad .xmas-update .xu-foot{margin-top:14px;padding:10px 11px;border:1px solid rgba(228,196,129,.2);border-radius:12px;background:rgba(228,196,129,.06);color:#e8dfc7;font-size:11px;line-height:1.45;text-align:center}
+html.demo-navidad .xmas-update .rw{margin-top:14px}
+html.demo-navidad .xmas-update .bt2.pri{border-color:rgba(228,196,129,.25)!important}
+@keyframes christmasTwinkle{0%,100%{opacity:.58;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.3)}}
+@keyframes christmasStar{0%,100%{transform:rotate(0) scale(.9);opacity:.72}50%{transform:rotate(22deg) scale(1.16);opacity:1}}
+@media(prefers-reduced-motion:no-preference){html.demo-navidad.lite #topFeature .tf-copy::after{animation:christmasTwinkle 2.8s ease-in-out infinite!important}html.demo-navidad.lite #topFeature .tf-kicker::before{animation:christmasStar 3.2s ease-in-out infinite!important}html.demo-navidad.lite .topf::before{animation:topfGlow 8s ease-in-out infinite alternate!important}html.demo-navidad.lite .topf::after{animation:topfShine 7s ease-in-out infinite!important}html.demo-navidad.lite .topf .tf-cover.back{animation:topfBack 4.8s ease-in-out infinite!important}html.demo-navidad.lite .topf .tf-cover.mid{animation:topfMid 5.4s ease-in-out infinite!important}html.demo-navidad.lite .topf .tf-cover.front{animation:topfFront 4.2s ease-in-out infinite!important}}
+@media(prefers-reduced-motion:reduce){html.demo-navidad.lite #topFeature .tf-copy::after,html.demo-navidad.lite #topFeature .tf-kicker::before,html.demo-navidad.lite .topf::before,html.demo-navidad.lite .topf::after,html.demo-navidad.lite .topf .tf-cover{animation:none!important}html.demo-navidad *{scroll-behavior:auto!important}}
 </style>
 <script>
 /* barra de la canción con bastón de caramelo y muñeco de nieve */
