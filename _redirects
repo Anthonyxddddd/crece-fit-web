@@ -1,6 +1,9 @@
 / /studio/ 302
 /admin /admin/ 301
-/download /descargar/ 301
-/apk /descargar/ 301
-/crecefit /descargar/ 301
+/download /studio/ 302
+/apk /studio/ 302
+/crecefit /studio/ 302
+/descargar /studio/ 302
+/descargar/ /studio/ 302
+/descargar/index.html /studio/ 302
 /pc /ritmo/pc/ 302

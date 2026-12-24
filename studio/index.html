@@ -63,28 +63,23 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:40px 0 56px;text
   <div class="feat"><span>Letras traducidas</span><span>Widget</span><span>Escucha desde la PC</span><span>3 temas</span><span>Sigue donde lo dejaste</span></div>
   <a class="btn" href="/ritmo/">Ver y descargar</a><div class="ver" id="v-nova">&nbsp;</div></div>
   <div class="ph"><div><img loading="lazy" src="/studio/app-nova.webp" alt="Nova Music" width="560" height="1212"></div></div></article>
- <article class="app rv"><div><div class="head"><img src="/logo.svg" alt="Crece Fit"><div><h3>Crece Fit</h3><small>Salud y fitness · Android</small></div></div>
-  <p>Rutinas sin equipo con tutoriales animados, retos de 30 días, hábitos, comida, racha diaria y widgets. Entrena donde quieras, sin gimnasio.</p>
-  <div class="feat"><span>Tutoriales animados</span><span>Retos de 30 días</span><span>Hábitos</span><span>Racha y niveles</span><span>Widgets</span></div>
-  <a class="btn" href="/descargar/">Ver y descargar</a><div class="ver" id="v-cf">&nbsp;</div></div>
-  <div class="ph"><div><img loading="lazy" src="/studio/app-crecefit.webp" alt="Crece Fit" width="560" height="1212"></div></div></article>
 </div></div></section>
 
 
 <section id="nosotros"><div class="w"><span class="eyebrow">Nosotros</span><h2>Un estudio pequeño con ideas claras.</h2>
 <div class="abt"><div class="rv"><p class="sub" style="max-width:none">Mish Studio nació de una idea simple: que las apps de todos los días sean más bonitas, más rápidas y más respetuosas. Diseñamos y programamos cada app de principio a fin, y la probamos hasta que se siente bien en el teléfono.</p>
 <p class="sub" style="max-width:none;margin-top:14px">Trabajamos en español, para nuestra comunidad. Creemos que una app puede funcionar sin internet, sin anuncios y sin pedirte datos que no necesita.</p></div>
-<div class="nums rv"><div><b>2</b><span>apps publicadas</span></div><div><b>0</b><span>anuncios</span></div><div><b>100%</b><span>en español</span></div><div><b>Android</b><span>gratis y sin cuentas</span></div></div></div></div></section>
+<div class="nums rv"><div><b>1</b><span>app publicada</span></div><div><b>0</b><span>anuncios</span></div><div><b>100%</b><span>en español</span></div><div><b>Android</b><span>gratis y sin cuentas</span></div></div></div></div></section>
 
 <section id="proceso"><div class="w"><span class="eyebrow">Proceso</span><h2>Cómo hacemos cada app.</h2>
 <div class="vals"><div class="val rv"><b style="background:linear-gradient(135deg,#4a90ff,#1b3fd1)">1</b><h3>Diseñar</h3><p>Pensamos cada pantalla para que se entienda sin explicaciones.</p></div>
 <div class="val rv"><b style="background:linear-gradient(135deg,#9b5cff,#5b2bd9)">2</b><h3>Construir</h3><p>Apps ligeras, nativas y hechas para funcionar sin conexión.</p></div>
 <div class="val rv"><b style="background:linear-gradient(135deg,#ff8fa3,#c4126a)">3</b><h3>Probar y mejorar</h3><p>Escuchamos a quienes las usan y publicamos mejoras seguido.</p></div></div></div></section>
 
-<section id="contacto"><div class="w"><div class="cta rv"><div><h2 style="margin:0 0 6px">¿Quieres probar nuestras apps?</h2><p class="sub">Descárgalas gratis. Si tienes ideas o encuentras algo que mejorar, nos encantaría saberlo.</p></div><a class="btn" href="#apps">Ver las apps</a></div></div></section></main>
+<section id="contacto"><div class="w"><div class="cta rv"><div><h2 style="margin:0 0 6px">¿Quieres probar Nova Music?</h2><p class="sub">Descárgala gratis. Si tienes ideas o encuentras algo que mejorar, nos encantaría saberlo.</p></div><a class="btn" href="/ritmo/">Ver Nova Music</a></div></div></section></main>
 <footer><div class="w"><img src="/studio/mish-logo-blanco.png" alt="Mish Studio">&copy; 2026 Mish Studio. Todos los derechos reservados.</div></footer>
 <script>
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 function v(u,id){fetch(u+'?t='+Date.now()).then(function(r){return r.json()}).then(function(a){document.getElementById(id).textContent='Versión '+a.version+' · '+(a.size/1048576).toFixed(2).replace(/\.?0+$/,'')+' MB · '+a.date},function(){})}
-v('/ritmo/apk.json','v-nova');v('/descargar/apk.json','v-cf')})();
+v('/ritmo/apk.json','v-nova')})();
 </script></body></html>
